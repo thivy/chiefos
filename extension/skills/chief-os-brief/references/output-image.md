@@ -18,14 +18,14 @@ Assemble the final prompt from the Page block and Composition block below, with 
 - `{SCRIPT_TEXT}`: the date and vignette headings. `{SANS_TEXT}`: display labels and summary notes.
 - `{LARGE_SIZE}`: the date alone is larger. `{ACCENT_TEXT}`: the date.
 - `{EXTRA_DECORATION}`: empty.
-- `{BAND_RULE}`: `A full-width band of clear ivory, taller than the date line itself, sits between the date line and the first row of vignettes and stays empty. `
+- `{BAND_RULE}`: `A full-width band of clear warm paper, taller than the date line itself, sits between the date line and the first row of vignettes and stays empty. `
 - `{OUTSIDE_TEXT}`: `The date is the only text`.
 - `{LOCAL_DATE}` is the briefing `date` verbatim; `{TASK_PROMPTS}` is every returned prompt in order, separated by blank lines.
 
 ```
 **Page**
 
-9:16 vertical, Everyday Doodle on warm ivory. One continuous masonry fluid grid, with the date line above the vignettes. With no tasks, render the date alone.
+9:16 vertical, Everyday Doodle on warm paper. One continuous masonry fluid grid, with the date line above the vignettes. With no tasks, render the date alone.
 
 [shared blocks from Illustrated Page]
 

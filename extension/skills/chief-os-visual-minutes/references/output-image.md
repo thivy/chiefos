@@ -28,19 +28,19 @@ Use the Page, Section labels, illustration and Composition blocks below, with th
 ```
 **Page**
 
-16:9 horizontal, Everyday Doodle on warm ivory. Top to bottom: meeting line, `Meeting recap` and its moments, then `Next steps` and its actions. Omit a band's label and space when it has no items.
+16:9 horizontal, Everyday Doodle on warm paper. Top to bottom: meeting line, `Meeting recap` and its moments, then `Next steps` and its actions. Omit a band's label and space when it has no items.
 
 [shared blocks from Illustrated Page]
 
 **Section labels**
 
-Spell labels exactly `Meeting recap` and `Next steps`. Each present label sits alone on a full-width row, aligned to the grid's left edge. Leave equal, empty ivory bands above and below, each taller than the label.
+Spell labels exactly `Meeting recap` and `Next steps`. Each present label sits alone on a full-width row, aligned to the grid's left edge. Leave equal, empty warm-paper bands above and below, each taller than the label.
 
 **Key moment illustrations**
 
 - One vignette per supplied moment. Use one row for 1 to 4 moments; two rows for 5 to 8, with the column count rounded up from half the moment count; beyond 8, add rows with at most four columns. Equal-width cells, aligned columns, trailing cells left empty for odd counts.
 - Read left to right, then top to bottom, in timeline order. Never add filler or discard a moment to balance rows.
-- Art sits above its text. Directly below, in clear ivory: marker, heading, display label, summary note. Each moment stands visually alone in its own ivory space.
+- Art sits above its text. Directly below, in clear warm paper: marker, heading, display label, summary note. Each moment stands visually alone in its own warm-paper space.
 
 **Next step illustrations**
 
