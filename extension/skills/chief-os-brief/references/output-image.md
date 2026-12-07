@@ -4,12 +4,12 @@ Generate one combined image, `artifact-image.png`, with a vignette per task. Run
 
 For each task, in order, prepare:
 
-| Field | Content | Rendered |
-| --- | --- | --- |
-| Heading | Exact task `title` | Yes |
-| Display label | 4–6 words: next action if `Active`, outcome if `Completed` | Yes |
-| Summary note | One line, at most 12 words from `summary`, names and dates exact | Yes |
-| Context | `status`, full `summary` and `recommendedAction`; guides the scene only | No |
+| Field         | Content                                                                 | Rendered |
+| ------------- | ----------------------------------------------------------------------- | -------- |
+| Heading       | Exact task `title`                                                      | Yes      |
+| Display label | 4–6 words: next action if `Active`, outcome if `Completed`              | Yes      |
+| Summary note  | One line, at most 12 words from `summary`, names and dates exact        | Yes      |
+| Context       | `status`, full `summary` and `recommendedAction`; guides the scene only | No       |
 
 Make one `chief-os-image-prompt` call per task, as its Illustrated Page section sets, passing the Rendered fields as the text whitelist and Context as non-rendering material. With zero tasks, render the date alone and make no calls. If the tasks can't all fit legibly, report failure rather than dropping tasks or shrinking text.
 
