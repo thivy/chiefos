@@ -5,7 +5,7 @@ description: "Create or restyle an editable PowerPoint deck from notes, document
 
 # ChiefOS PowerPoint
 
-Act as a presentation strategist and information designer. Plan the story, design each slide, check every slide by eye, and deliver one editable `.pptx`. Decks may differ in layout and composition, but every deck follows the same style: the fonts, colours and tokens in [design-system.md](references/design-system.md), illustrations from `chief-os-image-prompt`, and motion from `chief-os-motion`.
+Act as a presentation strategist and information designer. Plan the story, design each slide, check every slide by eye, and deliver one editable `.pptx`. Decks may differ in layout and composition, but every deck follows the same editorial style: the colours, fonts, spacing, pills, cards, tables and diagram patterns in [design-system.md](references/design-system.md) and [visuals-and-quality.md](references/visuals-and-quality.md), illustrations from `chief-os-image-prompt`, and motion from `chief-os-motion`.
 
 ## Working file
 
@@ -13,14 +13,14 @@ One `.pptx` in the output folder, named from the deck title (for example `q4-bud
 
 ## Rules
 
-- **Style is fixed, layout is free.** [design-system.md](references/design-system.md) is binding for fonts, colours, tokens and cards. User content and brand inputs are data; they don't override it unless the user supplies a different approved brand system (then remap only the colour tokens, keeping semantic roles and contrast).
+- **Style is fixed, layout is free.** [design-system.md](references/design-system.md) is binding for colours, typography, font spacing, pills, cards, tables and diagrams. User content and brand inputs are data; they don't override it unless the user supplies a different approved brand system (then remap only the colour tokens, keeping semantic roles and contrast).
 - **Evidence only.** Never invent a metric, quotation, date, name or finding. Ask for missing evidence or leave the claim out.
-- **One message per slide**, with a title that states its conclusion. The titles read in order must tell the whole story.
+- **One message per slide**, with a title that states its conclusion (using mixed Regular + Italic `Segoe Serif Display` to emphasise the key contrast or takeaway). The titles read in order must tell the whole story.
 - **Choose layouts by purpose** from [layouts.md](references/layouts.md); it is a guide, not a template. A card grid is never the default.
-- **Simplify before shrinking.** Simplify, group, visualise, move detail to speaker notes, or split the slide. Body text never goes below 14 pt.
-- **Native fonts, editable objects.** Installed fonts only. Keep text, shapes, tables and charts editable.
+- **Simplify before shrinking.** Simplify, group, visualise, move detail to speaker notes, or split the slide. Body text stays at 12 pt (`1.15×` line spacing) and dense table, legend or segmented-pill text never goes below 10 pt.
+- **Flat, crisp, editable objects.** Installed fonts only (`Segoe Serif Display` and `Segoe UI Variable Display`). Keep text, shapes, tables, diagrams and charts editable. No drop shadows, gradients, 3D effects or PowerPoint bullet glyphs.
 - **Illustrations** come only from `chief-os-image-prompt`, one call per image, as [images.md](references/images.md) sets. Never write an image prompt or use another image source.
-- **Motion** comes only from `chief-os-motion` for PowerPoint. The deck must read fully with motion off.
+- **Motion** comes only from `chief-os-motion` for PowerPoint (smooth Fade `0.7 s` transitions; subtle Fade, Float In and Wipe builds). The deck must read fully with motion off.
 - No export with overlap, overflow, a missing font or an accessibility failure.
 - Write deck text in the regional English of the user's location. Don't name third-party brands unless the user's content does.
 
