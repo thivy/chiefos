@@ -1,6 +1,6 @@
 # Prism Grain Silhouette
 
-A minimalist, dreamlike, inspirational poster illustration: mostly greyscale and grainy, with one prism-rainbow glow, one small stylised figure and one oversized symbolic element. Apply the [text-free rules](text-free-rules.md).
+A minimalist, dreamlike, inspirational poster illustration: mostly greyscale and grainy, with one prism-rainbow glow, one small stylised figure and one oversized symbolic element.
 
 ## Scene
 

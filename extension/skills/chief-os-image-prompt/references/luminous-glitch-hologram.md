@@ -1,6 +1,6 @@
 # Luminous Glitch Hologram
 
-An editorial art poster of one glowing, translucent, glass-like subject on a near-black background, interrupted by a digital glitch effect. Apply the [text-free rules](text-free-rules.md).
+An editorial art poster of one glowing, translucent, glass-like subject on a near-black background, interrupted by a digital glitch effect.
 
 ## Scene
 
@@ -10,7 +10,7 @@ Render it as translucent, ethereal glass: [SURFACE_DETAIL], soft inner light, an
 
 A [GLITCH_STYLE] digital effect interrupts the image: [GLITCH_DESCRIPTION]. The fragments pick up [CORE_COLOUR], violet, magenta, teal and white, with slight chromatic aberration and an RGB channel split along their edges.
 
-- **[SUBJECT], [VIEW_ANGLE]:** one subject with delicate, layered or translucent parts (a peony in three-quarter side view; a jellyfish from below; a lighthouse in profile; a compass from above). Large solid objects and busy scenes work less well. Use a symbol from the text-free rules for a human idea.
+- **[SUBJECT], [VIEW_ANGLE]:** one subject with delicate, layered or translucent parts (a peony in three-quarter side view; a jellyfish from below; a lighthouse in profile; a compass from above). Large solid objects and busy scenes work less well. Use a symbol for a human idea.
 - **[SURFACE_DETAIL], [SECONDARY_ELEMENT]:** fine texture (layered petals with veins; faceted crystalline planes) and an optional small companion (a glass-winged butterfly with a faint curved line; soft concentric signal rings), or nothing.
 - **[CORE_COLOUR]:** golden amber-yellow, coral orange, rose pink, electric violet, ice blue or emerald.
 - **[GLITCH_STYLE]:** pick one. *Pixel-mosaic:* square pixel blocks and small mosaic tiles break from the subject's edges and drift into the dark. *Horizontal streak:* edges smear into long horizontal light streaks and stretched pixel bars like a corrupted video frame, with a few thin vertical beams.

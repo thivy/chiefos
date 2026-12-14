@@ -1,6 +1,6 @@
 # Blue-Glow Halftone Concept
 
-A conceptual poster in grayscale halftone collage with a single electric-blue glow. Two everyday objects combine into one visual metaphor. Apply the [text-free rules](text-free-rules.md).
+A conceptual poster in grayscale halftone collage with a single electric-blue glow. Two everyday objects combine into one visual metaphor.
 
 ## Scene
 

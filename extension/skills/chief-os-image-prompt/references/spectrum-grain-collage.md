@@ -1,6 +1,6 @@
 # Spectrum Grain Collage
 
-A grainy risograph and photocopy collage: a monochrome photo cut-out of one non-human subject with violet, burnt-orange and lime-green accents on warm cream paper. Apply the [text-free rules](text-free-rules.md).
+A grainy risograph and photocopy collage: a monochrome photo cut-out of one non-human subject with violet, burnt-orange and lime-green accents on warm cream paper.
 
 ## Scene
 
