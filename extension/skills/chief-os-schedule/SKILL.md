@@ -1,46 +1,43 @@
 ---
 name: chief-os-schedule
-description: "Create or update the single recurring ChiefOS schedule (morning and afternoon runs, default 7 AM and 4 PM), or grant ChiefOS its permissions up front so scheduled runs don't wait for approval."
+description: "Create or update ChiefOS morning and afternoon runs, or request permissions for unattended runs."
 ---
 
 # ChiefOS Schedule
 
-Create one recurring daily schedule in the user's local time zone with a morning and an afternoon run. Write every question and report per `chief-os-design`: Voice.
+Use `chief-os-design`: Voice for questions and reports. For permissions alone, go directly to step 4.
 
-## Workflow
+## 1. Choose the Run Times
 
-### 1. Choose the Run Times
+Use both supplied times or `default` (7:00 AM and 4:00 PM). Otherwise ask once for both, offering the default first, then morning alternatives 8:00 or 9:00 AM and afternoon alternatives 3:00 or 5:00 PM.
 
-When the request names both times, use them. Otherwise ask one question covering both, offering the default first: **7:00 AM and 4:00 PM (default)**; morning alternatives 8:00 AM or 9:00 AM; afternoon alternatives 3:00 PM or 5:00 PM. `default` selects 7:00 AM and 4:00 PM.
+## 2. Create or Update the Schedule
 
-### 2. Create or Update the Schedule
+Use one recurring agent schedule, never a calendar event, reminder or shell task. Update by name to avoid duplicates.
 
-Use a recurring agent schedule capability, not a calendar event, reminder, or shell task. Name it `Chief of Staff - Daily Assistant` so rerunning updates it in place instead of duplicating it.
+- Name: `Chief of Staff - Daily Assistant`
+- Daily: both times in the user's local time zone.
+- Mode: `Same conversation` unless explicitly asked for `New conversation`. Title if supported: `🌻 ChiefOS`.
+- Prompt: `Apply the chief-os-brief skill and complete its workflow for the current local time.`
 
-- **Run times:** the selected morning and afternoon times, daily, in the user's local time zone.
-- **Conversation mode:** `Same conversation` (`New conversation` only on explicit request). Title: `🌻 ChiefOS` when the capability can name it.
-- **Prompt:** `Apply the chief-os-brief skill and complete its workflow for the current local time.`
+If one schedule cannot support both times and the mode, leave existing settings unchanged. Give manual setup details, not a success report.
 
-If the capability can't hold both times on one schedule with that conversation mode, leave any existing schedule unchanged and return the configuration for manual setup; never claim success.
+## 3. Confirm the Result
 
-### 3. Confirm the Result
+Verify exactly one schedule with both times, zone and mode. Report creation or update with those settings.
 
-Verify exactly one schedule holds both run times, the time zone and the conversation mode, then report it created or updated with those settings.
+## 4. Request Permissions Up Front
 
-### 4. Request Permissions Up Front
+Run with the user present on creation or explicit permission requests, not time-only updates. Approvals last only in the owning conversation. For `New conversation`, skip and warn that each run will ask again.
 
-Scheduled runs are unattended, so an approval prompt stops a run. Run this step while the user is present: when this skill creates the schedule, or when the user asks for permissions (then run only this step). Skip it when only the times of an existing schedule change.
+In the owning conversation, explain once that Cowork will prompt for each action below. The user must choose always allow to prevent unattended runs from pausing.
 
-Tell the user in one message that Cowork will ask for approval of each action below and they must choose the option that always allows it. Those choices last for the current conversation only, so do this in the conversation that owns the schedule. With `New conversation`, skip this step and tell the user each run will ask again.
+Perform each action once in order, awaiting each result. Never retry failed or unknown results, address anyone except the signed-in user, send drafts or delete anything.
 
-Do each action once, in this order, and wait for each result:
+1. **OneDrive: Upload file content.** Create the ChiefOS folder if missing. Read and re-upload `todo.md` and `memory.md` unchanged. Initialise missing or empty files per `chief-os-brief`: Working files.
+2. **Outlook: Send email with attachments.** From the signed-in user to their primary mailbox, send `ChiefOS permission check` with `memory.md` as a regular attachment. Body: `ChiefOS uses this email to get your approvals. You can delete it.`
+3. **Outlook: Create reply draft.** Reply to that email, self only.
+4. **Outlook: Update draft.** Prepend `AI-GENERATED DRAFT. CHIEFOS USES THIS DRAFT TO GET YOUR APPROVALS. YOU CAN DELETE IT.`
+5. **Outlook: Create draft message.** New self-only draft, subject `ChiefOS permission check`, body the line above.
 
-1. **OneDrive: Upload file content.** Make sure the ChiefOS folder exists (create it if missing). For `todo.md` and `memory.md` there, read each file and upload the same content back unchanged. Create a missing or empty file as the Working files section of `chief-os-brief` describes.
-2. **Outlook: Send email with attachments.** Send one email from the signed-in user to their own primary mailbox, subject `ChiefOS permission check`, with `memory.md` attached as a regular file. Body: `ChiefOS uses this email to get your approvals. You can delete it.`
-3. **Outlook: Create reply draft.** Reply to that email, addressed only to the signed-in user.
-4. **Outlook: Update draft.** Add this line at the top of the reply draft: `AI-GENERATED DRAFT. CHIEFOS USES THIS DRAFT TO GET YOUR APPROVALS. YOU CAN DELETE IT.`
-5. **Outlook: Create draft message.** Create one new draft to the signed-in user only, subject `ChiefOS permission check`, with that line as its body.
-
-Never address these items to anyone else, send a draft, or delete anything (delete needs a different approval). Don't retry a failed or unknown result.
-
-Report each action as `Allowed` or `Failed` with the reason. Tell the user to delete the email and the two drafts named `ChiefOS permission check`. If the user did not choose the always-allow option for an action, say scheduled runs will wait at that action and they can ask for permissions again.
+Report each action as `Allowed` or `Failed` with reason. Ask the user to delete the `ChiefOS permission check` email and both drafts. For any action not always allowed, explain that runs will pause there and permissions can be requested again.

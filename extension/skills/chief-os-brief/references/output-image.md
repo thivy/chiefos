@@ -1,19 +1,16 @@
 # Briefing Visual
 
-Generate one combined image, `artifact-image.png`, with a vignette per task. Run after the briefing JSON is final, and read only `date` and `todo.items` from it.
+Read only `date` and `todo.items` from final briefing JSON. Generate one `artifact-image.png`, one vignette per task in order.
 
-For each task, in order, prepare:
+Follow Illustrated Page: one `chief-os-image-prompt` call per task. Text whitelist:
 
-| Field         | Content                                                                 | Rendered |
-| ------------- | ----------------------------------------------------------------------- | -------- |
-| Heading       | Exact task `title`                                                      | Yes      |
-| Display label | 4–6 words: next action if `Active`, outcome if `Completed`              | Yes      |
-| Summary note  | One line, at most 12 words from `summary`, names and dates exact        | Yes      |
-| Context       | `status`, full `summary` and `recommendedAction`; guides the scene only | No       |
+- Heading: exact `title`.
+- Display label: 4–6 words, `Active` next action or `Completed` outcome.
+- Summary note: one line, ≤12 words from `summary`, exact names and dates.
 
-Make one `chief-os-image-prompt` call per task, as its Illustrated Page section sets, passing the Rendered fields as the text whitelist and Context as non-rendering material. With zero tasks, render the date alone and make no calls. If the tasks can't all fit legibly, report failure rather than dropping tasks or shrinking text.
+Pass Context (`status`, full `summary` and `recommendedAction`) for scene guidance only, never rendered. Zero tasks: date alone, no calls. If tasks won't fit legibly, report failure; never drop tasks or shrink text.
 
-Assemble the final prompt from the Page block and Composition block below, with the shared blocks from Illustrated Page between them, filled as follows. Then generate the image as Illustrated Page sets, and report the number of `chief-os-image-prompt` calls made.
+Insert Illustrated Page shared blocks as shown, substituting below. Generate per Illustrated Page and report `chief-os-image-prompt` call count.
 
 - `{SCRIPT_TEXT}`: the date and vignette headings. `{SANS_TEXT}`: display labels and summary notes.
 - `{LARGE_SIZE}`: the date alone is larger. `{ACCENT_TEXT}`: the date.

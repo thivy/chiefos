@@ -5,52 +5,59 @@ description: "One ChiefOS motion style for web interfaces and PowerPoint decks: 
 
 # ChiefOS Motion
 
-One motion style, in two media. Motion explains, orients, or paces. It never decorates. A medium reference maps this style to code or to PowerPoint.
-
 ## Resolve the Medium
 
-Read only the reference that matches the work: [web.md](references/web.md) for web interfaces, [powerpoint.md](references/powerpoint.md) for decks. Read both, with the same tokens, when the work covers both.
+Read only [web.md](references/web.md) for interfaces or [powerpoint.md](references/powerpoint.md) for decks. For both, read both and share tokens.
 
 ## Invariants
 
-- **Purposeful.** Every animation orients, shows a relationship or sequence, gives feedback, or directs attention. Remove any that does none.
-- **Frequency.** The more often it is seen, the quieter it is. A per-screen transition is the subtlest motion.
-- **Spatial consistency.** Fixed chrome (title, footer, page number, navigation) never animates. A persisting element changes by continuity, not by leaving and returning.
-- **One style.** The same effects, tokens and easing everywhere, timed per screen as one movement with one finish.
-- **Reduced motion.** The static state is complete and correct; motion never carries meaning it lacks. Honour the reduced-motion setting.
-- **Cheap properties only.** Move, scale and fade; never animate a property that forces layout.
+- Animate only to orient, show relationships or sequence, give feedback or direct attention. Remove decoration.
+- Quieter with repetition; per-screen transitions are subtlest.
+- Never animate fixed chrome (title, footer, page number, navigation). Persistent elements change by continuity, never exit and re-enter.
+- Share effects, tokens and easing. Time each screen as one movement with one finish.
+- Move, scale and fade without forcing layout.
 
 ## Vocabulary
 
-- **Use:** fade, float in (short rise plus fade, for a supporting group), reveal/clip/line drawing (from where reading starts), stagger (peer items, `stagger-step`), crossfade, continuity/morph/shared-element transition, and the easing roles below.
-- **Limited:** delay (stagger only); hover and press feedback, scroll reveal (once per element), page/view transition (one for the whole product), skeleton (static or one fade), spinner (only for a wait the viewer caused; may loop linear; static under reduced motion), drag (as the interaction needs), pulse (once, on the one element that must stand out).
+- **Use:** the four effects and easing roles below, crossfade and peer stagger (`stagger-step`).
+- **Limited:** delay only for stagger; hover/press feedback; scroll reveal once per element; one page/view transition per product; skeleton static or one fade; spinner only for viewer-initiated waits (may loop linearly; static under reduced motion); drag as needed for interaction; one pulse on one essential element.
 - **Never:** slide in, scale in (except inside continuity), pop, bounce, spring, overshoot, direction-aware transitions, loops, marquee, shimmer, idle animation, typewriter, text morph, number tickers (a number fades in), parallax, scroll-driven animation, character motion.
 
 ## Tokens
 
-`motion-fast` 200 ms (text lines, small shapes, exits); `motion-base` 350 ms (groups, images, charts, cards, panels); `motion-slow` 500 ms (section dividers, continuity); `stagger-step` 100 ms between peer items; `stagger-max` 5 items (animate longer sets as one group); `budget` 1.5 s from the start of a screen or slide to its finished state; `transition` 400 ms, the one transition between screens or slides.
+- `motion-fast` 200 ms: text lines, small shapes, exits.
+- `motion-base` 350 ms: groups, images, charts, cards, panels.
+- `motion-slow` 500 ms: section dividers, continuity.
+- `stagger-step` 100 ms between peers; `stagger-max` 5 items (longer sets animate as one group).
+- `budget` 1.5 s from screen/slide start to completion.
+- `transition` 400 ms between screens or slides.
 
 ### Easing roles
 
-Entrances and responses to the viewer: ease-out. An element already on screen moving A to B: ease-in-out. Exits: ease-out at `motion-fast`. Never linear (except spinners), ease-in, bounce or auto-reverse. The medium reference gives the exact curve.
+Ease-out for entrances, viewer feedback and exits (`motion-fast`); ease-in-out for on-screen movement A to B. Never linear (except spinners), ease-in, bounce or auto-reverse. See medium reference for curves.
 
 ## The Four Effects
 
-Use only these: **Fade** (entrance, exit, transition); **Float in** (shortest rise the medium allows, with fade, for a supporting group); **Reveal** (wipe or clip of a line, axis, bar or timeline from where reading starts); **Continuity** (morph or shared-element transition when one element persists across states).
+Only **Fade** (entrance, exit, transition), **Float in** (shortest possible rise with fade for supporting groups), **Reveal** (wipe, clip or line drawing from reading start for lines, axes, bars or timelines), **Continuity** (morph or shared-element transition across states).
 
 ## Build Rules by Role
 
-Fixed chrome: none. Primary content (image, chart, table, diagram): arrives with the transition, or fade at `motion-base` when it must follow. Body points: fade at `motion-fast`, one paragraph at a time, with stagger. Supporting groups (callout, metric row, sidebar): float in at `motion-base` after the primary content. Peer items (cards, steps, pillars): fade with `stagger-step` in reading order, up to `stagger-max`. Line, axis, connector, timeline: reveal at `motion-base`. Chart: appears whole, by series only when order is the argument. Table: none, emphasise with colour. Large number: fade at `motion-base` with its label. Emphasis: one optional pulse after the screen has built.
+Build in reading order. Simplify screens with more than six animated groups.
 
-Animate text by paragraph, never by letter or word. Build in reading order. More than six animated groups on a screen means simplify it.
+- Primary image, chart, table or diagram: with transition; fade at `motion-base` only if it must follow. Charts appear whole unless series order is the argument. Tables: no animation; emphasise with colour.
+- Body points: stagger fades at `motion-fast`. Animate text by paragraph, never letter or word.
+- Supporting callout, metric row or sidebar: float in at `motion-base` after primary content.
+- Peer cards, steps or pillars: stagger fades by `stagger-step` up to `stagger-max`.
+- At `motion-base`: reveal lines, axes, connectors or timelines; fade large numbers with labels.
+- Optional emphasis: pulse once after build.
 
 ## Reduced Motion
 
-The static state, read with all motion off, must be complete and correct. No looping, auto-reversing or flashing motion (nothing flashes more than three times per second), and nothing starts from a timer alone. The medium reference says how the viewer turns motion off.
+Honour reduced motion per medium reference. With motion off, preserve all meaning in a complete, correct static state. No loops (except spinner above), auto-reversing, flashing (never more than three flashes per second) or timer-only starts.
 
 ## Workflow
 
-1. **Plan** before any code or slides: per screen or slide, the transition and each build with effect, token and trigger.
-2. **Apply** using tokens by name, never scattered literals.
-3. **Check** against this file and the medium reference; motion can't be seen in a still, so check from code or the animation list.
-4. **Report** effects, tokens, trigger mode and how to turn motion off. If a tool can't write animations, say so and give the plan; never fake motion.
+1. Before coding or making slides, plan each screen/slide transition and build (effect, token, trigger).
+2. Apply named tokens, never scattered literals.
+3. Check code or animation list, not stills, against both shared and medium rules.
+4. Report effects, tokens, trigger mode and how to disable motion. If tools can't write animations, disclose and supply the plan; never fake motion.

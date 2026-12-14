@@ -1,29 +1,14 @@
 ---
 name: chief-os-visual-minutes
-description: "Turn one meeting (transcript, recap, or chat) into a single illustrated visual-minutes page: key moments along the timeline plus follow-up actions with owners and due dates."
+description: "Turn one meeting transcript, recap or chat into an illustrated timeline and follow-up actions with owners and due dates."
 ---
 
 # ChiefOS Visual Minutes
 
-Turn one meeting into a single illustrated page with two bands: chronological key moments, then follow-up actions with owners and due dates.
+Use `chief-os-design`: Voice, local dates and source timing. Proceed without confirmation unless instructed to ask.
 
-## Working File
-
-`visual-minutes.png` in the output folder, replaced in place each run. Never create timestamped or backup copies.
-
-## Rules
-
-- **Evidence only.** Never invent a moment, decision, owner, date, number, commitment or attendee, and attribute a statement only to a speaker the source names. Use only the evidence `references/meeting-capture.md` allows; never infer from a title, agenda, tone or attendee list. Omit the item instead.
-- **Two collections only:** key moments (timeline order) and follow-up actions (order agreed). Never add a band, move items between bands, or reorder for visual effect.
-- Compose every image prompt through `chief-os-image-prompt`, once per item; never write your own. Produce one image.
-- Write every line per `chief-os-design`: Voice. Use the local time zone for dates and source timing for elapsed markers.
-
-## Workflow
-
-Run in order without pausing for confirmation, except where a reference says to ask.
-
-1. **Resolve and read the meeting** per `references/meeting-capture.md`. Stop and say so when the meeting hasn't happened or has no recap, transcript or chat. Never summarise from the invitation alone.
-2. **Build the two collections** per the same reference. If both are empty, report that no supported moments or actions were found and stop.
-3. **Report the breakdown in chat** before generating: key moments with markers, then follow-up actions with owner and due date (say where one wasn't recorded), under the labels `references/output-image.md` gives. Wording matches the image. Report gaps, conflicts and merges separately. This doesn't wait for approval.
-4. **Generate the image** per `references/output-image.md`, saving `visual-minutes.png`. Report the `chief-os-image-prompt` call count, which must equal the total items.
-5. **Report** the meeting, band counts and saved file, or the failure.
+1. **Resolve one meeting** per [Meeting Capture](references/meeting-capture.md). Stop and explain if no recap, transcript or chat exists. Never infer facts from invitations, agendas, tone or attendance. Attribute only to named speakers.
+2. **Build two collections** from evidence only: chronological moments, then actions in agreement order. Never move or reorder items for layout. If both are empty, report and stop.
+3. **Report in chat before generation** using [image labels and wording](references/output-image.md). Include markers, owners and due dates, noting missing values. Report gaps, conflicts and merges separately.
+4. **Generate one image** per the same reference. Replace `visual-minutes.png` in the output folder without backups or timestamped copies.
+5. **Report** meeting, band counts, saved file or failure, and `chief-os-image-prompt` call count (one per item).

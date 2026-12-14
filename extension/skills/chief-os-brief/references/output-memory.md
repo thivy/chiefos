@@ -1,8 +1,8 @@
 # Memory
 
-`memory.md` holds brief, factual, durable context that improves future triage: communication preferences, priority relationships, customer domains and aliases, recurring projects or escalation paths, and standing meeting preferences.
+Keep only durable triage facts in `memory.md`: communication and standing meeting preferences, priority relationships, customer domains and aliases, recurring projects or escalation paths.
 
-Exclude guesses, one-off or completed tasks, transient notes and deadlines. Update existing entries rather than duplicating, replace anything newer user input contradicts, and keep user-authored content. Use short one-idea bullets and omit unknown values. Fill placeholder domains only from reliable evidence.
+No guesses, unknowns, one-off/completed tasks, transient notes or deadlines. Require reliable evidence for placeholder domains. Use short single-idea bullets; update rather than duplicate. Preserve user text unless newer user input contradicts it.
 
 Template:
 

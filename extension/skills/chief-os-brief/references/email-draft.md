@@ -1,10 +1,10 @@
 # Email Draft
 
-Turn active email actions in `todo.md` into unsent Outlook drafts, without duplicates. Never send and never edit todos.
+Create or update Outlook drafts from `todo.md`. Never send, duplicate, delete or merge drafts, or edit todos.
 
-- **Eligible:** active tasks that originate from email and need a reply, approval, decision, follow-up or delivery, or that explicitly need an outbound email to verifiable recipients. Skip completed, waiting and non-email tasks. If none qualify, report that and stop.
-- **Evidence:** open the source link; confirm sender, participants, subject, asks, decisions and deadlines. Skip if already sent or resolved, or if recipients or content can't be verified. Use `memory.md` for relevant preferences.
-- **Existing drafts:** search Outlook Drafts, matching by conversation and source message, or else by recipients, normalised subject (ignore `Re:`/`Fw:`) and purpose. If several plausibly match, skip and report the ambiguity. Never delete or merge drafts.
-- **Action:** `Create` when no draft matches; `Update` when one matches and newer evidence materially changes the response (request, recipients, decision, deadline, commitment); `Unchanged` when it is already current; `Skip` otherwise. Don't update for wording alone.
-- **Compose:** reply in the original conversation (new mail only for non-replies) to verified recipients; reply-all only when every participant is needed. Start with a bold line `AI-GENERATED DRAFT. EXAMINE IT BEFORE YOU SEND IT.`, then a blank line. Answer the ask in the first sentence, add only needed context (about three short paragraphs at most), end with the next step, owner and date if known. Follow `chief-os-design`: Voice. Append the user's signature only if verified (else omit and report it). Mention attachments only if actually included. Update matched drafts in place, preserving the user's edits.
-- **Report** `Created`, `Updated`, `Unchanged` or `Skipped` per task with subject and reason, from tool results. Report save failures.
+- **Eligible:** active email-origin tasks needing reply, approval, decision, follow-up or delivery, or active tasks explicitly requiring outbound email to verifiable recipients. Exclude completed, waiting and non-email tasks. None: report and stop.
+- **Verify:** open source link; confirm sender, participants, subject, asks, decisions and deadlines. Skip if already sent, resolved or recipients/content unverifiable. Consult `memory.md` preferences.
+- **Match Outlook Drafts:** conversation and source message, else recipients, subject (ignore `Re:`/`Fw:`) and purpose. Multiple plausible matches: skip and report ambiguity.
+- **Action:** no match → `Create`; one current → `Unchanged`; one materially changed by newer evidence (request, recipients, decision, deadline, commitment; never wording alone) → `Update` in place preserving user edits; otherwise `Skip`.
+- **Compose:** verified recipients only; reply in-thread, reply-all only if everyone needed, new mail only for non-replies. Start with bold `AI-GENERATED DRAFT. EXAMINE IT BEFORE YOU SEND IT.` then blank line. Use `chief-os-design`: Voice. Answer first sentence; essential context only (~3 short paragraphs max); close with next step, owner and date if known. Append verified user signature or omit and report. Mention only included attachments.
+- **Report** tool-confirmed `Created`, `Updated`, `Unchanged` or `Skipped` per task with subject and reason; flag save failures.

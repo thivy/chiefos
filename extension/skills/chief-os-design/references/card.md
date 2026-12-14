@@ -1,26 +1,21 @@
 # Card
 
-The card of ChiefOS, in any medium. The medium sets sizes, spacing, and effects in its own units, and states only what differs from this file.
-
-## Use
-
-A card groups, contains, or compares peer items. Never nest a card in a card.
+Group or compare peers. Never nest cards. Align row tops and heights. Follow [Palette](palette.md) for surfaces and text. Each medium sets dimensions, spacing and effects.
 
 ## Surface
 
-- A rounded rectangle with a small radius, a faint Ink outline (the Card border tint), and a soft shadow. No gradient.
-- A card that holds an item takes a pastel. Rotate Sage, Lemon, Lilac, and Sand strictly in that order, in reading order. The four are peers, not status colours. Sky and Blush stay out of the rotation.
-- A card that only supports the others, such as an overview, is White, with no shadow and no corner marks.
-- Peer cards in one row share one height and one top edge.
-- Colours and text colours follow [palette.md](palette.md).
+Use a small corner radius, faint Ink outline (Card border) and soft shadow. No gradients.
+
+- Items: cycle Sage, Lemon, Lilac, Sand in reading order, never by status. Exclude Sky and Blush.
+- Supporting cards (including overviews): White, no shadow or corner marks.
 
 ## Parts and Order
 
-The order is fixed, and a card uses each part that it has content for:
+Include available parts in order:
 
-1. **Corner marks.** Four 2 × 2 grids of round Ink dots, one near each corner, at reduced opacity, behind the text and decorative. Using row-major indices, hide dot 3 at top left, 2 at top right, 1 at bottom left, and 0 at bottom right, which leaves three dots per corner.
-2. **Header.** One or two caption lines: a time or other short fact, then a source icon and a short label. Each line stays on one line.
-3. **Content.** The title, then the summary under it.
-4. **Footer.** Only when the card concerns a person: the name above the role. The medium decides whether to show a picture.
-5. **Next step.** Only when an action is owed: a full-width Hairline rule, then a lightbulb icon with the label `Next step`, then the action text. When the item is done, the action text takes a strike-through. In a row of peer cards, this part sits at the bottom of each card.
-6. **Toggle.** Web only, on a card that holds an item. It is always last.
+1. **Corner marks:** decorative 2 × 2 round Ink dots behind text at each corner, reduced opacity. Hide the inward dot (row-major indices 3, 2, 1, 0 in reading order).
+2. **Header:** one or two unwrapped captions: time or short fact, then source icon and label.
+3. **Content:** title above summary.
+4. **Footer:** for people only, name above role. Picture depends on medium.
+5. **Next step:** for actions only, align at row bottom. Full-width Hairline, then lightbulb and `Next step`, then action text. Strike through completed actions.
+6. **Toggle:** web item cards only, always last.

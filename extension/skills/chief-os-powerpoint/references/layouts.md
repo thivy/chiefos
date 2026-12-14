@@ -1,23 +1,44 @@
 # Slide Layouts
 
-A guide to choosing a layout by purpose, not a fixed template. Follow the frames, pills, cards, tables and diagram tokens in [design-system.md](design-system.md). Adapt a layout when the content needs it, keeping the `#F5F7EF` canvas, `Segoe Serif Display` + `Segoe UI Variable Display` typography and flat surface rules intact.
+Choose by purpose, not template. Adapt composition while keeping [design-system.md](design-system.md) frames, typography, colours, pills and cards. Use [visuals-and-quality.md](visuals-and-quality.md) for chart, table and diagram specifications and [images.md](images.md) for illustration limits. Positions and dimensions in inches; type and strokes in points.
 
-| Purpose | Layout | Notes |
-| --- | --- | --- |
-| Introduce | L01 Cover title, L02 Section divider | L01: centered `44 pt` `Segoe Serif Display` (Regular + Italic, `-1.0 pt` tracking) at `y = 1.19 in`, paired below with a centered `#E2F1F9` serif-italic subtitle pill (`15 pt`) and optional subtle full-bleed background illustration. L02: `36–44 pt` serif title with generous `#F5F7EF` space. |
-| Assert | L03 Executive statement | The statement is the slide, `36–44 pt` `Segoe Serif Display` with key contrast italicised. No cards or bullets. |
-| Explain | L04 Editorial columns, L05 Annotated visual | L04: two or three clean columns (`12 pt #3F3F3F`, `1.15×` line spacing) separated by `0.50 pt #C9CCC2` vertical hairlines, each headed by a `#6B6B6B` eyebrow and `#E2F1F9` serif-italic topic pill, with bottom-aligned `12 pt Italic #8A8A8A` takeaways. L05: full-bleed editorial visual (`13.333 × 7.5 in`) with a left-aligned `36 pt` serif title at `y = 0.46 in`, `#FFFFFF` callout pills (`0.75 pt #C9CCC2`, `12 pt #1A1A1A`) and hand-drawn `#3F3F3F` (`1.87 pt`) curved freeform arrows pointing to details. |
-| Immerse | L06 Full-page image | Edge-to-edge image with title in a clean upper zone (or subtle scrim only if contrast needs it). Title plus one short line. |
-| Showcase | L07 Image gallery | Two to four images with one crop ratio and consistent `12 pt #6B6B6B` captions, each with distinct evidence. |
-| Emphasise metrics | L08 Large number, L09 KPI pill strip | L08: one dominant `Segoe Serif Display` Italic figure with unit, period and a one-line `12 pt #3F3F3F` interpretation. L09: centered horizontal row of `#E1ECF7` full pills (`h = 0.38 in`) combining `16 pt Serif Italic` figures + `14 pt Sans` labels (used standalone or above a table/chart). |
-| Prove with data | L10 Data insight, L20 Heatmap table | L10: chart with direct labels, highlighting the insight in `#1A1A1A` / `#9FF2B5` or `#FEA28C` and neutralising context in `#C9CCC2` / `#DDDEDA`. L20: centered `36 pt` title + `#E1ECF7` KPI pill strip (`y = 1.38 in`) + full-width (`12.33 in`) or paired side-by-side (`6.10 in` each) tables with horizontal `0.50 pt #C9CCC2` rules only, `11 pt #6B6B6B` headers, `10 pt #1A1A1A` body, `10 pt Bold #1A1A1A` status/score column on 3-step pastel heatmap fills (warm `#F6ECB4`/`#FFD3C7`/`#FEA28C` or mint `#E2FAE8`/`#C4F6D0`/`#9FF2B5`), and a centered swatch legend at `y = 6.90 in`. |
-| Compare | L11 Comparison cards, L12 Before and after | L11: two or three equal-height `#FFFFFF` cards (`adj = 0.05`, `0.75 pt #C9CCC2`, no shadow) with eyebrow + optional outlined badge, `#E2F1F9` serif-italic topic pill, `12 pt #1A1A1A` lead, optional segmented-control indicator (`#F5F7EF` + `#DDDEDA`), `12 pt #3F3F3F` body (`1.15×`), `12 pt #8A8A8A` footer, and aligned `#FFFFFF` bottom summary pills at `y = 6.81 in` (solid or dashed). L12: current state left, future right, change shown by labels and structure. |
-| Sequence | L13 Process, L14 Vertical node timeline | L13: three to seven steps with `#E2F1F9` topic pills and progressive `#D9DBD3 → #3F3F3F` flow arrows. L14: embedded or standalone vertical `1.00 pt #C9CCC2` spine with `0.14 in` circular nodes (`#FFFFFF` + `#8A8A8A` standard, `#F5F7EF` + `#C9CCC2` muted/gap, `#E2F1F9` + `#8A8A8A` highlighted) and `12 pt #3F3F3F` step labels (`12 pt Italic #8A8A8A` for muted steps). |
-| Structure strategy | L15 Three pillars, L16 Four-part framework, L17 Matrix | Peers only. Use either L04 hairline-separated editorial columns or L11 flat white cards. A quadrant needs meaningfully named axes and direct labels. |
-| Explain systems | L18 Architecture & flow diagram | Left-aligned `36 pt` serif title (`y = 0.46 in`). Left actor/input `#E2F1F9` circle (`1.60 in`) + serif-italic pill + `#6B6B6B` caption → progressive 5-segment horizontal flow arrow (`#D9DBD3 → #3F3F3F`, `1.75 pt`) with `12 pt Italic` annotations → outer dashed boundary (`1.00 pt #B5B8AE`, `adj = 0.06`) with top-straddling `#FFFFFF` pill label → inner `#FFFFFF` system card (`0.75 pt #C9CCC2`) containing icon, eyebrow, `#E2F1F9` pill and grid of `#F5F7EF` recessed chip pills → downward `#8A8A8A` `1.25 pt` arrow through a `0.44 in` `#E2F1F9` circular badge to a `#FFFFFF` serif-italic output pill. |
-| Show narrowing | L19 Funnel | Stepped horizontal bars or proportional stages in `#E2F1F9` / `#E1ECF7` / `#C4F6D0`, each with a value or criterion. |
-| Add voice | L21 Quote | Short, real, attributed quote in `Segoe Serif Display` Italic (`24–32 pt`, `#1A1A1A`) with `12 pt #6B6B6B` attribution. Never manufacture or paraphrase. |
-| Recommend | L22 Recommendation and rationale | Narrow decision column (`#FFFFFF` card or `#E2F1F9` pill header) beside rationale columns separated by a `0.50 pt #C9CCC2` hairline. Separate facts, assumptions and recommendations. |
-| Manage risk | L23 Risks and mitigations | Heatmap table (L20) with warm risk ramp (`#F6ECB4`, `#FFD3C7`, `#FEA28C`) plus explicit severity text, owner and mitigation. |
-| Close with action | L24 Call to action | One `36 pt` serif decision statement plus two to three clean columns or cards of next steps with owner and timing. No generic "Questions?" slide unless asked. |
-| Support detail | L25 Appendix | Clearly marked with a `#6B6B6B` eyebrow; denser tables allowed down to `10 pt` data cells, never below accessibility minimums. |
+## Introduce or assert
+
+- **L01 Cover title:** centred hero (44, y 1.19), centred topic-style subtitle pill (15) below; optional subtle full-bleed background illustration.
+- **L02 Section divider:** 36–44 serif title, generous sage-paper space.
+- **L03 Executive statement:** just the 36–44 serif statement, contrast italicised. No cards or bullets.
+
+## Explain or showcase
+
+- **L04 Editorial columns:** two or three body columns separated by vertical hairlines. Each: muted eyebrow, topic pill, body, bottom-aligned italic note-ink takeaway.
+- **L05 Annotated visual:** full-bleed editorial visual (13.333 × 7.5), left editorial title, white callout pills with curved freeform arrows to details.
+- **L06 Full-page image:** edge-to-edge, not generated. Title in a clean upper zone plus one short line; subtle scrim only if needed for contrast.
+- **L07 Image gallery:** two to four images, distinct evidence, common crop ratio, consistent 12 pt muted captions.
+
+## Emphasise metrics or prove with data
+
+- **L08 Large number:** dominant Serif Italic figure, unit, period and one-line body interpretation.
+- **L09 KPI pill strip:** centred horizontal KPI row, standalone or above table/chart.
+- **L10 Data insight:** directly labelled chart; highlight insight, neutralise context.
+- **L20 Heatmap table:** centred structured title, L09 at y 1.38, full-width or paired tables with three-step warm or mint status/score column, centred swatch legend y 6.90.
+
+## Compare or sequence
+
+- **L11 Comparison cards:** two or three equal-height peer cards (`adj = 0.05`), standard anatomy with optional badge and segmented indicator. Align white solid/dashed bottom summary pills at y 6.81.
+- **L12 Before and after:** current left, future right; show change through labels and structure.
+- **L13 Process:** three to seven steps, topic pills and progressive flow arrows.
+- **L14 Vertical node timeline:** embedded or standalone spine with standard, muted/gap and highlighted nodes and step labels.
+
+## Structure strategy or systems
+
+- **L15 Three pillars, L16 Four-part framework, L17 Matrix:** peers only, using L04 columns or L11 cards. Give quadrants meaningful axes and direct labels.
+- **L18 Architecture & flow diagram:** left editorial title. Left actor/input circle with topic pill and muted caption → horizontal progressive five-segment arrow with italic annotations → dashed system boundary with top-straddling label → inner white panel with icon, eyebrow, topic pill and recessed chip grid → downward secondary arrow through circular icon badge to white Serif Italic output pill.
+- **L19 Funnel:** narrowing stepped horizontal bars or proportional stages in `#E2F1F9` / `#E1ECF7` / `#C4F6D0`, each labelled with value or criterion.
+
+## Add voice, recommend or close
+
+- **L21 Quote:** short genuine verbatim quote, Serif Italic 24–32, primary ink; 12 pt muted attribution. Never invent or paraphrase.
+- **L22 Recommendation and rationale:** narrow decision column (white card or topic pill header) beside hairline-separated rationale columns. Distinguish facts, assumptions and recommendations.
+- **L23 Risks and mitigations:** L20 warm risk ramp plus explicit severity text, owner and mitigation.
+- **L24 Call to action:** one 36 pt serif decision statement; two or three columns or cards of next steps with owners and timing. No generic “Questions?” unless requested.
+- **L25 Appendix:** mark with muted eyebrow. Denser tables allowed; data cells ≥10 pt, never below accessibility minimums.

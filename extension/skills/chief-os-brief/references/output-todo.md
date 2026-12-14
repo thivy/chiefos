@@ -4,22 +4,18 @@ Reconcile the live `todo.md` with this run's triage.
 
 ## Rules
 
-- Read active `- [ ]` and completed `- [x]` tasks. Keep active tasks unless resolved or merged; keep completed ones as history.
-- Match by source/thread and the specific obligation, not title or URL alone. A recorded completion stays completed despite unchanged source messages; a genuinely new obligation becomes a new task rather than reopening the old one.
-- A task ending with the `Reopened.` mark stays active until the user completes it, even if the source looks resolved. Keep the mark when merging or updating it.
-- Create one `Active` task per outstanding user-owned response, decision, approval, delivery, preparation, conflict or follow-up. Skip FYI and noise. Merge duplicates, keeping the strongest label, earliest deadline, clearest owner and best link.
-- Mark `Completed` only on explicit user confirmation or source evidence of resolution, never because time passed.
-- Fields follow `TodoItem` in [output-briefing.md](output-briefing.md). `title`: imperative, max 8 words (`Send the Contoso renewal price to Sam`). `summary`: one sentence on why it matters. `recommendedAction`: next step or completion note. `sourceContext`: the source label only. `url`: from the originating item.
-- Replace `todo.md` in place. The briefing's `todo.items` holds active tasks plus completions confirmed by this run, not all history.
+- Retain active `- [ ]` unless resolved or merged, completed `- [x]` as history. Match source/thread **and** obligation, never title or URL alone. Unchanged messages never reopen completions; new obligations get new tasks.
+- Mark `Completed` only on explicit user confirmation or source resolution evidence, never elapsed time. Trailing `Reopened.` overrides source resolution until user completion; preserve through updates/merges.
+- One `Active` task per outstanding user-owned response, decision, approval, delivery, preparation, conflict or follow-up. Ignore FYI/noise. Merge duplicates using strongest label, earliest deadline, clearest owner and best link.
+- [TodoItem](output-briefing.md): imperative `title` ≤8 words (`Send the Contoso renewal price to Sam`); `summary` one sentence explaining importance; `recommendedAction` next step or completion note; `sourceContext` source label only; originating `url`.
+- Replace `todo.md` in place. Include only active tasks and completions confirmed this run in `todo.items`.
 
-## Status changes (made by the app's task toggle)
+## Status changes
 
-Edit only the one task line, found by its exact bold title and `Link:` URL; leave every other line untouched.
+App toggle: edit only the line matching exact bold title and `Link:` URL. Unless exactly one matches, report and change nothing. Already requested status: no-op.
 
 - **Done:** move to the end of `## Completed`, `- [ ]` → `- [x]`, `Next step:` → `Completed:`, remove a trailing `Reopened.`.
 - **Not done:** move to the end of `## Active`, `- [x]` → `- [ ]`, `Completed:` → `Next step:`, append ` Reopened.`.
-
-If the line already has the new status, do nothing. If it isn't found exactly once, change nothing and report it.
 
 ## Template
 

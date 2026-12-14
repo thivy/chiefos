@@ -1,6 +1,6 @@
 # Motion for the Web
 
-Maps the [motion style](../SKILL.md) to CSS and JavaScript. Use the tokens by name, as custom properties, and never as scattered literal values.
+Apply [motion style](../SKILL.md) in CSS and JavaScript via named custom properties, never scattered literals.
 
 ## Tokens
 
@@ -18,24 +18,24 @@ Maps the [motion style](../SKILL.md) to CSS and JavaScript. Use the tokens by na
 }
 ```
 
-`--motion-press` is for hover and press feedback only. It is the one token that the shared style does not set, because a pointer needs a faster answer than a slide.
+Web-only `--motion-press` speeds hover and press feedback only.
 
 ## Effects
 
 - **Fade:** `opacity` 0 to 1, `--ease-out`, `--motion-fast` for text, `--motion-base` for groups.
 - **Float in:** `opacity` and `translateY(var(--float-distance))` to 0, `--ease-out`, `--motion-base`. Never more than 12px.
 - **Reveal:** `clip-path: inset(0 100% 0 0)` to `inset(0)` (or the logical-direction equivalent), `--ease-out`, `--motion-base`.
-- **Continuity:** View Transitions API with a shared `view-transition-name`, or a `transform` layout animation from the old box to the new, `--ease-in-out`, `--motion-slow`. Fall back to Fade.
+- **Continuity:** View Transitions API with shared `view-transition-name` or `transform` from old box to new, `--ease-in-out`, `--motion-slow`. Fall back to Fade.
 
 ## Rules
 
 - Animate `transform`, `opacity` and `clip-path` only; never `width`, `height`, `top`, `left`, `margin` or `padding`.
-- Popovers and menus grow from their trigger (`transform-origin`), scale from 0.96 or more, always with a fade.
-- Press: `transform: scale(0.97)` at `--motion-press`. Hover changes colour or opacity only, under `@media (hover: hover)`. Neither is ever the only signal.
-- Use CSS transitions, not keyframes, for reversible state. Exits follow the shared exit role.
+- Popovers and menus: fade and scale from ≥0.96 with trigger as `transform-origin`.
+- Press: `transform: scale(0.97)` at `--motion-press`. Hover: colour or opacity only under `@media (hover: hover)`. Neither as sole signal.
+- Reversible state: CSS transitions, not keyframes. Follow shared exit role.
 - Stagger with `animation-delay: calc(var(--i) * var(--stagger-step))` for at most five items.
-- One route transition for the product: Fade at `--motion-transition`, same both directions. Scroll reveal runs once per element. No scrubbing or parallax.
-- `will-change` only on an element about to animate. Changing numbers use `tabular-nums`, no ticker. Skeletons are static or one Fade.
+- All routes: Fade at `--motion-transition` both ways. Scroll reveal once per element. No scrubbing or parallax.
+- `will-change` only just before animation. Changing numbers: `tabular-nums`, no ticker. Skeletons: static or one Fade.
 
 ## Reduced Motion
 
@@ -53,8 +53,8 @@ Maps the [motion style](../SKILL.md) to CSS and JavaScript. Use the tokens by na
 }
 ```
 
-Under `reduce`, drop float, reveal, scale and continuity; keep a Fade of 150ms or less only to avoid a hard flash. For JS-driven animation read `matchMedia("(prefers-reduced-motion: reduce)")` and listen for changes (one hook in React).
+Under `reduce`, drop float, reveal, scale and continuity; Fade ≤150ms only to avoid a hard flash. JS animations: read `matchMedia("(prefers-reduced-motion: reduce)")` and listen for changes (one React hook).
 
 ## Check
 
-Every duration, delay and curve is a token; only `transform`, `opacity` and `clip-path` animate; nothing uses a Never term; the page works with reduced motion set and with CSS animation off; focus stays visible and is never moved by animation.
+Verify tokenised durations, delays and curves; only allowed properties animate; no Never terms. Test with reduced motion and CSS animation off. Animation must never hide or move focus.

@@ -1,6 +1,6 @@
 # Briefing Output
 
-Schema for the in-memory briefing, shared by the app and the email.
+Share JSON with `/app` and email in memory this run only. Never save elsewhere.
 
 ## 1. Schema
 
@@ -49,12 +49,11 @@ interface DailyBriefing {
 
 ### Rules
 
-- Emit exactly these properties; use `null` only where allowed. Every `url` is a non-empty absolute deep link; omit an item rather than invent one.
-- `date` is the local date in full, e.g. `Wednesday, 23 September 2026`. `timestamp` and `deadline` follow `chief-os-design`: Voice.
-- Once the to-do list is final, set each message's `taskTitle` to the exact `title` of the `todo.items` entry it created or supports, else `null`. Each non-null value matches exactly one entry.
-- Before rendering, check that names, dates, times and status agree wherever repeated, and that `summary` and `recommendedAction` meet their length limits.
-- Keep the JSON in memory for the run and give it to `/app`; don't save it elsewhere.
+- Exact properties and nullability. Require non-empty absolute deep links (`url`); omit rather than invent.
+- Full local `date`, e.g. `Wednesday, 23 September 2026`. `timestamp` and `deadline`: `chief-os-design` Voice.
+- After finalising `todo.items`, set each message's `taskTitle` to the exact `title` of the task it created or supports (exactly one match), otherwise `null`.
+- Before rendering, verify consistent names, dates, times and status; check `summary` and `recommendedAction` lengths.
 
 ## 2. Render
 
-Preserve item wording and order and omit null fields. An empty section keeps its heading and shows muted `There are no items.` with no card. Insert text as text, never markup; escape `&`, `<`, `>` (and `"` in attributes) when building HTML strings. Page order: greeting, name and date, Overview (`summary` beside the image), Email, Calendar, Teams Chat, Meeting Recaps, Other Tasks.
+Keep wording and order; omit nulls. Empty section: heading and muted `There are no items.`, no card. Text only, never markup; in HTML strings escape `&`, `<`, `>` and, in attributes, `"`. Page order: greeting, name and date, Overview (`summary` beside image), Email, Calendar, Teams Chat, Meeting Recaps, Other Tasks.
