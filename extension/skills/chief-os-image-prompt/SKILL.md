@@ -9,7 +9,7 @@ description: "Compose one ChiefOS image prompt. Use only when explicitly named."
 
 Default to Everyday Doodle. For an unknown style, list the options and stop. Read the selected reference in full. Never mix styles.
 
-Only these styles support rendered text:
+Illustrations with optional text:
 
 - [Everyday Doodle](references/everyday-doodle.md): witty task vignettes
 - [Scientific Editorial](references/scientific-editorial.md): systems, processes, research
@@ -21,11 +21,27 @@ Text-free posters:
 - [Blue-Glow Halftone Concept](references/blue-glow-halftone.md): two objects, one metaphor
 - [Luminous Glitch Hologram](references/luminous-glitch-hologram.md): technology, AI, data
 
+Text-free illustrations:
+
+- [Whimsical Folk-Art Acrylic](references/whimsical-folk-art-acrylic.md): patterned forms, rolling landscapes
+- [Bioluminescent Macro Organism](references/bioluminescent-macro-organism.md): luminous living textures
+- [Mid-Century Storybook Gouache](references/mid-century-storybook-gouache.md): playful picture-book vignettes
+- [Nostalgic Anime Background Art](references/nostalgic-anime-background-art.md): weathered places, dappled light
+- [Scratchy Ink with a Single Spot Colour](references/scratchy-ink-single-spot-colour.md): quiet moments, one bright detail
+
+Design studies with readable annotations:
+
+- [Concept Artist Sketchbook Spread](references/concept-artist-sketchbook-spread.md): variations across two pages
+- [Technical Blueprint Pen-and-Wash](references/technical-blueprint-pen-and-wash.md): one precise cutaway
+- [Retro-Futurist Inventor Sketch](references/retro-futurist-inventor-sketch.md): playful hybrid inventions
+
 ## Compose
 
 - Fill placeholders from the input. Include all scene, treatment and avoid rules.
 - Preserve meaning, count and order. Use one coordinated vignette or study per item. Never invent facts or subjects.
-- Render only whitelisted fields, verbatim. Use context only for subjects, poses and composition. Mark instructions as non-rendering.
+- Keep context and instructions non-rendering. An empty whitelist or no-text request overrides style annotations: omit all lettering, numbers and label leaders. Never imitate writing or add filler digits.
+- If given a whitelist, render only those fields verbatim. Otherwise, only design studies may add text: compose a few short labels from visible features. Use numbers only for supplied values with their original units or exact counts of visible items.
+- In design studies, quote each exact label in the prompt and specify which feature it points to. Omit unsupported annotations.
 - Respect object and character exclusions. Match each object's transformation to the pose and point of contact.
 
 ## Return

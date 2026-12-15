@@ -29,6 +29,38 @@ const IMAGE_STYLES = [
     name: "Luminous Glitch Hologram",
     description: "One glowing glass subject on black, for technology and data.",
   },
+  {
+    name: "Whimsical Folk-Art Acrylic",
+    description: "Rounded forms painted with dots and stripes against rolling hills.",
+  },
+  {
+    name: "Bioluminescent Macro Organism",
+    description: "A familiar shape grown from glowing tissue, seen up close.",
+  },
+  {
+    name: "Mid-Century Storybook Gouache",
+    description: "Playful, dry-brushed shapes clustered on cream paper.",
+  },
+  {
+    name: "Nostalgic Anime Background Art",
+    description: "Cel-shaded subjects in sunlit, hand-painted surroundings.",
+  },
+  {
+    name: "Scratchy Ink with a Single Spot Colour",
+    description: "Loose black ink on white, with one small detail in colour.",
+  },
+  {
+    name: "Concept Artist Sketchbook Spread",
+    description: "Two open pages of ink studies and watercolour variations.",
+  },
+  {
+    name: "Technical Blueprint Pen-and-Wash",
+    description: "A single cutaway in fine black ink with selective colour washes.",
+  },
+  {
+    name: "Retro-Futurist Inventor Sketch",
+    description: "An everyday object reinvented in scratchy ink and bold marker.",
+  },
 ];
 
 const SUPPORTING_SKILLS = [
@@ -129,11 +161,9 @@ function SkillsSection() {
             </CardHeader>
             <CardContent>
               <div>
-                Composes an illustration prompt in a named style: Everyday Doodle, Scientific
-                Editorial, or one of four text-free poster styles. It returns the prompt only, which
-                keeps every vignette in your briefing image and visual minutes consistent and true
-                to the facts. The first two styles can carry text. The four poster styles show no
-                text, which suits deck illustrations.
+                Composes a prompt in one of {IMAGE_STYLES.length} styles without generating the
+                image. Everyday Doodle and Scientific Editorial support supplied text. The sketchbook,
+                blueprint and inventor styles label visible details. The other styles omit text.
               </div>
               <ul className="grid grid-cols-1 gap-x-8 gap-y-3 pt-6 sm:grid-cols-2 lg:grid-cols-3">
                 {IMAGE_STYLES.map((style) => (

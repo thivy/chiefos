@@ -1,6 +1,6 @@
 # Blue-Glow Halftone Concept
 
-A text-free Swiss editorial poster: two unlikely objects form one metaphor. Vertical 4:5 unless specified.
+A text-free Swiss editorial poster: two unlikely objects form one metaphor.
 
 - **[PRIMARY_SUBJECT], [SECONDARY_OBJECT]:** contrasting objects, animals, plants, architecture or natural forms.
 - **[INTERACTION]:** describe their physical connection in one sentence, e.g. a paper aeroplane's nose rests in a chess queen's crown.

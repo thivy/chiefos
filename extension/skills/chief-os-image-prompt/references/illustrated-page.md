@@ -4,7 +4,7 @@ The calling skill supplies content and layout, assembles the prompts and generat
 
 ## Per-Item Calls
 
-Call `chief-os-image-prompt` once per item in order. Whitelist rendered fields, keep context non-rendering and exclude previously chosen objects and characters. Reserve ratio and layout for assembly.
+Call `chief-os-image-prompt` once per item in order. Whitelist rendered fields, keep context non-rendering and exclude previously chosen objects and characters. Reserve page layout for assembly.
 
 Request one detailed, self-contained Everyday Doodle vignette on warm paper. Set handwritten headings and regular sans markers, labels and notes in warm-black at one size beside or below the art. Avoid stock metaphors: handshakes, currency symbols, trophies, bullseyes and rockets.
 

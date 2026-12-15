@@ -1,6 +1,6 @@
 # Spectrum Grain Collage
 
-A bold, text-free risograph poster with 90s zine grain and Y2K glitch accents. Vertical 4:5 unless specified.
+A bold, text-free risograph poster with 90s zine grain and Y2K glitch accents.
 
 - **[MAIN_SUBJECT]:** one animal, object, landscape or structure. For people, substitute a statue, faceless mannequin, wooden manikin, retro robot, halftone silhouette or symbolic animal.
 - **[SECONDARY_OBJECTS]:** two objects supporting the idea.

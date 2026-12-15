@@ -19,10 +19,11 @@ Pass:
 - **Content:** one idea from the slide title and points; no added claims, numbers, names or facts.
 - **Text whitelist:** empty; keep slide text editable and separate.
 - **Style:** deck style name.
-- **Format:** nearest common aspect ratio from region dimensions in inches; one ratio per gallery.
 - **Exclusions:** all objects and characters from every earlier deck call.
 
 ## Generate and place
+
+Set the output format in the image generator, not the prompt. Use the nearest common aspect ratio to the slide region, shared across each gallery.
 
 Generate from the returned prompt; verify non-empty output. Retry generation once on failure, then switch to a text-led layout and report if still unsuccessful. Keep working images outside the output folder. Place unstretched. Alt text explains subject and purpose without repeating the title. No independent animation: enter with transition or fade per `chief-os-motion`.
 

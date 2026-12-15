@@ -1,6 +1,6 @@
 # Prism Grain Silhouette
 
-A calm, dreamlike, text-free poster. Vertical 4:5 unless specified.
+A calm, dreamlike, text-free poster.
 
 - **[FIGURE]:** one small faceless silhouette defined by clothing and pose. Use a smooth blank head, simplified anatomy and matte paper cut-out shading. No realistic features or photography.
 - **[HERO_ELEMENT]:** one oversized symbol, such as a translucent poppy bending over the figure.

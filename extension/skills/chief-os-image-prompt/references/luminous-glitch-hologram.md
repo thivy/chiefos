@@ -1,6 +1,6 @@
 # Luminous Glitch Hologram
 
-A text-free poster blending [REAL_WORLD_STYLE] photography with generative glitch art. Vertical 4:5 unless specified.
+A text-free poster blending [REAL_WORLD_STYLE] photography with generative glitch art.
 
 - **[SUBJECT]:** one delicate, layered form, such as a peony or jellyfish. Symbolise human ideas. If essential, use a faceless glass mannequin or particle wireframe, never a realistic person.
 - **[CORE_COLOUR]:** amber, coral, rose, electric violet, ice blue or emerald.
