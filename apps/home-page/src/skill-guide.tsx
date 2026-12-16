@@ -43,6 +43,13 @@ const guides: Record<SkillId, { title: string; description: string; example: str
     example:
       "Write an Everyday Doodle prompt for a sailor in a walnut shell boat with a yellow paper sail.",
   },
+  "illustrated-page": {
+    title: "Plan an illustrated page",
+    description:
+      "Arrange several scenes in one prompt for an image generator. Choose a style, set the reading order and supply the exact text, or ask for a page without text.",
+    example:
+      "Show a garden growing in three scenes from left to right in Mid-Century Storybook Gouache. Use the same red pot throughout. Caption the scenes “Plant the seed”, “Water the sprout” and “Pick the tomatoes”. No other text.",
+  },
   motion: {
     title: "Choose how things move",
     description:
@@ -242,24 +249,24 @@ function CopyBlock({
 
 function IllustratedPages({ style }: { style: string | null }) {
   const selected = pageExamples.find(({ id }) => id === style);
-  const href = "?topic=chief-os-image-prompt&reference=illustrated-page.md";
+  const { command } = SKILLS["illustrated-page"];
   return (
     <section>
-      <h2 id="illustrated-pages">Illustrated Page</h2>
+      <h2 id="illustrated-pages">Illustrated Page examples</h2>
       <p>
         One page, four scenes. The artwork changes, but the type follows the{" "}
         <a href="?topic=chief-os-powerpoint&reference=design-system.md#typography">
           PowerPoint Design System
         </a>
-        . Choose a style to copy its sailing-day example, or read the{" "}
-        <a href={`${href}#skill-content`}>shared layout instructions</a>.
+        . Choose a style to copy its sailing-day example. For a single illustration, see{" "}
+        <a href="?topic=chief-os-image-prompt#instructions">Image prompts</a>.
       </p>
       <nav className="docs-gallery docs-pages" aria-label="Illustrated Page examples">
         {pageExamples.map(({ id, title, image }) => (
           <a
             key={id}
             className="docs-thumbnail"
-            href={`${href}&style=${id}#page-example`}
+            href={`?topic=${command.slice(1)}&style=${id}#page-example`}
             aria-current={selected?.id === id ? "page" : undefined}
           >
             <SailingPage image={image} />
@@ -277,7 +284,7 @@ function IllustratedPages({ style }: { style: string | null }) {
           <CopyBlock
             key={selected.id}
             heading={{ id: "page-example", title: selected.title }}
-            text={`/chief-os-image-prompt Compose one Illustrated Page prompt in ${selected.title} style. Follow the PowerPoint Design System typography: title it “Sailing day” in Segoe Serif Display (Georgia fallback), with only “day” italic. Arrange four scenes in two rows, left to right, with clear space and no dividing lines. ${selected.scenes} Set these exact captions in regular Segoe UI Variable Display (Segoe UI, then Arial fallback) below the matching scenes: ${pageCaptions.map((caption) => `“${caption}”`).join(", ")}. Keep the artwork itself text-free. No other words or numbers.`}
+            text={`${command} Compose one page prompt in ${selected.title} style. Follow the PowerPoint Design System typography: title it “Sailing day” in Segoe Serif Display (Georgia fallback), with only “day” italic. Arrange four scenes in two rows, left to right, with clear space and no dividing lines. ${selected.scenes} Set these exact captions in regular Segoe UI Variable Display (Segoe UI, then Arial fallback) below the matching scenes: ${pageCaptions.map((caption) => `“${caption}”`).join(", ")}. Keep the artwork itself text-free. No other words or numbers.`}
           />
         </div>
       )}
@@ -299,16 +306,15 @@ function SkillGuide({
   const file = files.find(({ name }) => name === params.get("reference")) ?? files[0];
   const topic = command.slice(1);
   const isGallery = skill === "image-prompt";
+  const isPage = skill === "illustrated-page";
   const styleExample = isGallery && styleExamples[file.name];
-  const cards = files
-    .filter(({ name }) => !isGallery || name !== "illustrated-page.md")
-    .map(({ name, title }) => ({
-      name,
-      title,
-      thumbnail: isGallery
-        ? thumbnails[`./assets/image-prompts/${name.replace(/\.md$/, ".avif")}`]
-        : undefined,
-    }));
+  const cards = files.map(({ name, title }) => ({
+    name,
+    title,
+    thumbnail: isGallery
+      ? thumbnails[`./assets/image-prompts/${name.replace(/\.md$/, ".avif")}`]
+      : undefined,
+  }));
 
   return (
     <>
@@ -323,7 +329,8 @@ function SkillGuide({
           {isGallery && (
             <p>
               Choose a sailboat style to copy its example prompt, or explore{" "}
-              <a href="#illustrated-pages">Illustrated Page examples</a> for a sequence of scenes.
+              <a href="?topic=chief-os-illustrated-page#illustrated-pages">Illustrated Page</a> for
+              a sequence of scenes.
             </p>
           )}
           <nav
@@ -372,22 +379,15 @@ function SkillGuide({
           )}
         </section>
       )}
-      {isGallery && (
-        <IllustratedPages
-          style={file.name === "illustrated-page.md" ? params.get("style") : null}
-        />
-      )}
+      {isPage && <IllustratedPages style={params.get("style")} />}
       <section>
         <CopyBlock key={file.name} text={file.source} html={file.html} />
-        {files.length > 1 && (
+        {(isPage || files.length > 1) && (
           <a
-            href={file.name === "illustrated-page.md" ? "#illustrated-pages" : "#instructions"}
+            href={isPage ? "#illustrated-pages" : "#instructions"}
             className="mt-6 inline-block text-sm underline underline-offset-4"
           >
-            &uarr;{" "}
-            {file.name === "illustrated-page.md"
-              ? "Illustrated Page examples"
-              : "All instructions and references"}
+            &uarr; {isPage ? "Illustrated Page examples" : "All instructions and references"}
           </a>
         )}
       </section>

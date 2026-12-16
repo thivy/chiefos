@@ -1,5 +1,6 @@
 type EntryId = "schedule" | "brief" | "visual-minutes" | "powerpoint";
-type HelperId = "image-prompt" | "motion" | "design";
+const HELPER_IDS = ["image-prompt", "illustrated-page", "motion", "design"] as const;
+type HelperId = (typeof HELPER_IDS)[number];
 type SkillId = EntryId | HelperId;
 type SkillStatus = "idle" | "running" | "waiting" | "done";
 
@@ -49,10 +50,11 @@ const initialState: FlowState = {
     "visual-minutes": "idle",
     powerpoint: "idle",
     "image-prompt": "idle",
+    "illustrated-page": "idle",
     motion: "idle",
     design: "idle",
   },
-  calls: { "image-prompt": 0, motion: 0, design: 0 },
+  calls: { "image-prompt": 0, "illustrated-page": 0, motion: 0, design: 0 },
   edges: [],
   inputs: [],
   artifacts: [],
@@ -74,7 +76,7 @@ function addUnique<T>(list: readonly T[], items: readonly T[]): T[] {
 // A helper call is synchronous: the helper runs inside one event, and is done at the next.
 function settleHelpers(state: FlowState): FlowState {
   const skills = { ...state.skills };
-  for (const helper of ["image-prompt", "motion", "design"] as const) {
+  for (const helper of HELPER_IDS) {
     if (skills[helper] === "running") skills[helper] = "done";
   }
   return { ...state, skills };
@@ -119,7 +121,7 @@ function reducer(state: FlowState, event: FlowEvent): FlowState {
   }
 }
 
-export { initialState, reducer };
+export { HELPER_IDS, initialState, reducer };
 export type {
   ArtifactId,
   EdgeId,

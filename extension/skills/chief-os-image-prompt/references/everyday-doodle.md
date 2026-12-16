@@ -13,4 +13,4 @@ Place one photorealistic [EVERYDAY_OBJECT] against a warm studio background, wit
 
 A [CARTOON_CHARACTER] interacts with the object through visible contact: holding, climbing, pulling, balancing or riding etc. Choose object, transformation and pose together so the interaction is physically coherent, humorous or meaningful, and understandable without text.
 
-On illustrated pages, use warm paper. Keep the hand-drawn treatment in the artwork and follow [Illustrated Page](illustrated-page.md) for all type.
+For an illustrated page, use warm paper and keep the hand-drawn treatment in the artwork.

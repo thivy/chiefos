@@ -61,10 +61,22 @@ const BRIEF_BODY: FlowStep[] = [
     how: "It asks the picture maker once for each task. This example has three tasks, so it asks three times.",
   },
   {
+    event: {
+      type: "helper_called",
+      caller: "brief",
+      helper: "illustrated-page",
+      use: "Page layout",
+      calls: 1,
+    },
+    title: "Illustrated Page lays out the task grid",
+    why: "You can see which caption goes with each task.",
+    how: "It combines the date, three picture prompts and their captions into one page prompt.",
+  },
+  {
     event: { type: "artifact_saved", skill: "brief", artifact: "Briefing image" },
     title: "Brief makes the briefing image",
     why: "The image shows your tasks at a glance.",
-    how: "The three illustrations are joined into one page. If the image fails, the brief carries on without it and no email is sent.",
+    how: "The brief sends the page prompt to the image generator. If the image fails, the brief carries on without it and no email is sent.",
   },
   {
     event: {
@@ -240,10 +252,22 @@ const RUNS: Record<EntryId, FlowRun> = {
         how: "It asks the picture maker once for each item: seven moments, then three actions.",
       },
       {
+        event: {
+          type: "helper_called",
+          caller: "visual-minutes",
+          helper: "illustrated-page",
+          use: "Page layout",
+          calls: 1,
+        },
+        title: "Illustrated Page groups the meeting notes",
+        why: "Decisions and follow-up actions need to be easy to tell apart.",
+        how: "It combines the ten picture prompts and captions into one page prompt, with the meeting recap above the next steps.",
+      },
+      {
         event: { type: "artifact_saved", skill: "visual-minutes", artifact: "Meeting page" },
         title: "It saves one page",
         why: "The page shows the key moments first, then the follow-up actions.",
-        how: "The ten illustrations are joined into one page. If you make it again, the page is replaced, not copied.",
+        how: "Meeting minutes sends the page prompt to the image generator. If you make it again, the page is replaced, not copied.",
       },
       {
         event: { type: "skill_finished", skill: "visual-minutes" },

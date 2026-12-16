@@ -1,6 +1,11 @@
-# Illustrated Page
+---
+name: chief-os-illustrated-page
+description: "Compose one image prompt for a page of related illustrations, such as a sequence of scenes, a task grid or a meeting recap. Arrange groups, headings and captions in reading order."
+---
 
-Illustrated Page is a layout, not a style. Use the requested [illustration style](../SKILL.md#style) or the skill default throughout. All lettering follows the PowerPoint Design System (`chief-os-powerpoint/references/design-system.md`, Typography and Text Ink Ramp), regardless of illustration style.
+# ChiefOS Illustrated Page
+
+Compose a single page prompt, not an image. Use one style from `chief-os-image-prompt` throughout, defaulting to Everyday Doodle. If the style is unknown, list the available styles and stop. All lettering follows the PowerPoint Design System (`chief-os-powerpoint/references/design-system.md`, Typography and Text Ink Ramp), regardless of illustration style.
 
 ## Plan the page
 
@@ -11,11 +16,11 @@ Preserve groups and order. Follow the supplied layout, otherwise read left to ri
 
 ## Compose each item
 
-The caller requests one self-contained illustration per `chief-os-image-prompt` call, in order. Pass the style, context, item whitelist and exclusions. Scope each prompt to its illustration, not the whole page.
+Use one fresh `chief-os-image-prompt` call per item, in order. If a calling skill supplies those prompts for this page, use them verbatim without calling again. With no items, make no illustration calls.
 
-Show the specific action, change or relationship. Vary the focal detail across items without changing the identity of recurring subjects. Avoid interchangeable symbols.
+For each call, pass the style, context, exclusions and the specific action, change or relationship. Vary the focal detail while keeping recurring subjects recognisable. Scope the request to the illustration, not the page.
 
-When composing each prompt, replace style-specific lettering directions (including handwritten notes and block lettering) with the page type rules. Keep any approved annotation tied to its feature. For text-free artwork, omit lettering and label leaders; pass any approved captions separately as page text.
+Keep page headings and captions separate from artwork. Pass an empty artwork whitelist unless the user approves in-art annotations and the style permits them. In that case, supply the exact labels, their features and the page type rules in place of style-specific lettering.
 
 ## Shared page block
 
@@ -30,7 +35,7 @@ Make one continuous composition. Match the palette, background, lighting and lev
 Include only the roles in use. These are reference sizes in points; scale the hierarchy uniformly for the image, not per item.
 
 ```
-Render each approved field verbatim, once per occurrence. Keep captions beside or below their own illustrations, clear of the art. Use sentence case for new wording; preserve supplied case. Never print instructions.
+Render each approved field verbatim, once per occurrence. Text exclusions inside an illustration apply only to that artwork, not its page captions. Keep captions beside or below their own illustrations, clear of the art. Use sentence case for new wording; preserve supplied case. Never print instructions.
 
 Use only installed fonts: Segoe Serif Display (fallback Georgia) for serif; Segoe UI Variable Display (fallback Segoe UI, then Arial) for sans. Default to regular sans, #1A1A1A, zero tracking and single spacing. No handwriting, decorative lettering, bold, all-caps styling or pure black text.
 
@@ -48,4 +53,4 @@ Keep the same type for each role across the page. Leave clear, light space behin
 
 1. **Page:** describe the selected style, layout and reading order. Add the shared block and section rules. Omit empty sections and their labels.
 2. **Composition:** insert page text and fresh item prompts verbatim in order. Check count, grouping, wording, placeholders and consistent type roles. Report overflow rather than shrinking text or dropping items.
-3. **Output:** for direct requests, return one combined prompt without generating an image. A calling skill sends only the assembled prompt to the generator and verifies a new, non-empty PNG at its output path. Report failures; never reuse an older image.
+3. **Output:** for a direct request, show one combined Markdown prompt with the style and settings. Follow `chief-os-design`: Voice. Never generate images or write files. For a calling skill, return the prompt internally with the selected style and total item call count, never in chat. The caller sends only the assembled prompt to the generator and verifies a new, non-empty PNG at its output path. Report failures; never reuse an older image.

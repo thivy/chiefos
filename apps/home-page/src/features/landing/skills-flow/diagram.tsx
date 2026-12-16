@@ -118,7 +118,9 @@ function Node({ id, status, calls, active }: NodeProps) {
             <Icon aria-hidden="true" className="size-4 shrink-0" />
             <span className="text-sm leading-[1.2] font-semibold">{name}</span>
           </div>
-          <code className="hidden font-mono text-xs text-foreground/75 lg:block">{command}</code>
+          <code className="hidden font-mono text-xs wrap-anywhere text-foreground/75 lg:block">
+            {command}
+          </code>
           <p className="flex items-center gap-1.5 text-[0.8125rem] leading-[1.2] text-foreground/80">
             <StatusIcon aria-hidden="true" className="size-3.5 shrink-0" />
             <span>{caption}</span>
@@ -180,7 +182,7 @@ function Diagram({ planned, labels, state, event }: DiagramProps) {
           latest={edgeOf(event)}
           wide={wide}
         />
-        <ul aria-label="Helpers" className="grid h-full grid-rows-3 sm:grid-cols-3 sm:grid-rows-1">
+        <ul aria-label="Helpers" className="grid h-full grid-rows-4 sm:grid-cols-4 sm:grid-rows-1">
           {HELPER_IDS.map((id) => (
             <Node
               key={id}

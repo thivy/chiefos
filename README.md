@@ -43,10 +43,9 @@ what changed, so it does not repeat the morning back at you.
 
 ---
 
-## The seven skills
+## The eight skills
 
-The extension is deliberately small: seven skills. Six are something you would actually
-ask for out loud, and one is shared by the others.
+You can ask for seven skills directly. The eighth, `chief-os-design`, supplies the shared look and voice.
 
 | Skill                       | You would say                                   | What it does                                                                                                                                                                                |
 | --------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -54,17 +53,14 @@ ask for out loud, and one is shared by the others.
 | **chief-os-schedule**       | "Set up my daily runs"                          | Sets the two daily times. Run once, then forget about it                                                                                                                                    |
 | **chief-os-visual-minutes** | "Sketch out this meeting for me"                | Turns one meeting into a single illustrated page: the key moments along its timeline, and the follow-up actions that came out of it                                                         |
 | **chief-os-image-prompt**   | "Use chief-os-image-prompt for a coastal scene" | Composes a prompt in one of [14 illustration styles](extension/skills/chief-os-image-prompt/SKILL.md#style), including three design studies with readable annotations. It never generates images |
+| **chief-os-illustrated-page** | "Show a sailing trip in four scenes on one page" | Combines illustrations, headings and captions into [one page prompt](extension/skills/chief-os-illustrated-page/SKILL.md). It never generates images |
 | **chief-os-powerpoint**     | "Build a deck from these notes"                 | Plans the story, picks a layout for each slide, adds consistent motion and illustrations, checks every slide by eye, and delivers an editable PowerPoint file                               |
 | **chief-os-motion**         | "Add consistent animation to this page"         | One motion style for web pages and PowerPoint decks: the same effects, timings, and easing, with reduced motion respected                                                                   |
 | **chief-os-design**         | You never call it yourself                      | The shared look and voice that the others name: the house wording, the colour palette, and the card style                                                                                   |
 
-**chief-os-brief** is the one that does the work. The other six exist because they are
-genuinely separate things you might want: setting your schedule happens once at setup,
-summarising a meeting is
-something you want right after that meeting rather than at 7am tomorrow, composing an
-image prompt is useful outside a briefing entirely, building a deck is a task of its own,
-and motion is a style you want to keep the same across a page and a deck. The shared look
-and voice live in one place, so no skill repeats them.
+For one illustration, use `chief-os-image-prompt`. For a sequence or grid, use
+`chief-os-illustrated-page`. Briefings and visual minutes use both: one prompt per
+item, then one page prompt for the image generator.
 
 You can also ask for one part on its own, such as "triage my email" or "what is on my
 calendar", without running the full routine.
@@ -243,7 +239,7 @@ The order they are consulted during a run:
 | 2    | none                                                       | Writes the executive summary                              |
 | 3    | `output-todo`                                              | Updates your task list                                    |
 | 4    | `email-draft`                                              | Prepares Outlook drafts                                   |
-| 5    | `output-briefing`, `output-image`, `chief-os-image-prompt` | Builds the briefing data and the image                    |
+| 5    | `output-briefing`, `output-image`, `chief-os-image-prompt`, `chief-os-illustrated-page` | Builds the briefing data and the image |
 | 6    | `output-html-design`, `chief-os-motion`                    | Builds the `chiefos` app with `/app`, image included      |
 | 7    | `output-memory`                                            | Verifies everything, and saves anything worth remembering |
 | 8    | `email-html-design`                                        | Sends the summary to you                                  |

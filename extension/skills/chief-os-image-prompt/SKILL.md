@@ -1,9 +1,11 @@
 ---
 name: chief-os-image-prompt
-description: "Compose one ChiefOS image prompt. Use only when explicitly named."
+description: "Compose a prompt for one ChiefOS illustration in a selected style. Use only when explicitly named."
 ---
 
 # ChiefOS Image Prompt
+
+For a sequence or group of illustrations on one page, use `chief-os-illustrated-page` instead. A request for one item within that page still produces just one illustration prompt.
 
 ## Style
 
@@ -41,7 +43,7 @@ Design studies with readable annotations:
 - Preserve meaning, count and order. Use one coordinated vignette or study per item. Never invent facts or subjects.
 - Keep context and instructions non-rendering. An empty whitelist or no-text request overrides style annotations: omit all lettering, numbers and label leaders. Never imitate writing or add filler digits.
 - If given a whitelist, render only those fields verbatim. Otherwise, only design studies may add text: compose a few short labels from visible features. Use numbers only for supplied values with their original units or exact counts of visible items.
-- In design studies, quote each exact label in the prompt and specify which feature it points to. Omit unsupported annotations.
+- In design studies, quote each exact label in the prompt and specify which feature it points to. Omit unsupported annotations. Supplied typography overrides the style's lettering treatment.
 - Respect object and character exclusions. Match each object's transformation to the pose and point of contact.
 
 ## Return
@@ -49,7 +51,3 @@ Design studies with readable annotations:
 - **Skill:** return one prompt internally, with style and settings as separate metadata. Never post prompts to chat.
 - **User:** show the Markdown prompt alongside style and settings. Follow `chief-os-design`: Voice.
 - Never generate images, write files or claim image creation.
-
-## Illustrated Page
-
-For multiple items on one page, use [Illustrated Page](references/illustrated-page.md) with any one style above. The page controls layout, reading order and typography. Keep the selected style for the artwork, not the lettering.

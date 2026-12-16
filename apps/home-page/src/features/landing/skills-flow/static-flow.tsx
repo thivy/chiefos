@@ -29,7 +29,9 @@ function Helper({ name, command, description, usedBy }: HelperProps) {
     <li className="flex flex-col gap-2 rounded-sm border border-foreground/10 bg-white/70 p-4">
       <div className="flex flex-col gap-1">
         <span className="text-base leading-[1.35] font-semibold">{name}</span>
-        <code className="font-mono text-[0.8125rem] text-foreground/60">{command}</code>
+        <code className="font-mono text-[0.8125rem] wrap-anywhere text-foreground/60">
+          {command}
+        </code>
       </div>
       <p className="text-sm text-pretty text-foreground/75">{description}</p>
       <div className="flex flex-col gap-1.5 pt-1">
@@ -84,12 +86,18 @@ function StaticFlow() {
 
       <div className="flex flex-col gap-3">
         <FlowLabel>2. Shared helpers do the rest</FlowLabel>
-        <ul className="grid grid-cols-1 gap-3 md:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Helper
             name="Picture maker"
             command="/chief-os-image-prompt"
             description="Describes every illustration, in the style you choose."
             usedBy={["Daily brief", "Meeting minutes", "Deck builder"]}
+          />
+          <Helper
+            name="Illustrated Page"
+            command="/chief-os-illustrated-page"
+            description="Arranges the illustrations and captions in one page prompt."
+            usedBy={["Daily brief", "Meeting minutes"]}
           />
           <Helper
             name="Motion"

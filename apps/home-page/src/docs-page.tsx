@@ -140,7 +140,13 @@ function PageOutline({
 }
 
 function Docs({ url }: { url: URL }) {
-  const current = topics.find(({ id }) => id === url.searchParams.get("topic")) ?? topics[0];
+  const topic = url.searchParams.get("topic");
+  const legacyPage =
+    topic === "chief-os-image-prompt" &&
+    (url.searchParams.get("reference") === "illustrated-page.md" ||
+      url.hash === "#illustrated-pages");
+  const current =
+    topics.find(({ id }) => id === (legacyPage ? "chief-os-illustrated-page" : topic)) ?? topics[0];
   const index = topics.indexOf(current);
   const previous = topics[index - 1];
   const next = topics[index + 1];
