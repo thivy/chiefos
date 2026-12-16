@@ -31,7 +31,7 @@ Text-free illustrations:
 
 Design studies with readable annotations:
 
-- [Concept Artist Sketchbook Spread](references/concept-artist-sketchbook-spread.md): variations across two pages
+- [Concept Artist Sketchbook Spread](references/concept-artist-sketchbook-spread.md): variations on one ivory page
 - [Technical Blueprint Pen-and-Wash](references/technical-blueprint-pen-and-wash.md): one precise cutaway
 - [Retro-Futurist Inventor Sketch](references/retro-futurist-inventor-sketch.md): playful hybrid inventions
 

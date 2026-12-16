@@ -51,7 +51,7 @@ const IMAGE_STYLES = [
   },
   {
     name: "Concept Artist Sketchbook Spread",
-    description: "Two open pages of ink studies and watercolour variations.",
+    description: "Ink studies and watercolour variations on a single ivory page.",
   },
   {
     name: "Technical Blueprint Pen-and-Wash",

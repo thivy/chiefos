@@ -1,6 +1,6 @@
 # Concept Artist Sketchbook Spread
 
-An open ink-and-watercolour sketchbook photographed directly overhead.
+Loose ink-and-watercolour studies on a single ivory page.
 
 - **[SUBJECT]:** one or two large, loose studies of the same subject. Use uneven rounded forms, rickety structures and, for characters, googly eyes and spindly or stubby legs.
 - **[VARIATIONS]:** alternate angles, detail crops and unfinished experiments that explore the main drawing.
@@ -8,7 +8,7 @@ An open ink-and-watercolour sketchbook photographed directly overhead.
 
 ## Scene
 
-Lay the worn book on white or wood in soft daylight. Show stacked ivory pages, a tab or elastic, a shaded centre fold, rippled grain and faint ink showing through.
+Fill the frame edge to edge with flat, uninterrupted ivory paper. Keep the grain subtle and the light even. Show no page edges, folds, binding or surrounding surface.
 
 Give [SUBJECT] room to breathe. Float [VARIATIONS] around it, boxing only a few tiny thumbnails. Write [CALLOUTS] in clear hand lettering in the margins. Point each arrow to the exact feature it describes. Leave unused margins blank.
 
