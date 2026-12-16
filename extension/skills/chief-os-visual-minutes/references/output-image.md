@@ -11,7 +11,7 @@ Follow `chief-os-image-prompt`: Illustrated Page for style selection, assembly a
 
 ## Assemble
 
-Insert the shared page block and fill the template:
+Insert the shared page block including typography. Use the page title role for the meeting line and section labels for the two bands. Fill the template:
 
 - `{STYLE}`: selected style name.
 - `{MEETING_LINE}`: verbatim. `{KEY_MOMENT_PROMPTS}` and `{FOLLOW_UP_PROMPTS}`: ordered prompts separated by blank lines.

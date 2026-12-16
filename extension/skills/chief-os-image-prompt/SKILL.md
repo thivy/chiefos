@@ -52,4 +52,4 @@ Design studies with readable annotations:
 
 ## Illustrated Page
 
-For multiple items on one page, use [Illustrated Page](references/illustrated-page.md) with any one style above. It controls layout and reading order, not the look of the illustrations.
+For multiple items on one page, use [Illustrated Page](references/illustrated-page.md) with any one style above. The page controls layout, reading order and typography. Keep the selected style for the artwork, not the lettering.

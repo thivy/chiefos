@@ -10,7 +10,7 @@ Follow Illustrated Page: one `chief-os-image-prompt` call per task. Text whiteli
 
 Pass Context (`status`, full `summary` and `recommendedAction`) for scene guidance only, never rendered. Zero tasks: date alone, no calls. If tasks won't fit legibly, report failure; never drop tasks or shrink text.
 
-Insert the shared page block, generate and verify the PNG, then report the `chief-os-image-prompt` call count.
+Insert the shared page block including typography, even for a date-only page. Use the page title role for the date and item headings for task titles. Generate and verify the PNG, then report the `chief-os-image-prompt` call count.
 
 - `{STYLE}`: requested style or skill default, the same for every task.
 - `{LOCAL_DATE}`: briefing `date` verbatim.
