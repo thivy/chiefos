@@ -72,6 +72,37 @@ const thumbnails = import.meta.glob<string>("./assets/image-prompts/*.avif", {
   query: "?url&no-inline",
 });
 
+const styleExamples: Record<string, string> = {
+  "bioluminescent-macro-organism.md":
+    "Grow a sailboat from translucent marine tissue. Fan fine blue fibres through two ruffled sails and nest a glowing coral-orange cluster of pearls inside the hull. Let smaller forms fade into the midnight-blue water. No text.",
+  "blue-glow-halftone.md":
+    "Turn the centre fold of an open book into a cresting wave carrying a sailboat off the page. Use black-and-white photo cutouts with a single cobalt glow behind the sails on pale dot-grid paper. No text.",
+  "concept-artist-sketch-page.md":
+    "Sketch a little blue sailboat with a lime-green sail and an orange pennant. Surround the main study with two smaller views and a close-up of the bow. Hand-letter only “Sail” and “Hull”, each with an arrow to the matching part.",
+  "everyday-doodle.md":
+    "Turn a real walnut shell into a sailboat with a toothpick mast and a yellow paper sail. Draw a tiny ink sailor in a teal shirt bracing both feet inside the shell and leaning back to pull the rigging. Add a few ink ripples. No text.",
+  "luminous-glitch-hologram.md":
+    "Suspend a delicate glass sailboat above a glossy black surface. Light it from within with a violet glow and let the left edges of the sails and hull dissolve into drifting square pixels. Keep the reflection faint. No text.",
+  "mid-century-storybook-gouache.md":
+    "Show a wide-eyed penguin peering over the side of a striped orange sailboat. Give it an oversized teal sail and a lime pennant. Float the boat on a small patch of blue crayon waves with wide cream margins. No text.",
+  "nostalgic-anime-background-art.md":
+    "Look down through sunlit leaves at a weathered blue sailboat moored beside a stone quay. Give it a brick-red mainsail and a cream jib. Show dappled shadows across the deck and stones beneath clear turquoise water. No text.",
+  "prism-grain-silhouette.md":
+    "Place a tiny faceless figure in a dark coat on a lavender plinth, looking up at a huge white paper sailboat floating overhead. Refract a single rainbow across the folded sails. Keep the scene quiet and airy. No text.",
+  "retro-futurist-inventor-sketch.md":
+    "Design a wind-powered land sailboat with an orange hull, a lime sail and three wheels on spring suspension. Trace the airflow and wheel motion with pencil arcs. Handwrite only “Wind” beside the airflow and “Spring” pointing to the front suspension.",
+  "scientific-editorial.md":
+    "Illustrate a sailboat with a cutaway nautilus shell for a hull. Echo the curved chambers in the translucent sails and connect one chamber wall to a circular magnified detail. Use ink and watercolour on ivory paper. No text.",
+  "scratchy-ink-single-spot-colour.md":
+    "Draw a small sailboat with a tiny bird perched on its bow. Use loose black pen strokes and a few ripples on white paper. Colour only the little pennant at the masthead bubblegum pink. No text.",
+  "spectrum-grain-collage.md":
+    "Layer a monochrome sailboat over cutouts of a breaking wave and a cloud. Set a grainy violet disc and a smaller orange sun behind the sails. Add one thin black orbit and a few lime sparks on cream paper. No text.",
+  "technical-blueprint-pen-and-wash.md":
+    "Draw a side view of a sailboat with a cutaway exposing the ribs above the keel. Wash one sail in cobalt with a small yellow patch. Use thin leaders to label only “MAST” and “KEEL”. Omit dimensions.",
+  "whimsical-folk-art-acrylic.md":
+    "Paint a chunky red sailboat with vermilion and yellow sails on rolling turquoise waves. Wrap the hull in white swirls, dots and colourful teardrops. Stack purple hills and scalloped cream clouds behind it. No text.",
+};
+
 const pageExamples = [
   {
     id: "everyday-doodle",
@@ -152,7 +183,15 @@ function SailingPage({ image }: { image: string }) {
   );
 }
 
-function CopyBlock({ text, html, pageStyle }: { text: string; html?: string; pageStyle?: string }) {
+function CopyBlock({
+  text,
+  html,
+  heading,
+}: {
+  text: string;
+  html?: string;
+  heading?: { id: string; title: string };
+}) {
   const [status, setStatus] = useState("");
 
   async function copy() {
@@ -167,8 +206,8 @@ function CopyBlock({ text, html, pageStyle }: { text: string; html?: string; pag
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        {pageStyle ? (
-          <h3 id="page-example">{pageStyle}</h3>
+        {heading ? (
+          <h3 id={heading.id}>{heading.title}</h3>
         ) : (
           <h2 id={html ? "skill-content" : "example"}>
             {html ? "Skill instructions" : "Try in Cowork"}
@@ -237,7 +276,7 @@ function IllustratedPages({ style }: { style: string | null }) {
         <div className="mt-6">
           <CopyBlock
             key={selected.id}
-            pageStyle={selected.title}
+            heading={{ id: "page-example", title: selected.title }}
             text={`/chief-os-image-prompt Compose one Illustrated Page prompt in ${selected.title} style. Follow the PowerPoint Design System typography: title it “Sailing day” in Segoe Serif Display (Georgia fallback), with only “day” italic. Arrange four scenes in two rows, left to right, with clear space and no dividing lines. ${selected.scenes} Set these exact captions in regular Segoe UI Variable Display (Segoe UI, then Arial fallback) below the matching scenes: ${pageCaptions.map((caption) => `“${caption}”`).join(", ")}. Keep the artwork itself text-free. No other words or numbers.`}
           />
         </div>
@@ -260,6 +299,7 @@ function SkillGuide({
   const file = files.find(({ name }) => name === params.get("reference")) ?? files[0];
   const topic = command.slice(1);
   const isGallery = skill === "image-prompt";
+  const styleExample = isGallery && styleExamples[file.name];
   const cards = files
     .filter(({ name }) => !isGallery || name !== "illustrated-page.md")
     .map(({ name, title }) => ({
@@ -282,7 +322,7 @@ function SkillGuide({
           <h2 id="instructions">{isGallery ? "Style gallery" : "References"}</h2>
           {isGallery && (
             <p>
-              Compare 14 sailboat styles or explore{" "}
+              Choose a sailboat style to copy its example prompt, or explore{" "}
               <a href="#illustrated-pages">Illustrated Page examples</a> for a sequence of scenes.
             </p>
           )}
@@ -293,7 +333,7 @@ function SkillGuide({
             {cards.map(({ name, title, thumbnail }) => (
               <a
                 key={name}
-                href={`?topic=${topic}${name === "SKILL.md" ? "" : `&reference=${name}`}#skill-content`}
+                href={`?topic=${topic}${name === "SKILL.md" ? "" : `&reference=${name}`}#${isGallery && styleExamples[name] ? "style-example" : "skill-content"}`}
                 aria-current={name === file.name ? "page" : undefined}
                 className={thumbnail ? "docs-thumbnail" : "docs-reference"}
               >
@@ -315,9 +355,28 @@ function SkillGuide({
               </a>
             ))}
           </nav>
+          {styleExample && (
+            <div className="mt-6">
+              <CopyBlock
+                key={file.name}
+                heading={{ id: "style-example", title: file.title }}
+                text={`${command} Compose one image prompt in ${file.title} style. ${styleExample}`}
+              />
+              <a
+                href="#skill-content"
+                className="mt-3 inline-block text-sm underline underline-offset-4"
+              >
+                Read the style instructions
+              </a>
+            </div>
+          )}
         </section>
       )}
-      {isGallery && <IllustratedPages style={params.get("style")} />}
+      {isGallery && (
+        <IllustratedPages
+          style={file.name === "illustrated-page.md" ? params.get("style") : null}
+        />
+      )}
       <section>
         <CopyBlock key={file.name} text={file.source} html={file.html} />
         {files.length > 1 && (
