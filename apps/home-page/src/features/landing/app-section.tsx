@@ -16,6 +16,7 @@ import {
 } from "../../components/icons";
 import { ImageViewer } from "../../components/image-viewer";
 import { Text } from "../../components/text";
+import { BriefingImage } from "./briefing-image";
 
 // Type roles from the app's design reference, so the preview matches the real chiefos app.
 const CAPTION_CLASS = "text-[0.8125rem] leading-[1.3] font-medium text-foreground/60";
@@ -32,12 +33,6 @@ const PRESS_CLASS = cn(
   "motion-safe:transition-[background-color,transform] motion-safe:duration-120 motion-safe:active:scale-[0.97]",
   EASE_OUT_CLASS,
 );
-
-const BRIEFING_IMAGE = {
-  src: `${import.meta.env.BASE_URL}img.jpg`,
-  width: 1632,
-  height: 1410,
-};
 
 const OVERVIEW =
   "Priya needs your approval of the Q4 budget before the finance review at 3:00 PM. The Contoso renewal call overlaps the design review at 2:00 PM, so choose which one to attend. Sam confirms the launch date on Friday.";
@@ -279,16 +274,7 @@ function AppPreview() {
             PRESS_CLASS,
           )}
         >
-          <img
-            src={BRIEFING_IMAGE.src}
-            alt=""
-            width={BRIEFING_IMAGE.width}
-            height={BRIEFING_IMAGE.height}
-            loading="lazy"
-            decoding="async"
-            fetchPriority="low"
-            className="absolute inset-0 size-full object-cover object-top"
-          />
+          <BriefingImage variant="thumbnail" />
         </button>
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -331,15 +317,9 @@ function AppPreview() {
       <figcaption className={cn("text-center", CAPTION_CLASS)}>
         An example of the chiefos app. Try Mark as done, or open the image.
       </figcaption>
-      <ImageViewer
-        open={viewerOpen}
-        onClose={() => setViewerOpen(false)}
-        label="Briefing image"
-        src={BRIEFING_IMAGE.src}
-        alt="Example briefing image with one hand-drawn vignette for each task"
-        width={BRIEFING_IMAGE.width}
-        height={BRIEFING_IMAGE.height}
-      />
+      <ImageViewer open={viewerOpen} onClose={() => setViewerOpen(false)} label="Briefing image">
+        <BriefingImage variant="full" />
+      </ImageViewer>
     </figure>
   );
 }

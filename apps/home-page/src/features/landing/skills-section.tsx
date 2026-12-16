@@ -72,9 +72,17 @@ const SUPPORTING_SKILLS = [
   {
     name: "/chief-os-design",
     description:
-      "The shared look and voice: house wording, colour palette, and card style. You never call it yourself.",
+      "Keeps wording, colours and cards consistent across the briefing, email and slides.",
   },
 ];
+
+function SkillLink({ command }: { command: string }) {
+  return (
+    <a href={`?topic=${command.slice(1)}`} className="underline underline-offset-4">
+      <SourceMetadataCode>{command}</SourceMetadataCode>
+    </a>
+  );
+}
 
 function SkillsSection() {
   return (
@@ -85,9 +93,8 @@ function SkillsSection() {
             Skills, one working rhythm
           </Text>
           <Text as="p" variant="lead">
-            Each skill owns one clear part of the experience, from gathering the day&apos;s signals
-            to keeping the routine running, turning meetings into clear next steps, and building
-            decks.
+            A skill is a job ChiefOS knows how to do. Select a command below to see an example
+            and copy a prompt to use in Cowork.
           </Text>
         </div>
         <SkillsFlow />
@@ -95,7 +102,7 @@ function SkillsSection() {
           <Card className="bg-card-sage">
             <CardHeader>
               <SourceMetadata>
-                <SourceMetadataCode>/chief-os-schedule</SourceMetadataCode>
+                <SkillLink command="/chief-os-schedule" />
               </SourceMetadata>
             </CardHeader>
             <CardContent>
@@ -109,13 +116,13 @@ function SkillsSection() {
           <Card className="bg-card-lemon">
             <CardHeader>
               <SourceMetadata>
-                <SourceMetadataCode>/chief-os-brief</SourceMetadataCode>
+                <SkillLink command="/chief-os-brief" />
               </SourceMetadata>
             </CardHeader>
             <CardContent>
               <div>
                 Brings together Outlook, calendar, chat, and meeting recaps into a focused morning
-                brief or afternoon recap. It updates your task list, prepares draft replies, builds
+                brief or afternoon recap. It updates your task list, drafts replies on request, builds
                 the chiefos app and briefing image, and emails you a summary. You can also ask for
                 one part on its own, such as &ldquo;triage my email&rdquo;.
               </div>
@@ -125,7 +132,7 @@ function SkillsSection() {
           <Card className="bg-card-blush">
             <CardHeader>
               <SourceMetadata>
-                <SourceMetadataCode>/chief-os-powerpoint</SourceMetadataCode>
+                <SkillLink command="/chief-os-powerpoint" />
               </SourceMetadata>
             </CardHeader>
             <CardContent>
@@ -141,7 +148,7 @@ function SkillsSection() {
           <Card className="bg-card-lilac">
             <CardHeader>
               <SourceMetadata>
-                <SourceMetadataCode>/chief-os-visual-minutes</SourceMetadataCode>
+                <SkillLink command="/chief-os-visual-minutes" />
               </SourceMetadata>
             </CardHeader>
             <CardContent>
@@ -156,7 +163,7 @@ function SkillsSection() {
           <Card className="bg-card-sky sm:col-span-2">
             <CardHeader>
               <SourceMetadata>
-                <SourceMetadataCode>/chief-os-image-prompt</SourceMetadataCode>
+                <SkillLink command="/chief-os-image-prompt" />
               </SourceMetadata>
             </CardHeader>
             <CardContent>
@@ -191,7 +198,7 @@ function SkillsSection() {
             {SUPPORTING_SKILLS.map((skill) => (
               <li key={skill.name} className="flex flex-col gap-1.5">
                 <SourceMetadata>
-                  <SourceMetadataCode>{skill.name}</SourceMetadataCode>
+                  <SkillLink command={skill.name} />
                 </SourceMetadata>
                 <p className="text-sm text-pretty text-foreground/75">{skill.description}</p>
               </li>

@@ -281,7 +281,7 @@ matching release tag, and attaches the ZIP. No manual tag is required.
 | ------------------------- | --------------------------------------------------------------------- |
 | `extension/`              | The shipped extension: `manifest.json`, icons, and the skills         |
 | `apps/extension-package/` | Build script that packages `extension/` into `chief-os-<version>.zip` |
-| `apps/home-page/`         | The GitHub Pages home page                                            |
+| `apps/home-page/`         | The GitHub Pages home page and [ChiefOS Docs](https://thivy.github.io/chiefos/docs.html) |
 
 Skills are registered in the `agentSkills` array of
 [extension/manifest.json](extension/manifest.json). Every folder listed there needs a

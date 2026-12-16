@@ -1,5 +1,5 @@
 import { cn } from "cnfast";
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 
 import { XIcon } from "./icons";
 
@@ -7,10 +7,7 @@ interface ImageViewerProps {
   open: boolean;
   onClose: () => void;
   label: string;
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
+  children: ReactNode;
 }
 
 interface DragStart {
@@ -20,7 +17,7 @@ interface DragStart {
   scrollTop: number;
 }
 
-function ImageViewer({ open, onClose, label, src, alt, width, height }: ImageViewerProps) {
+function ImageViewer({ open, onClose, label, children }: ImageViewerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const dragStartRef = useRef<DragStart | null>(null);
@@ -33,17 +30,17 @@ function ImageViewer({ open, onClose, label, src, alt, width, height }: ImageVie
 
     if (open && !dialog.open) {
       dialog.showModal();
-      document.documentElement.style.overflow = "hidden";
       scroller.scrollTo({ left: (scroller.scrollWidth - scroller.clientWidth) / 2, top: 0 });
     } else if (!open && dialog.open) {
       dialog.close();
     }
+    if (!open) return;
+    const previous = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = previous;
+    };
   }, [open]);
-
-  function handleClose() {
-    document.documentElement.style.overflow = "";
-    onClose();
-  }
 
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
     // Touch and pen pan natively; pressing the scrollbar must not start a drag.
@@ -79,7 +76,13 @@ function ImageViewer({ open, onClose, label, src, alt, width, height }: ImageVie
     <dialog
       ref={dialogRef}
       aria-label={label}
-      onClose={handleClose}
+      onClose={onClose}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          event.currentTarget.close();
+        }
+      }}
       className="m-0 h-dvh max-h-none w-dvw max-w-none border-0 bg-background p-0"
     >
       <div
@@ -94,16 +97,7 @@ function ImageViewer({ open, onClose, label, src, alt, width, height }: ImageVie
           dragging ? "cursor-grabbing" : "cursor-grab",
         )}
       >
-        <img
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-          className="mx-auto block h-auto max-w-none"
-        />
+        {open && children}
       </div>
       <button
         type="button"

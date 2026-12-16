@@ -1,3 +1,6 @@
+import hero from "../../assets/hero.avif";
+import heroSmall from "../../assets/hero-small.avif";
+import logo from "../../assets/logo.webp";
 import { Button } from "../../components/button";
 import { Card, CardContent, CardFooter, CardHeader } from "../../components/card";
 import { ContentContainer, SurfaceContainer } from "../../components/container";
@@ -24,13 +27,7 @@ function HeroSection() {
     <div className="flex flex-col gap-12 md:gap-16">
       <SurfaceContainer className="pb-8 sm:pb-10 md:pb-12">
         <div className="mx-auto max-w-5xl space-y-4 px-4 pt-8 pb-4 lg:px-0">
-          <img
-            src={`${import.meta.env.BASE_URL}color.png`}
-            alt=""
-            width={192}
-            height={192}
-            className="size-30 shrink-0"
-          />
+          <img src={logo} alt="" width={192} height={192} className="size-30 shrink-0" />
 
           <Text as="h2" variant="display-sm" className="text-foreground/60">
             Your work, already triaged
@@ -43,7 +40,7 @@ function HeroSection() {
             matters, draft the replies you owe, and keep your tasks current so nothing slips.
           </Text>
           <nav aria-label="Project links" className="flex flex-wrap items-center gap-2 pt-2">
-            <Button as="a" href="#get-started">
+            <Button as="a" href="docs.html?topic=get-started">
               Get started
             </Button>
             <Button
@@ -57,13 +54,21 @@ function HeroSection() {
             </Button>
           </nav>
         </div>
-        <img
-          src={`${import.meta.env.BASE_URL}hero-image.jpg`}
-          alt="ChiefOS bringing email, calendar, chat, and tasks together"
-          width={1632}
-          height={628}
-          className="mx-auto h-auto w-full max-w-[1561px]"
-        />
+        <picture>
+          <source
+            type="image/avif"
+            srcSet={`${heroSmall} 768w, ${hero} 1632w`}
+            sizes="(max-width: 1561px) 100vw, 1561px"
+          />
+          <img
+            src={`${import.meta.env.BASE_URL}hero-image.jpg`}
+            alt="ChiefOS bringing email, calendar, chat, and tasks together"
+            width={1632}
+            height={628}
+            fetchPriority="high"
+            className="mx-auto h-auto w-full max-w-[1561px]"
+          />
+        </picture>
       </SurfaceContainer>
       <ContentContainer>
         <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

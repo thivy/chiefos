@@ -2,6 +2,7 @@ import { Card, CardFooter } from "../../components/card";
 import { ContentContainer, SurfaceContainer } from "../../components/container";
 import { SourceMetadata, SourceMetadataCode } from "../../components/source-metadata";
 import { Text } from "../../components/text";
+import { BriefingImage } from "./briefing-image";
 
 function VisualOutputSection() {
   return (
@@ -19,15 +20,7 @@ function VisualOutputSection() {
             </Text>
           </div>
           <Card className="bg-surface">
-            <img
-              src={`${import.meta.env.BASE_URL}img.jpg`}
-              alt="Example ChiefOS visual briefing summarising the day's priorities"
-              width={1632}
-              height={1410}
-              loading="lazy"
-              decoding="async"
-              className="h-auto w-full"
-            />
+            <BriefingImage />
             <CardFooter>
               <SourceMetadata>
                 <SourceMetadataCode>artifact-image.png</SourceMetadataCode>

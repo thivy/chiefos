@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "apps/home-page/**"
+      - "extension/skills/**/*.md"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 

@@ -1,3 +1,4 @@
+import logo from "../../assets/logo.webp";
 import { Text } from "../../components/text";
 
 const FOOTER_LINK_CLASS =
@@ -9,7 +10,7 @@ function FooterSection() {
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-8 lg:px-0">
         <div className="flex items-center gap-3">
           <img
-            src={`${import.meta.env.BASE_URL}color.png`}
+            src={logo}
             alt=""
             width={192}
             height={192}
@@ -27,7 +28,10 @@ function FooterSection() {
           </div>
         </div>
         <nav aria-label="Footer links" className="flex items-center gap-5">
-          <a href="#get-started" className={FOOTER_LINK_CLASS}>
+          <a href="docs.html" className={FOOTER_LINK_CLASS}>
+            Docs
+          </a>
+          <a href="docs.html?topic=get-started" className={FOOTER_LINK_CLASS}>
             Get started
           </a>
           <a

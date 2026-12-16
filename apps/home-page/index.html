@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      imagesrcset="/src/assets/hero-small.avif 768w, /src/assets/hero.avif 1632w"
+      imagesizes="(max-width: 1561px) 100vw, 1561px"
+      fetchpriority="high"
+    />
     <meta
       name="description"
       content="Copilot Cowork Chief of Staff reads your inbox, calendar, Teams messages and meeting recaps twice a day, tells you what matters, and keeps your task list current."
@@ -32,7 +40,7 @@
     />
     <meta name="twitter:image" content="https://thivy.github.io/chiefos/chiefos-social.jpg" />
     <title>Chief of Staff | Copilot Cowork</title>
-    <script type="module" src="/src/landing-main.tsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </head>
   <body class="bg-background text-foreground">
     <div id="root"></div>
