@@ -1,4 +1,9 @@
 import { useState } from "react";
+import doodle from "./assets/illustrated-pages/everyday-doodle.avif";
+import storybook from "./assets/illustrated-pages/mid-century-storybook-gouache.avif";
+import anime from "./assets/illustrated-pages/nostalgic-anime-background-art.avif";
+import inventor from "./assets/illustrated-pages/retro-futurist-inventor-sketch.avif";
+import collage from "./assets/illustrated-pages/spectrum-grain-collage.avif";
 import { CircleCheckIcon } from "./components/icons";
 import type { SkillId } from "./features/landing/skills-flow/reducer";
 import { SKILLS } from "./features/landing/skills-flow/skills";
@@ -67,7 +72,45 @@ const thumbnails = import.meta.glob<string>("./assets/image-prompts/*.avif", {
   query: "?url&no-inline",
 });
 
-function CopyBlock({ text, html }: { text: string; html?: string }) {
+const pageExamples = [
+  {
+    id: "everyday-doodle",
+    title: "Everyday Doodle",
+    image: doodle,
+    scenes:
+      "Tiny ink sailors handle a real folded map, a walnut-shell boat with a paper sail, a brass telescope and a rope on a metal cleat.",
+  },
+  {
+    id: "mid-century-storybook-gouache",
+    title: "Mid-Century Storybook Gouache",
+    image: storybook,
+    scenes:
+      "Follow one penguin in a red cap as it reads a map, hoists a teal sail, looks through a yellow telescope and ties a rope to a plum post.",
+  },
+  {
+    id: "nostalgic-anime-background-art",
+    title: "Nostalgic Anime Background Art",
+    image: anime,
+    scenes:
+      "Show a map on a sunlit quay, a blue boat with a red sail, a spyglass facing a lighthouse and a rope around a weathered blue bollard.",
+  },
+  {
+    id: "retro-futurist-inventor-sketch",
+    title: "Retro-Futurist Inventor Sketch",
+    image: inventor,
+    scenes:
+      "Sketch a hand-cranked map, a hinged sail with a winch, a telescopic spyglass on a tripod and a mechanical rope winder.",
+  },
+  {
+    id: "spectrum-grain-collage",
+    title: "Spectrum Grain Collage",
+    image: collage,
+    scenes:
+      "Arrange grainy monochrome cutouts of a chart and compass, a sailboat, a spyglass facing a lighthouse and a rope on a bollard. Add violet, orange and lime accents.",
+  },
+];
+
+function CopyBlock({ text, html, pageStyle }: { text: string; html?: string; pageStyle?: string }) {
   const [status, setStatus] = useState("");
 
   async function copy() {
@@ -82,9 +125,13 @@ function CopyBlock({ text, html }: { text: string; html?: string }) {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id={html ? "skill-content" : "example"}>
-          {html ? "Skill instructions" : "Try in Cowork"}
-        </h2>
+        {pageStyle ? (
+          <h3 id="page-example">{pageStyle}</h3>
+        ) : (
+          <h2 id={html ? "skill-content" : "example"}>
+            {html ? "Skill instructions" : "Try in Cowork"}
+          </h2>
+        )}
         <button type="button" className="docs-copy" onClick={copy}>
           <svg
             viewBox="0 0 24 24"
@@ -112,28 +159,74 @@ function CopyBlock({ text, html }: { text: string; html?: string }) {
   );
 }
 
+function IllustratedPages({ style }: { style: string | null }) {
+  const selected = pageExamples.find(({ id }) => id === style);
+  const href = "?topic=chief-os-image-prompt&reference=illustrated-page.md";
+  return (
+    <section>
+      <h2 id="illustrated-pages">Illustrated Page</h2>
+      <p>
+        One page, four scenes. Choose a style to copy its sailing-day example, or read the{" "}
+        <a href={`${href}#skill-content`}>shared layout instructions</a>.
+      </p>
+      <nav className="docs-gallery docs-pages" aria-label="Illustrated Page examples">
+        {pageExamples.map(({ id, title, image }) => (
+          <a
+            key={id}
+            className="docs-thumbnail"
+            href={`${href}&style=${id}#page-example`}
+            aria-current={selected?.id === id ? "page" : undefined}
+          >
+            <img
+              src={image}
+              alt=""
+              width={480}
+              height={720}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full"
+            />
+            <span>{title}</span>
+            {selected?.id === id && <CircleCheckIcon aria-hidden="true" />}
+          </a>
+        ))}
+      </nav>
+      {selected && (
+        <div className="mt-6">
+          <CopyBlock
+            key={selected.id}
+            pageStyle={selected.title}
+            text={`/chief-os-image-prompt Compose one Illustrated Page prompt in ${selected.title} style. Title it “Sailing day”. Arrange four scenes in two rows, left to right, with clear space and no dividing lines. ${selected.scenes} Place these exact captions below the matching scenes: “Plan the trip”, “Raise the sail”, “Spot the shore”, “Tie the rope”. Keep the artwork itself text-free. No other words or numbers.`}
+          />
+        </div>
+      )}
+    </section>
+  );
+}
+
 function SkillGuide({
   skill,
   files,
-  reference,
+  params,
 }: {
   skill: SkillId;
   files: SkillFile[];
-  reference: string | null;
+  params: URLSearchParams;
 }) {
   const { title, description, example } = guides[skill];
   const { command } = SKILLS[skill];
-  const file = files.find(({ name }) => name === reference) ?? files[0];
+  const file = files.find(({ name }) => name === params.get("reference")) ?? files[0];
   const topic = command.slice(1);
   const isGallery = skill === "image-prompt";
-  const cards = files.map(({ name, title }) => ({
-    name,
-    title,
-    thumbnail: isGallery
-      ? thumbnails[`./assets/image-prompts/${name.replace(/\.md$/, ".avif")}`]
-      : undefined,
-  }));
-  if (isGallery) cards.sort((a, b) => Number(!!a.thumbnail) - Number(!!b.thumbnail));
+  const cards = files
+    .filter(({ name }) => !isGallery || name !== "illustrated-page.md")
+    .map(({ name, title }) => ({
+      name,
+      title,
+      thumbnail: isGallery
+        ? thumbnails[`./assets/image-prompts/${name.replace(/\.md$/, ".avif")}`]
+        : undefined,
+    }));
 
   return (
     <>
@@ -147,8 +240,8 @@ function SkillGuide({
           <h2 id="instructions">{isGallery ? "Style gallery" : "References"}</h2>
           {isGallery && (
             <p>
-              Compare 14 sailboat styles. Illustrated Page combines several scenes in any one style.
-              Select an image to read and copy its prompt.
+              Compare 14 sailboat styles or explore{" "}
+              <a href="#illustrated-pages">Illustrated Page examples</a> for a sequence of scenes.
             </p>
           )}
           <nav
@@ -182,14 +275,18 @@ function SkillGuide({
           </nav>
         </section>
       )}
+      {isGallery && <IllustratedPages style={params.get("style")} />}
       <section>
         <CopyBlock key={file.name} text={file.source} html={file.html} />
         {files.length > 1 && (
           <a
-            href="#instructions"
+            href={file.name === "illustrated-page.md" ? "#illustrated-pages" : "#instructions"}
             className="mt-6 inline-block text-sm underline underline-offset-4"
           >
-            &uarr; All instructions and references
+            &uarr;{" "}
+            {file.name === "illustrated-page.md"
+              ? "Illustrated Page examples"
+              : "All instructions and references"}
           </a>
         )}
       </section>

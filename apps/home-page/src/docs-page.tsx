@@ -31,7 +31,7 @@ const skillTopics = [...ENTRY_IDS, ...HELPER_IDS].map((skill) => ({
       await guidesByPath[`../../../extension/skills${SKILLS[skill].command}/SKILL.md`]();
     return {
       default: ({ url }: { url: URL }) => (
-        <SkillGuide skill={skill} files={files} reference={url.searchParams.get("reference")} />
+        <SkillGuide skill={skill} files={files} params={url.searchParams} />
       ),
     };
   }),
