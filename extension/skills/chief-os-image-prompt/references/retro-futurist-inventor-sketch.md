@@ -1,6 +1,6 @@
 # Retro-Futurist Inventor Sketch
 
-A mid-century inventor's study in black ink and alcohol marker on cool khaki-grey paper.
+A mid-century inventor's study in black ink and alcohol marker on warm off-white paper (#FFFCF6). Keep the paper nearly white with a subtle ivory tint and fine grain.
 
 - **[SUBJECT]:** an everyday form with a distinctive silhouette, seen in three-quarter view or side elevation.
 - **[INVENTION]:** one or two unexpected functional additions, such as a folding sail or cantilevered arm. Keep the original form recognisable.
@@ -14,4 +14,4 @@ Streak tangerine and olive marker across broad panels. Leave mechanics in bare i
 
 Sweep red-orange and teal pencil arcs along moving parts. Add brief, legible handwritten notes naming each mechanism or describing its motion. Point each leader to the matching part. Keep a thin border and at most two tiny elevations. No branding.
 
-Avoid polished vectors, CGI, anime, neon and yellow paper. Include fish-finned spaceships, windmills, coffee machines or winged bicycles only if requested.
+Avoid polished vectors, CGI, anime, neon and grey, khaki or yellow paper. Include fish-finned spaceships, windmills, coffee machines or winged bicycles only if requested.
