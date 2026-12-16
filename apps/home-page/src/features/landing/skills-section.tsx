@@ -50,7 +50,7 @@ const IMAGE_STYLES = [
     description: "Loose black ink on white, with one small detail in colour.",
   },
   {
-    name: "Concept Artist Sketchbook Spread",
+    name: "Concept Artist Sketch Page",
     description: "Ink studies and watercolour variations on a single ivory page.",
   },
   {
@@ -162,7 +162,7 @@ function SkillsSection() {
             <CardContent>
               <div>
                 Composes a prompt in one of {IMAGE_STYLES.length} styles without generating the
-                image. Everyday Doodle and Scientific Editorial support supplied text. The sketchbook,
+                image. Everyday Doodle and Scientific Editorial support supplied text. The sketch page,
                 blueprint and inventor styles label visible details. The other styles omit text.
               </div>
               <ul className="grid grid-cols-1 gap-x-8 gap-y-3 pt-6 sm:grid-cols-2 lg:grid-cols-3">

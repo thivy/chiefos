@@ -1,4 +1,4 @@
-# Concept Artist Sketchbook Spread
+# Concept Artist Sketch Page
 
 Loose ink-and-watercolour studies on a single ivory page.
 
