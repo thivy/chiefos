@@ -1,35 +1,34 @@
 # Illustrated Page
 
-The calling skill supplies content and layout, assembles the prompts and generates one PNG. Start fresh; never reuse prompts or images.
+Illustrated Page is a layout, not a style. Use the requested [illustration style](../SKILL.md#style) or the skill default throughout.
 
-## Per-Item Calls
+## Plan the page
 
-Call `chief-os-image-prompt` once per item in order. Whitelist rendered fields, keep context non-rendering and exclude previously chosen objects and characters. Reserve page layout for assembly.
+Preserve groups and order. Follow the supplied layout, otherwise read left to right, then top to bottom. Separate page headings, item text and non-rendering context.
 
-Request one detailed, self-contained Everyday Doodle vignette on warm paper. Set handwritten headings and regular sans markers, labels and notes in warm-black at one size beside or below the art. Avoid stock metaphors: handshakes, currency symbols, trophies, bullseyes and rockets.
+- **With text:** use only approved fields. If the style forbids lettering, keep the artwork text-free and place the exact fields in adjacent page captions.
+- **Without text:** use an empty whitelist. Omit headings, captions, annotations and imitation writing. If text is mandatory, report the conflict and stop.
 
-## Shared Page Blocks
+## Compose each item
 
-Insert these blocks verbatim after the caller's **Page** block, substituting its values. Leave `{EXTRA_DECORATION}` and `{BAND_RULE}` empty when unused.
+The caller requests one self-contained illustration per `chief-os-image-prompt` call, in order. Pass the style, context, item whitelist and exclusions. Scope each prompt to its illustration, not the whole page.
+
+Show the specific action, change or relationship. Vary the focal detail across items without changing the identity of recurring subjects. Avoid interchangeable symbols.
+
+Keep captions outside the artwork when the style cannot render them. For a text-free page, pass an empty whitelist and omit all headings, captions and annotations. If required text conflicts with that request, report the conflict rather than dropping content.
+
+## Shared page block
+
+Insert after **Page**. Omit the second paragraph for pages without text.
 
 ```
-Separate regions with warm paper only. No frames, borders, separators or layout rules{EXTRA_DECORATION}. Keep illustration linework and object detail.
+Make one continuous composition. Match the palette, background, lighting and level of detail across illustrations. Give peer items equal visual weight. Separate groups with more space than items. Keep gutters clear, without panel borders or dividers.
 
-**Typography**
-
-Use legible handwritten script for {SCRIPT_TEXT} and regular humanist or grotesque sans for {SANS_TEXT}. Two sizes: {LARGE_SIZE}; all vignette text, including headings, shares one smaller size. Only {ACCENT_TEXT} uses a warm clothing accent colour. All other text is warm-black.
-
-**Space**
-
-Leave even warm-paper gutters at least one display-label line wide between vignettes. {BAND_RULE}Keep art inside its vignette. Place text beside or below art with clear margins. Nothing overlaps.
-
-**Text**
-
-{OUTSIDE_TEXT} outside vignettes. Render only supplied fields verbatim, including names and dates. No extra titles, greetings, counts, placeholders or instructions.
+Render each approved field verbatim, once per occurrence. Keep captions beside or below their own illustrations, clear of the art. Use consistent, high-contrast type. Reserve larger sizes for page and section headings. Never print instructions.
 ```
 
-## Assemble and Generate
+## Assemble and check
 
-End with the caller's **Composition** block. Insert only returned prompt text, verbatim and in order. Omit empty sections and labels. Send only the assembled prompt to the image generator.
-
-The caller replaces its output file and verifies this run produced a non-empty PNG at that path. Report generation or save errors; never present an older file as new.
+1. **Page:** describe the selected style, layout and reading order. Add the shared block and section rules. Omit empty sections and their labels.
+2. **Composition:** insert page text and fresh item prompts verbatim in order. Check count, grouping, wording and placeholders. Report overflow rather than shrinking text or dropping items.
+3. **Output:** for direct requests, return one combined prompt without generating an image. A calling skill sends only the assembled prompt to the generator and verifies a new, non-empty PNG at its output path. Report failures; never reuse an older image.

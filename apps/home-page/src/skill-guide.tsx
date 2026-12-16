@@ -146,7 +146,10 @@ function SkillGuide({
         <section>
           <h2 id="instructions">{isGallery ? "Style gallery" : "References"}</h2>
           {isGallery && (
-            <p>One sailboat, 14 styles. Choose an illustration to read and copy its prompt.</p>
+            <p>
+              Compare 14 sailboat styles. Illustrated Page combines several scenes in any one style.
+              Select an image to read and copy its prompt.
+            </p>
           )}
           <nav
             aria-label="Skill instructions and references"

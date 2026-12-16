@@ -52,4 +52,4 @@ Design studies with readable annotations:
 
 ## Illustrated Page
 
-For multiple vignettes on one page, follow [Illustrated Page](references/illustrated-page.md) for per-item calls, shared blocks, assembly and generation checks.
+For multiple items on one page, use [Illustrated Page](references/illustrated-page.md) with any one style above. It controls layout and reading order, not the look of the illustrations.

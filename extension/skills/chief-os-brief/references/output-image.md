@@ -1,6 +1,6 @@
 # Briefing Visual
 
-Read only `date` and `todo.items` from final briefing JSON. Generate one `artifact-image.png`, one vignette per task in order.
+Read only `date` and `todo.items` from final briefing JSON. Generate one `artifact-image.png`, one illustration per task in order.
 
 Follow Illustrated Page: one `chief-os-image-prompt` call per task. Text whitelist:
 
@@ -10,21 +10,18 @@ Follow Illustrated Page: one `chief-os-image-prompt` call per task. Text whiteli
 
 Pass Context (`status`, full `summary` and `recommendedAction`) for scene guidance only, never rendered. Zero tasks: date alone, no calls. If tasks won't fit legibly, report failure; never drop tasks or shrink text.
 
-Insert Illustrated Page shared blocks as shown, substituting below. Generate per Illustrated Page and report `chief-os-image-prompt` call count.
+Insert the shared page block, generate and verify the PNG, then report the `chief-os-image-prompt` call count.
 
-- `{SCRIPT_TEXT}`: the date and vignette headings. `{SANS_TEXT}`: display labels and summary notes.
-- `{LARGE_SIZE}`: the date alone is larger. `{ACCENT_TEXT}`: the date.
-- `{EXTRA_DECORATION}`: empty.
-- `{BAND_RULE}`: `A full-width band of clear warm paper, taller than the date line itself, sits between the date line and the first row of vignettes and stays empty. `
-- `{OUTSIDE_TEXT}`: `The date is the only text`.
-- `{LOCAL_DATE}` is the briefing `date` verbatim; `{TASK_PROMPTS}` is every returned prompt in order, separated by blank lines.
+- `{STYLE}`: requested style or skill default, the same for every task.
+- `{LOCAL_DATE}`: briefing `date` verbatim.
+- `{TASK_PROMPTS}`: returned prompts in order, separated by blank lines.
 
 ```
 **Page**
 
-9:16 vertical, Everyday Doodle on warm paper. One continuous masonry fluid grid, with the date line above the vignettes. With no tasks, render the date alone.
+Illustrate in {STYLE}. Flow tasks through one masonry grid in reading order. The date is the only page heading. Leave a full-width gap taller than the date line before the first task. With no tasks, render the date alone.
 
-[shared blocks from Illustrated Page]
+[shared page block from Illustrated Page]
 
 **Composition**
 

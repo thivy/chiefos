@@ -22,8 +22,8 @@ export function Site() {
     document.body.classList.toggle("bg-background", !docs);
     if (!docs) document.title = "Chief of Staff | Copilot Cowork";
     const target = url.hash && document.getElementById(url.hash.slice(1));
-    if (target) target.scrollIntoView({ behavior: "instant" });
-    else window.scrollTo({ top: 0, behavior: "instant" });
+    if (target) target.scrollIntoView();
+    else window.scrollTo({ top: 0 });
   }, [url, docs]);
 
   function navigate(href: string) {

@@ -12,3 +12,5 @@ A witty mixed-media image: a photorealistic everyday object combined with a hand
 Place one photorealistic [EVERYDAY_OBJECT] against a warm studio background, with accurate texture, scale, lighting and surface detail. Use the object as [CLEVER_PART_OF_THE_SCENE] in a hand-drawn cartoon scene, keeping its original shape and photorealistic appearance.
 
 A [CARTOON_CHARACTER] interacts with the object through visible contact: holding, climbing, pulling, balancing or riding etc. Choose object, transformation and pose together so the interaction is physically coherent, humorous or meaningful, and understandable without text.
+
+On illustrated pages, use warm paper. Handwrite headings and set markers, labels and notes in regular sans beside or below the art. Keep item text one size and warm-black. Accent only the page title or date with a clothing colour.

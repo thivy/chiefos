@@ -4,27 +4,24 @@ Use final [Meeting Capture](meeting-capture.md) fields unchanged. Add the meetin
 
 ## Compose
 
-Follow `chief-os-image-prompt`: Illustrated Page for calls, assembly and PNG verification. Never write prompts yourself. Call once per item, moments first, adding:
+Follow `chief-os-image-prompt`: Illustrated Page for style selection, assembly and PNG verification. Never write prompts yourself. Use the same style for every call, once per item, moments first:
 
-- **Moment:** tall vignette, object mid-event. Below art: marker, heading, display label, summary note.
-- **Action:** compact square vignette, object poised to move to suggest unfinished work. No marker.
+- **Moment:** show the change as it happens. Below the art: marker, heading, display label, summary note.
+- **Action:** show the next step still to be done. No marker.
 
 ## Assemble
 
-Fill the shared blocks and template:
+Insert the shared page block and fill the template:
 
-- `{SCRIPT_TEXT}`: the meeting line, section labels and vignette headings. `{SANS_TEXT}`: markers, display labels and summary notes.
-- `{LARGE_SIZE}`: the meeting line and section labels share one larger size. `{ACCENT_TEXT}`: the meeting line.
-- `{EXTRA_DECORATION}`: `, timeline rails, connecting lines, ticks, or dots as layout decorations`. `{BAND_RULE}`: empty.
-- `{OUTSIDE_TEXT}`: `Only the meeting line and present section labels appear`.
+- `{STYLE}`: selected style name.
 - `{MEETING_LINE}`: verbatim. `{KEY_MOMENT_PROMPTS}` and `{FOLLOW_UP_PROMPTS}`: ordered prompts separated by blank lines.
 
 ```
 **Page**
 
-16:9 horizontal, Everyday Doodle on warm paper. Top to bottom: meeting line, Meeting recap, Next steps. Omit empty bands, their labels and space.
+Illustrate in {STYLE}. Top to bottom: meeting line, Meeting recap, Next steps. Only the meeting line and present section labels appear outside the items. Omit empty bands, their labels and space. No timeline rails, connecting lines, ticks or dots as layout decorations.
 
-[shared blocks from Illustrated Page]
+[shared page block from Illustrated Page]
 
 **Section labels**
 
