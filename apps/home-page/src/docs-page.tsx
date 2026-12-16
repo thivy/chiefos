@@ -1,68 +1,31 @@
-import { lazy, useLayoutEffect } from "react";
+import { lazy, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { SiteHeader } from "./components/site-header";
-import { Text } from "./components/text";
-import { AppSection } from "./features/landing/app-section";
-import { ControlSection } from "./features/landing/control-section";
-import { FooterSection } from "./features/landing/footer-section";
+import {
+  CalendarIcon,
+  GaugeIcon,
+  ImageIcon,
+  ListTodoIcon,
+  MailIcon,
+  NewspaperIcon,
+  PackageIcon,
+  ShieldCheckIcon,
+} from "./components/icons";
+import { Introduction, Priorities, Privacy, Rhythm, Sample, Visuals } from "./docs-articles";
 import { GetStartedSection } from "./features/landing/get-started-section";
-import { RhythmSection } from "./features/landing/rhythm-section";
-import { ScoringSection } from "./features/landing/scoring-section";
-import { VisualOutputSection } from "./features/landing/visual-output-section";
 import { ENTRY_IDS, HELPER_IDS, SKILLS } from "./features/landing/skills-flow/skills";
 import { SkillGuide, type SkillFile } from "./skill-guide";
+import "./docs.css";
 
-const SkillsSection = lazy(() =>
-  import("./features/landing/skills-section").then(({ SkillsSection }) => ({
-    default: SkillsSection,
-  })),
-);
-
+const SkillsSection = lazy(() => import("./features/landing/skills-section"));
 const guidesByPath = import.meta.glob<SkillFile[]>(
   "../../../extension/skills/chief-os-*/SKILL.md",
-  {
-    query: "?guide",
-    import: "default",
-  },
+  { query: "?guide", import: "default" },
 );
-
-function Introduction() {
-  return (
-    <div className="max-w-2xl space-y-6">
-      <Text variant="display-lg">How ChiefOS works</Text>
-      <Text variant="lead">
-        ChiefOS is an add-on for Copilot Cowork. Instead of checking four places for updates, ask
-        Cowork for a briefing. Here’s what that looks like on a Monday.
-      </Text>
-      <blockquote className="rounded-lg bg-card-lemon/60 p-6">
-        <p className="mb-2 text-sm font-semibold">An example email from Priya</p>
-        “Can you approve the budget before our 3 pm meeting? I need it to finish the slides.”
-      </blockquote>
-      <ol className="list-decimal space-y-5 pl-5 marker:font-semibold">
-        <li className="pl-2">
-          <strong>Ask for your morning brief.</strong> ChiefOS checks Outlook, your calendar, Teams
-          chats and meeting recaps. Priya needs your decision today, so her request comes before a
-          newsletter that just arrived.
-        </li>
-        <li className="pl-2">
-          <strong>Check the original.</strong> Open the budget card to read Priya’s email. If you
-          ask for a reply, look in Outlook Drafts. You decide what to send.
-        </li>
-        <li className="pl-2">
-          <strong>Close the task.</strong> Once you’ve replied, choose <b>Mark as done</b>. The
-          afternoon recap helps you see what’s still open. Marking a task done never approves a
-          budget or sends an email.
-        </li>
-      </ol>
-      <a className="inline-block font-medium underline underline-offset-4" href="?topic=app">
-        Try the sample briefing without connecting your account &rarr;
-      </a>
-    </div>
-  );
-}
 
 const skillTopics = [...ENTRY_IDS, ...HELPER_IDS].map((skill) => ({
   id: SKILLS[skill].command.slice(1),
   title: skill === "image-prompt" ? "Image prompts" : SKILLS[skill].name,
+  Icon: SKILLS[skill].Icon,
   Page: lazy(async () => {
     const files =
       await guidesByPath[`../../../extension/skills${SKILLS[skill].command}/SKILL.md`]();
@@ -74,77 +37,157 @@ const skillTopics = [...ENTRY_IDS, ...HELPER_IDS].map((skill) => ({
   }),
 }));
 
-const topics = [
-  { id: "overview", title: "How it works", Page: Introduction },
-  { id: "get-started", title: "Set up ChiefOS", Page: GetStartedSection },
-  { id: "skills", title: "Which skill to use", Page: SkillsSection },
-  ...skillTopics,
-  { id: "daily-rhythm", title: "Morning and afternoon", Page: RhythmSection },
-  { id: "app", title: "Try a sample briefing", Page: AppSection },
-  { id: "scoring", title: "How priorities are chosen", Page: ScoringSection },
-  { id: "visuals", title: "Illustrated task list", Page: VisualOutputSection },
-  { id: "control", title: "Privacy and permissions", Page: ControlSection },
+const groups = [
+  {
+    name: "Getting started",
+    pages: [
+      { id: "overview", title: "Introduction", Icon: NewspaperIcon, Page: Introduction },
+      { id: "get-started", title: "Set up ChiefOS", Icon: PackageIcon, Page: GetStartedSection },
+      { id: "skills", title: "How skills work", Icon: ListTodoIcon, Page: SkillsSection },
+    ],
+  },
+  { name: "Skills", pages: skillTopics },
+  {
+    name: "Your briefing",
+    pages: [
+      { id: "daily-rhythm", title: "Morning and afternoon", Icon: CalendarIcon, Page: Rhythm },
+      { id: "app", title: "Sample briefing", Icon: MailIcon, Page: Sample },
+      { id: "scoring", title: "How priorities are chosen", Icon: GaugeIcon, Page: Priorities },
+      { id: "visuals", title: "Illustrated task list", Icon: ImageIcon, Page: Visuals },
+      { id: "control", title: "Privacy and permissions", Icon: ShieldCheckIcon, Page: Privacy },
+    ],
+  },
 ];
 
-function Docs({ url, navigate }: { url: URL; navigate: (href: string) => void }) {
-  const requested = url.searchParams.get("topic");
-  const current = topics.find((topic) => topic.id === requested) ?? topics[0];
-  const next = topics[topics.indexOf(current) + 1];
+const topics = groups.flatMap(({ name, pages }) => pages.map((page) => ({ ...page, group: name })));
+
+function TopicLinks({ current, query = "" }: { current: string; query?: string }) {
+  const term = query.trim().toLowerCase();
+  const matches = topics.filter(({ id, title, group }) =>
+    `${title} /${id} ${group}`.toLowerCase().includes(term),
+  );
+  if (!matches.length) return <p className="p-4 text-sm">No matching pages. Try another name.</p>;
+
+  return groups.map(({ name }) => {
+    const pages = matches.filter((page) => page.group === name);
+    if (!pages.length) return null;
+    return (
+      <div key={name} className="docs-group">
+        <p>{name}</p>
+        {pages.map(({ id, title, Icon }) => (
+          <a key={id} href={`?topic=${id}`} aria-current={id === current ? "page" : undefined}>
+            <Icon aria-hidden="true" className="size-4 shrink-0" />
+            {title}
+          </a>
+        ))}
+      </div>
+    );
+  });
+}
+
+function PageOutline({
+  content,
+  hash,
+}: {
+  content: React.RefObject<HTMLElement | null>;
+  hash: string;
+}) {
+  const [headings, setHeadings] = useState<HTMLElement[]>([]);
+  const [active, setActive] = useState("");
+
+  useEffect(() => {
+    const sections = Array.from(
+      content.current!.querySelectorAll<HTMLElement>("h2[id], h3[id], .skill-markdown h1[id]"),
+    );
+    setHeadings(sections);
+    if (!sections.length) return;
+
+    const target = sections.find(({ id }) => `#${id}` === hash);
+    function update() {
+      const atEnd =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      if (atEnd && target && target.getBoundingClientRect().top >= 64) {
+        setActive(target.id);
+        return;
+      }
+      const heading =
+        atEnd && window.scrollY > 0
+          ? sections.at(-1)
+          : sections.findLast((heading) => heading.getBoundingClientRect().top <= 120);
+      setActive((heading ?? sections[0]).id);
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [content, hash]);
+
+  if (!headings.length) return null;
+  return (
+    <nav aria-label="On this page" className="docs-outline">
+      <p>On this page</p>
+      {headings.map((heading) => (
+        <a
+          key={heading.id}
+          href={`#${heading.id}`}
+          aria-current={active === heading.id ? "location" : undefined}
+          className={heading.tagName === "H3" ? "pl-3" : undefined}
+        >
+          {heading.textContent}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+function Docs({ url }: { url: URL }) {
+  const current = topics.find(({ id }) => id === url.searchParams.get("topic")) ?? topics[0];
+  const index = topics.indexOf(current);
+  const previous = topics[index - 1];
+  const next = topics[index + 1];
+  const content = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
     document.title = `${current.title} | ChiefOS Docs`;
   }, [current]);
 
   return (
-    <>
-      <SiteHeader />
-      <div className="mx-auto grid min-h-[75vh] max-w-7xl gap-8 px-4 py-8 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12 lg:py-14">
-        <nav
-          aria-label="Documentation"
-          className="self-start lg:sticky lg:top-8 lg:max-h-[calc(100dvh-4rem)] lg:overflow-y-auto"
-        >
-          <label htmlFor="topic" className="mb-3 block text-sm font-semibold">
-            ChiefOS Docs
-          </label>
-          <select
-            id="topic"
-            className="w-full rounded-md border border-foreground/20 bg-white p-3 lg:hidden"
-            value={current.id}
-            onChange={(event) => navigate(`?topic=${event.target.value}`)}
-          >
-            {topics.map(({ id, title }) => (
-              <option key={id} value={id}>
-                {title}
-              </option>
-            ))}
-          </select>
-          <div className="hidden flex-col gap-1 text-sm lg:flex">
-            {topics.map(({ id, title }) => (
-              <a
-                key={id}
-                href={`?topic=${id}`}
-                aria-current={id === current.id ? "page" : undefined}
-                className={`rounded-md px-3 py-2 hover:bg-foreground/5 aria-[current=page]:bg-card-sage aria-[current=page]:font-semibold ${id.startsWith("chief-os-") ? "ml-4 border-l border-foreground/15" : ""}`}
-              >
-                {title}
-              </a>
-            ))}
-          </div>
+    <div className="docs">
+      <SiteHeader>{(query) => <TopicLinks current={current.id} query={query} />}</SiteHeader>
+      <div className="docs-layout">
+        <nav aria-label="Documentation" className="docs-sidebar">
+          <TopicLinks current={current.id} />
         </nav>
-        <main className="min-w-0 leading-7">
-          <current.Page url={url} />
-          {next && (
-            <a
-              href={`?topic=${next.id}`}
-              className="mt-12 block border-t border-foreground/10 pt-6 text-right font-medium hover:underline"
-            >
-              Next: {next.title} &rarr;
+        <main className="min-w-0" id="docs-main">
+          <div className="mb-5 flex items-center gap-2 text-sm text-[var(--docs-muted)]">
+            <a className="hover:underline" href="docs.html">
+              Docs
             </a>
-          )}
+            <span aria-hidden="true">/</span>
+            {current.group}
+          </div>
+          <article ref={content} className="docs-article">
+            <current.Page url={url} />
+          </article>
+          <nav className="docs-pager" aria-label="More pages">
+            {previous && (
+              <a href={`?topic=${previous.id}`}>
+                <span>&larr; Previous</span>
+                {previous.title}
+              </a>
+            )}
+            {next && (
+              <a href={`?topic=${next.id}`} className="ml-auto text-right">
+                <span>Next &rarr;</span>
+                {next.title}
+              </a>
+            )}
+          </nav>
         </main>
+        <aside className="docs-rail">
+          <PageOutline key={url.search} content={content} hash={url.hash} />
+        </aside>
       </div>
-      <FooterSection />
-    </>
+    </div>
   );
 }
 

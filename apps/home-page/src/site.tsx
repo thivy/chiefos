@@ -57,6 +57,6 @@ export function Site() {
   }
 
   return (
-    <div onClick={followLink}>{docs ? <Docs url={url} navigate={navigate} /> : <Landing />}</div>
+    <div onClick={followLink}>{docs ? <Docs url={url} /> : <Landing />}</div>
   );
 }

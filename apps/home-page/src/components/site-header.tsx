@@ -1,28 +1,113 @@
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import logo from "../assets/logo.webp";
-import { Button } from "./button";
+import { ArrowUpRightIcon, XIcon } from "./icons";
 
-function SiteHeader() {
+function SiteHeader({ children }: { children: (query: string) => ReactNode }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if (event.key.toLowerCase() === "k" && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        dialog.current?.showModal();
+      }
+    }
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, []);
+
   return (
-    <header className="border-b border-foreground/10 bg-surface">
-      <nav
-        aria-label="Main"
-        className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-4 sm:gap-8"
-      >
+    <header className="docs-header">
+      <nav aria-label="Main">
         <a
           href={import.meta.env.BASE_URL}
           aria-label="ChiefOS home"
-          className="mr-auto flex items-center gap-2 text-lg font-semibold tracking-tight"
+          className="flex items-center gap-2 text-lg font-semibold tracking-tight"
         >
-          <img src={logo} alt="" className="size-9" />
+          <img src={logo} alt="" className="size-8 rounded-md bg-white" />
           ChiefOS
         </a>
-        <a href="docs.html" className="text-sm font-medium hover:underline">
+        <span className="text-xl font-light opacity-40">/</span>
+        <a href="docs.html" className="font-medium">
           Docs
         </a>
-        <Button as="a" href="docs.html?topic=get-started">
+        <button
+          type="button"
+          className="docs-search"
+          aria-label="Search and browse documentation"
+          aria-haspopup="dialog"
+          onClick={() => dialog.current?.showModal()}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className="size-4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" />
+          </svg>
+          <span className="hidden lg:inline">Search docs</span>
+          <span className="lg:hidden">Menu</span>
+          <kbd className="ml-auto hidden rounded border border-current/25 px-1.5 text-xs lg:inline">
+            Ctrl K
+          </kbd>
+        </button>
+        <a
+          href="https://github.com/thivy/chiefos"
+          className="hidden items-center gap-1 text-sm sm:flex"
+        >
+          GitHub <ArrowUpRightIcon aria-hidden="true" className="size-4" />
+        </a>
+        <a className="docs-action hidden sm:inline-flex" href="?topic=get-started">
           Get started
-        </Button>
+        </a>
       </nav>
+      <dialog
+        ref={dialog}
+        className="docs-dialog"
+        aria-label="Browse documentation"
+        onClose={() => setQuery("")}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") event.currentTarget.close();
+        }}
+        onClick={(event) => {
+          if (
+            event.target === event.currentTarget ||
+            (event.target instanceof Element && event.target.closest("a"))
+          ) {
+            event.currentTarget.close();
+          }
+        }}
+      >
+        <div>
+          <div className="flex gap-3 border-b border-[var(--docs-line)] px-5 py-4">
+            <input
+              type="search"
+              aria-label="Find a topic or skill"
+              placeholder="Find a topic or skill…"
+              className="min-w-0 flex-1 outline-none"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+                  event.preventDefault();
+                  dialog.current?.querySelector("a")?.click();
+                }
+              }}
+            />
+            <button type="button" aria-label="Close menu" onClick={() => dialog.current?.close()}>
+              <XIcon className="size-5" />
+            </button>
+          </div>
+          <nav aria-label="Search results" className="max-h-[60dvh] overflow-y-auto p-3">
+            {children(query)}
+          </nav>
+        </div>
+      </dialog>
     </header>
   );
 }

@@ -360,4 +360,4 @@ function AppSection() {
   );
 }
 
-export { AppSection };
+export { AppPreview, AppSection };

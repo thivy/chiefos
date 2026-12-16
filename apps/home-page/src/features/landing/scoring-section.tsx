@@ -149,4 +149,4 @@ function ScoringSection() {
   );
 }
 
-export { ScoringSection };
+export { FACTORS, LABEL_GROUPS, ScoringSection };

@@ -1,7 +1,5 @@
 import { useState } from "react";
-import "./skill-guide.css";
-import { Button } from "./components/button";
-import { Text } from "./components/text";
+import { CircleCheckIcon } from "./components/icons";
 import type { SkillId } from "./features/landing/skills-flow/reducer";
 import { SKILLS } from "./features/landing/skills-flow/skills";
 
@@ -36,9 +34,9 @@ const guides: Record<SkillId, { title: string; description: string; example: str
   "image-prompt": {
     title: "Describe an illustration",
     description:
-      "This skill writes a description you can give to an image generator. It does not draw the picture. Replace the subject and style below, or browse the style instructions further down.",
+      "Choose a style and describe your subject. ChiefOS writes instructions for an image generator, not the picture itself.",
     example:
-      "Write an Everyday Doodle prompt showing a person using a pencil as a bridge between two books.",
+      "Write an Everyday Doodle prompt for a sailor in a walnut shell boat with a yellow paper sail.",
   },
   motion: {
     title: "Choose how things move",
@@ -63,6 +61,12 @@ interface SkillFile {
   html: string;
 }
 
+const thumbnails = import.meta.glob<string>("./assets/image-prompts/*.avif", {
+  eager: true,
+  import: "default",
+  query: "?url&no-inline",
+});
+
 function CopyBlock({ text, html }: { text: string; html?: string }) {
   const [status, setStatus] = useState("");
 
@@ -75,26 +79,35 @@ function CopyBlock({ text, html }: { text: string; html?: string }) {
     }
   }
 
-  const controls = (
-    <div className="flex flex-wrap items-center gap-3">
-      <Button type="button" onClick={copy}>
-        {html ? "Copy skill" : "Copy prompt"}
-      </Button>
-      <span role="status" className="text-sm">
-        {status}
-      </span>
-    </div>
-  );
-
   return (
-    <div className="space-y-4 rounded-lg border border-foreground/10 bg-white p-5">
-      {html && controls}
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id={html ? "skill-content" : "example"}>
+          {html ? "Skill instructions" : "Try in Cowork"}
+        </h2>
+        <button type="button" className="docs-copy" onClick={copy}>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            className="size-4"
+            aria-hidden="true"
+          >
+            <rect x="8" y="8" width="12" height="13" rx="2" />
+            <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1" />
+          </svg>
+          {html ? "Copy skill" : "Copy prompt"}
+        </button>
+      </div>
+      <p role="status" className="text-sm text-[var(--docs-muted)]">
+        {status}
+      </p>
       {html ? (
         <div className="skill-markdown" dangerouslySetInnerHTML={{ __html: html }} />
       ) : (
-        <p className="wrap-anywhere whitespace-pre-wrap select-all">{text}</p>
+        <p className="docs-example">{text}</p>
       )}
-      {!html && controls}
     </div>
   );
 }
@@ -112,56 +125,72 @@ function SkillGuide({
   const { command } = SKILLS[skill];
   const file = files.find(({ name }) => name === reference) ?? files[0];
   const topic = command.slice(1);
+  const isGallery = skill === "image-prompt";
+  const cards = files.map(({ name, title }) => ({
+    name,
+    title,
+    thumbnail: isGallery
+      ? thumbnails[`./assets/image-prompts/${name.replace(/\.md$/, ".avif")}`]
+      : undefined,
+  }));
+  if (isGallery) cards.sort((a, b) => Number(!!a.thumbnail) - Number(!!b.thumbnail));
 
   return (
-    <article className="max-w-2xl space-y-6">
-      <a href="?topic=skills" className="text-sm underline underline-offset-4">
-        &larr; All skills
-      </a>
-      <Text variant="display-lg">{title}</Text>
-      <Text variant="lead">{description}</Text>
-      <Text as="h2" variant="display-sm">
-        Copy and paste into Cowork
-      </Text>
-      <CopyBlock text={`${command} ${example}`} />
-      <section id="instructions" className="border-t border-foreground/15 pt-5">
-        <Text as="h2" variant="display-sm">
-          Full skill instructions and references
-        </Text>
-        <p className="my-4 text-sm">
-          These are the instructions ChiefOS uses behind the scenes. For everyday use, copy the
-          short prompt above.
-        </p>
-        {files.length > 1 && (
+    <>
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <section>
+        <CopyBlock text={`${command} ${example}`} />
+      </section>
+      {files.length > 1 && (
+        <section>
+          <h2 id="instructions">{isGallery ? "Style gallery" : "References"}</h2>
+          {isGallery && (
+            <p>One sailboat, 14 styles. Choose an illustration to read and copy its prompt.</p>
+          )}
           <nav
             aria-label="Skill instructions and references"
-            className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-3"
+            className={isGallery ? "docs-gallery" : "docs-references"}
           >
-            {files.map(({ name, title }) => (
+            {cards.map(({ name, title, thumbnail }) => (
               <a
                 key={name}
                 href={`?topic=${topic}${name === "SKILL.md" ? "" : `&reference=${name}`}#skill-content`}
                 aria-current={name === file.name ? "page" : undefined}
-                className="flex min-h-14 flex-col justify-center rounded-lg border border-foreground/15 bg-white p-3 text-sm leading-5 font-medium wrap-anywhere transition-colors hover:border-foreground/50 focus-visible:outline-2 focus-visible:outline-offset-2 aria-[current=page]:border-foreground/40 aria-[current=page]:bg-card-sage aria-[current=page]:font-semibold"
+                className={thumbnail ? "docs-thumbnail" : "docs-reference"}
               >
-                {title}
+                {thumbnail && (
+                  <img
+                    src={thumbnail}
+                    alt=""
+                    width={416}
+                    height={520}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-auto w-full"
+                  />
+                )}
+                <span>{title}</span>
+                {name === file.name && (
+                  <CircleCheckIcon aria-hidden="true" className="size-4 shrink-0" />
+                )}
               </a>
             ))}
           </nav>
+        </section>
+      )}
+      <section>
+        <CopyBlock key={file.name} text={file.source} html={file.html} />
+        {files.length > 1 && (
+          <a
+            href="#instructions"
+            className="mt-6 inline-block text-sm underline underline-offset-4"
+          >
+            &uarr; All instructions and references
+          </a>
         )}
-        <div id="skill-content" className="scroll-mt-4">
-          {files.length > 1 && (
-            <a
-              href="#instructions"
-              className="mb-3 inline-block text-sm underline underline-offset-4"
-            >
-              &uarr; All instructions and references
-            </a>
-          )}
-          <CopyBlock key={file.name} text={file.source} html={file.html} />
-        </div>
       </section>
-    </article>
+    </>
   );
 }
 
