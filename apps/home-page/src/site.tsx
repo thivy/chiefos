@@ -1,6 +1,6 @@
 import { lazy, startTransition, useLayoutEffect, useState, type MouseEvent } from "react";
-import Landing from "./landing-page";
 
+const Landing = lazy(() => import("./landing-page"));
 const Docs = lazy(() => import("./docs-page"));
 const base = import.meta.env.BASE_URL;
 const pages = new Set([base, `${base}index.html`, `${base}docs.html`]);
@@ -56,7 +56,5 @@ export function Site() {
     navigate(link.href);
   }
 
-  return (
-    <div onClick={followLink}>{docs ? <Docs url={url} /> : <Landing />}</div>
-  );
+  return <div onClick={followLink}>{docs ? <Docs url={url} /> : <Landing />}</div>;
 }

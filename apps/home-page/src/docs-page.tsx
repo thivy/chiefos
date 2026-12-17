@@ -10,32 +10,78 @@ import {
   PackageIcon,
   ShieldCheckIcon,
 } from "./components/icons";
-import { Introduction, Priorities, Privacy, Rhythm, Sample, Visuals } from "./docs-articles";
-import { GetStartedSection } from "./features/landing/get-started-section";
 import { ENTRY_IDS, HELPER_IDS, SKILLS } from "./features/landing/skills-flow/skills";
-import { SkillGuide, type SkillFile } from "./skill-guide";
+import type { GuideIndex, SkillDocument } from "./skill-guide";
 import "./docs.css";
 
+const Introduction = lazy(() => import("./features/docs/introduction"));
+const GetStartedSection = lazy(() => import("./features/landing/get-started-section"));
 const SkillsSection = lazy(() => import("./features/landing/skills-section"));
-const guidesByPath = import.meta.glob<SkillFile[]>(
-  "../../../extension/skills/chief-os-*/SKILL.md",
-  { query: "?guide", import: "default" },
-);
+const Rhythm = lazy(() => import("./features/docs/rhythm"));
+const Sample = lazy(() => import("./features/docs/sample"));
+const Priorities = lazy(() => import("./features/docs/priorities"));
+const Visuals = lazy(() => import("./features/docs/visuals"));
+const Privacy = lazy(() => import("./features/docs/privacy"));
 
-const skillTopics = [...ENTRY_IDS, ...HELPER_IDS].map((skill) => ({
-  id: SKILLS[skill].command.slice(1),
-  title: skill === "image-prompt" ? "Image prompts" : SKILLS[skill].name,
-  Icon: SKILLS[skill].Icon,
-  Page: lazy(async () => {
-    const files =
-      await guidesByPath[`../../../extension/skills${SKILLS[skill].command}/SKILL.md`]();
-    return {
-      default: ({ url }: { url: URL }) => (
-        <SkillGuide skill={skill} files={files} params={url.searchParams} />
+const indexes = import.meta.glob<GuideIndex>("../../../extension/skills/chief-os-*/SKILL.md", {
+  query: "?guide-index",
+  import: "default",
+});
+const documents = import.meta.glob<SkillDocument>("../../../extension/skills/chief-os-*/**/*.md", {
+  query: "?guide",
+  import: "default",
+});
+
+const skillTopics = [...ENTRY_IDS, ...HELPER_IDS].map((skill) => {
+  const { command, name, Icon } = SKILLS[skill];
+  const root = `../../../extension/skills${command}/`;
+  const index = indexes[`${root}SKILL.md`];
+
+  // Create stable lazy components once. Only the selected document starts a download.
+  const pages = Object.fromEntries(
+    Object.entries(documents)
+      .filter(([path]) => path.startsWith(root))
+      .map(
+        ([path, load]) =>
+          [
+            path,
+            lazy(async () => {
+              const [{ SkillGuide }, guide, file, gallery, illustrated] = await Promise.all([
+                import("./skill-guide"),
+                index(),
+                load(),
+                skill === "image-prompt" ? import("./features/docs/style-thumbnails") : undefined,
+                skill === "illustrated-page" ? import("./illustrated-pages") : undefined,
+              ]);
+              const IllustratedPages = illustrated?.default;
+              return {
+                default: ({ url }: { url: URL }) => (
+                  <SkillGuide
+                    skill={skill}
+                    guide={guide}
+                    file={file}
+                    thumbnails={gallery?.thumbnails}
+                  >
+                    {IllustratedPages && <IllustratedPages style={url.searchParams.get("style")} />}
+                  </SkillGuide>
+                ),
+              };
+            }),
+          ] as const,
       ),
-    };
-  }),
-}));
+  );
+
+  return {
+    id: command.slice(1),
+    title: skill === "image-prompt" ? "Image prompts" : name,
+    Icon,
+    Page: ({ url }: { url: URL }) => {
+      const reference = url.searchParams.get("reference");
+      const Page = pages[`${root}references/${reference}`] ?? pages[`${root}SKILL.md`];
+      return <Page url={url} />;
+    },
+  };
+});
 
 const groups = [
   {

@@ -1,4 +1,4 @@
-function GetStartedSection() {
+export default function GetStartedSection() {
   return (
     <>
       <h1 id="install-heading">Get started with ChiefOS</h1>
@@ -58,5 +58,3 @@ function GetStartedSection() {
     </>
   );
 }
-
-export { GetStartedSection };

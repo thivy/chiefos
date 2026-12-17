@@ -1,59 +1,16 @@
 import { cn } from "cnfast";
-import type { ReactNode } from "react";
 import { Card, CardHeader } from "../../components/card";
 import { ContentContainer } from "../../components/container";
-import { CalendarIcon, GaugeIcon, MailIcon, TagIcon, VideoIcon } from "../../components/icons";
+import { GaugeIcon, TagIcon } from "../../components/icons";
 import {
   SourceMetadata,
   SourceMetadataIcon,
   SourceMetadataLabel,
 } from "../../components/source-metadata";
 import { Text } from "../../components/text";
-
-const FACTORS = [
-  {
-    name: "Impact",
-    weight: 30,
-    description: "What it costs the business if this is missed",
-    barClass: "bg-card-sage",
-  },
-  {
-    name: "Action",
-    weight: 25,
-    description: "What you personally owe, right now",
-    barClass: "bg-card-lemon",
-  },
-  {
-    name: "Urgency",
-    weight: 20,
-    description: "What actually happens if it waits",
-    barClass: "bg-card-lilac",
-  },
-  {
-    name: "Risk",
-    weight: 15,
-    description: "The exposure or dependency behind it",
-    barClass: "bg-card-sand",
-  },
-  {
-    name: "Stakeholder",
-    weight: 10,
-    description: "How closely the person is tied to the outcome",
-    barClass: "bg-card-sky",
-  },
-];
+import { FACTORS, LABEL_GROUPS } from "./scoring";
 
 const HIGHEST_WEIGHT = 30;
-
-const LABEL_GROUPS: { source: string; icon: ReactNode; labels: string[] }[] = [
-  { source: "Email and chat", icon: <MailIcon />, labels: ["Important", "To Do", "Waiting"] },
-  {
-    source: "Calendar",
-    icon: <CalendarIcon />,
-    labels: ["Conflicts", "Preparation", "Priority Meetings", "Optional"],
-  },
-  { source: "Meeting recaps", icon: <VideoIcon />, labels: ["To Do", "Waiting", "Decision"] },
-];
 
 function ScoringSection() {
   return (
@@ -121,7 +78,7 @@ function ScoringSection() {
                 <div key={group.source} className="flex flex-col gap-2">
                   <p className="flex items-center gap-1.5 text-sm font-[550]">
                     <span aria-hidden="true" className="opacity-60 [&_svg]:size-4">
-                      {group.icon}
+                      <group.Icon />
                     </span>
                     {group.source}
                   </p>
@@ -149,4 +106,4 @@ function ScoringSection() {
   );
 }
 
-export { FACTORS, LABEL_GROUPS, ScoringSection };
+export { ScoringSection };

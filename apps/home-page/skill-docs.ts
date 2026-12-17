@@ -8,6 +8,7 @@ import rehypeSlug from "rehype-slug";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkGfm from "remark-gfm";
 import { normalizePath, type Plugin } from "vite";
+import { guideByTopic, styleExamples } from "./guide-content.ts";
 
 function render(source: string, topic: string) {
   return renderToStaticMarkup(
@@ -29,34 +30,53 @@ function render(source: string, topic: string) {
   );
 }
 
-// One lazy module per skill. Keep its exact Markdown for copying alongside the rendered view.
+// Navigation needs the titles, not the full text of every reference.
 export function skillDocs(): Plugin {
   const skillsRoot = normalizePath(resolve(import.meta.dirname, "../../extension/skills"));
   return {
     name: "chiefos-skill-docs",
     async load(id) {
-      if (!id.endsWith("/SKILL.md?guide") || dirname(dirname(id)) !== skillsRoot) return;
-      const dir = dirname(id);
-      const refs = join(dir, "references");
-      const paths = ["SKILL.md"];
-      if (existsSync(refs)) {
-        const names = (await readdir(refs)).filter((name) => name.endsWith(".md")).sort();
-        paths.push(...names.map((name) => join("references", name)));
+      const [path, query] = id.split("?");
+      if (!path.endsWith(".md") || (query !== "guide" && query !== "guide-index")) return;
+      const dir = basename(dirname(path)) === "references" ? dirname(dirname(path)) : dirname(path);
+      if (dirname(dir) !== skillsRoot) return;
+      const topic = basename(dir);
+      const guide = guideByTopic.get(topic);
+      if (!guide) this.error(`Missing guide introduction for ${topic}`);
+      const example = (name: string) =>
+        topic === "chief-os-image-prompt" ? styleExamples[name] : undefined;
+      const title = (name: string, source: string) =>
+        name === "SKILL.md"
+          ? "Full skill instructions"
+          : source.split("\n")[0].replace(/^# /, "").trim();
+
+      if (query === "guide") {
+        const name = basename(path);
+        const source = await readFile(path, "utf8");
+        const file = {
+          name,
+          title: title(name, source),
+          source,
+          html: render(source, topic),
+          styleExample: example(name),
+        };
+        return `export default ${JSON.stringify(file)}`;
       }
+
+      const refs = join(dir, "references");
+      const names = existsSync(refs)
+        ? (await readdir(refs)).filter((name) => name.endsWith(".md")).sort()
+        : [];
       const files = await Promise.all(
-        paths.map(async (path) => {
-          const file = join(dir, path);
+        names.map(async (name) => {
+          const file = join(refs, name);
           this.addWatchFile(normalizePath(file));
           const source = await readFile(file, "utf8");
-          const name = basename(file);
-          const title =
-            name === "SKILL.md"
-              ? "Full skill instructions"
-              : source.split("\n")[0].replace(/^# /, "").trim();
-          return { name, title, source, html: render(source, basename(dir)) };
+          return { name, title: title(name, source), hasExample: !!example(name) };
         }),
       );
-      return `export default ${JSON.stringify(files)}`;
+      files.unshift({ name: "SKILL.md", title: "Full skill instructions", hasExample: false });
+      return `export default ${JSON.stringify({ ...guide, files })}`;
     },
   };
 }

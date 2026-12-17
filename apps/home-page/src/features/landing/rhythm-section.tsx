@@ -18,21 +18,7 @@ import {
   SourceMetadataTimestamp,
 } from "../../components/source-metadata";
 import { Text } from "../../components/text";
-
-const MORNING_ANSWERS = [
-  "What needs a decision today",
-  "Which meetings need preparation",
-  "Where the calendar clashes",
-  "What recent meetings committed you to",
-  "Who is waiting on a reply",
-];
-
-const AFTERNOON_ANSWERS = [
-  "What got resolved since the morning",
-  "What is still open, and what is now overdue",
-  "What today's meetings changed",
-  "What to prepare for tomorrow",
-];
+import { AFTERNOON_ANSWERS, MORNING_ANSWERS } from "./rhythm";
 
 const DELIVERABLES: { icon: ReactNode; title: string; description: string }[] = [
   {
@@ -156,4 +142,4 @@ function RhythmSection() {
   );
 }
 
-export { AFTERNOON_ANSWERS, MORNING_ANSWERS, RhythmSection };
+export { RhythmSection };
