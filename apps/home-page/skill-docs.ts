@@ -58,8 +58,13 @@ export function skillDocs(): Plugin {
           title: title(name, source),
           source: topic === "chief-os-image-prompt" ? source : undefined,
           html: render(source, topic),
-          styleExample: example(name),
         };
+        const prompt = example(name);
+        if (prompt) {
+          const image = `/src/assets/image-prompts/wide/${basename(name, ".md")}.avif?url&no-inline`;
+          return `import preview from ${JSON.stringify(image)};
+            export default { ...${JSON.stringify(file)}, styleExample: { prompt: ${JSON.stringify(prompt)}, preview } };`;
+        }
         return `export default ${JSON.stringify(file)}`;
       }
 

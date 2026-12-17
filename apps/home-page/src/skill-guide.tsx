@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { CopyBlock } from "./components/copy-block";
-import { CircleCheckIcon } from "./components/icons";
 import type { SkillId } from "./features/landing/skills-flow/reducer";
 import { SKILLS } from "./features/landing/skills-flow/skills";
 
@@ -16,7 +15,7 @@ interface SkillDocument {
   title: string;
   source?: string;
   html: string;
-  styleExample?: string;
+  styleExample?: { prompt: string; preview: string };
 }
 
 function FileIcon({ folder = false }: { folder?: boolean }) {
@@ -47,21 +46,31 @@ function SkillFiles({
   topic,
   files,
   selected,
+  thumbnails,
 }: {
   topic: string;
   files: GuideIndex["files"];
   selected: string;
+  thumbnails?: Record<string, string>;
 }) {
   const [main, ...references] = files;
 
-  function fileLink({ name, title }: GuideIndex["files"][number]) {
-    const href = `?topic=${topic}${name === main.name ? "" : `&reference=${name}`}#skill-content`;
+  function fileLink({ name, title, hasExample }: GuideIndex["files"][number]) {
+    const thumbnail = thumbnails?.[name];
+    const reference = name === main.name ? "" : `&reference=${name}`;
+    const href = `?topic=${topic}${reference}#${hasExample ? "style-example" : "skill-content"}`;
     return (
       <li key={name}>
         <a className="docs-file" href={href} aria-current={selected === name ? "page" : undefined}>
-          <FileIcon />
+          {thumbnail ? (
+            <img src={thumbnail} alt="" width={416} height={520} loading="lazy" decoding="async" />
+          ) : (
+            <FileIcon />
+          )}
           <span className="font-mono">{name}</span>
-          <span className="text-[var(--docs-muted)]">{title}</span>
+          {(!thumbnails || name !== main.name) && (
+            <span className="text-[var(--docs-muted)]">{title}</span>
+          )}
         </a>
       </li>
     );
@@ -70,6 +79,13 @@ function SkillFiles({
   return (
     <section>
       <h2 id="instructions">Skill files</h2>
+      {thumbnails && (
+        <p>
+          Choose a sailboat style to copy its example prompt, or explore{" "}
+          <a href="?topic=chief-os-illustrated-page#illustrated-pages">Illustrated Page</a> for a
+          sequence of scenes.
+        </p>
+      )}
       <nav className="docs-files" aria-label="Skill instructions and references">
         <div className="flex items-center gap-2 border-b border-[var(--docs-line)] bg-[var(--docs-soft)] px-4 py-3">
           <FileIcon folder />
@@ -121,58 +137,30 @@ function SkillGuide({
       <section>
         <CopyBlock text={`${command} ${example}`} />
       </section>
-      {isGallery ? (
-        <section>
-          <h2 id="instructions">Style gallery</h2>
-          <p>
-            Choose a sailboat style to copy its example prompt, or explore{" "}
-            <a href="?topic=chief-os-illustrated-page#illustrated-pages">Illustrated Page</a> for a
-            sequence of scenes.
-          </p>
-          <nav aria-label="Skill instructions and references" className="docs-gallery">
-            {files.map(({ name, title, hasExample }) => (
-              <a
-                key={name}
-                href={`?topic=${topic}${name === "SKILL.md" ? "" : `&reference=${name}`}#${hasExample ? "style-example" : "skill-content"}`}
-                aria-current={name === file.name ? "page" : undefined}
-                className={thumbnails?.[name] ? "docs-thumbnail" : "docs-reference"}
-              >
-                {thumbnails?.[name] && (
-                  <img
-                    src={thumbnails[name]}
-                    alt=""
-                    width={416}
-                    height={520}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-auto w-full"
-                  />
-                )}
-                <span>{name === "SKILL.md" ? name : title}</span>
-                {name === file.name && (
-                  <CircleCheckIcon aria-hidden="true" className="size-4 shrink-0" />
-                )}
-              </a>
-            ))}
-          </nav>
-          {file.styleExample && (
-            <div className="mt-6">
-              <CopyBlock
-                key={file.name}
-                heading={{ id: "style-example", title: file.title }}
-                text={`${command} Compose one image prompt in ${file.title} style. ${file.styleExample}`}
-              />
-              <a
-                href="#skill-content"
-                className="mt-3 inline-block text-sm underline underline-offset-4"
-              >
-                Read the style instructions
-              </a>
-            </div>
-          )}
-        </section>
-      ) : (
-        <SkillFiles topic={topic} files={files} selected={file.name} />
+      <SkillFiles topic={topic} files={files} selected={file.name} thumbnails={thumbnails} />
+      {file.styleExample && (
+        <div className="mt-6">
+          <CopyBlock
+            key={file.name}
+            heading={{ id: "style-example", title: file.title }}
+            text={`${command} Compose one image prompt in ${file.title} style. ${file.styleExample.prompt}`}
+          />
+          <a
+            href="#skill-content"
+            className="mt-3 inline-block text-sm underline underline-offset-4"
+          >
+            Read the style instructions
+          </a>
+          <img
+            src={file.styleExample.preview}
+            alt={`Sailboat in the ${file.title} style`}
+            width={1440}
+            height={810}
+            loading="lazy"
+            decoding="async"
+            className="mt-4 h-auto w-full rounded-[0.875rem] ring-1 ring-foreground/10"
+          />
+        </div>
       )}
       {children}
       <section>
@@ -189,12 +177,7 @@ function SkillGuide({
             href={isPage ? "#illustrated-pages" : "#instructions"}
             className="mt-6 inline-block text-sm underline underline-offset-4"
           >
-            &uarr;{" "}
-            {isPage
-              ? "Illustrated Page examples"
-              : isGallery
-                ? "All instructions and references"
-                : "Skill files"}
+            &uarr; {isPage ? "Illustrated Page examples" : "Skill files"}
           </a>
         )}
       </section>
