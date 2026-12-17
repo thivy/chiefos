@@ -10,6 +10,8 @@ The [skill plugin](skill-docs.ts) builds a small navigation index per skill and 
 
 For each image style, match the Markdown filename with a portrait AVIF thumbnail in `src/assets/image-prompts/` and a 1440 × 810 AVIF in `src/assets/image-prompts/wide/`. Only the selected style loads its wide example.
 
+Illustrated Page pairs each portrait in `src/assets/illustrated-pages/` with a 1440 × 810 example in its `wide/` folder. Keep the artwork text-free: [illustrated-pages.tsx](src/illustrated-pages.tsx) places the title and captions over both formats.
+
 ## UI state
 
 Navigation uses a shared Zustand store. React defers displaying the requested URL while the next page loads, so the current page stays usable. For transient UI such as preview cards, copy feedback and the skills timeline, use [useScopedStore](src/use-scoped-store.ts) and subscribe with Zustand's `useStore`. Each instance starts fresh on mount. Keep DOM handles and timers in refs.
