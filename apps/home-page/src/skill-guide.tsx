@@ -1,12 +1,10 @@
 import type { ReactNode } from "react";
+import type { Guide } from "../guide-content";
 import { CopyBlock } from "./components/copy-block";
 import type { SkillId } from "./features/landing/skills-flow/reducer";
-import { SKILLS } from "./features/landing/skills-flow/skills";
+import { SKILLS, skillTitle } from "./features/landing/skills-flow/skills";
 
-interface GuideIndex {
-  title: string;
-  description: string;
-  example: string;
+interface GuideIndex extends Guide {
   files: { name: string; title: string; hasExample: boolean }[];
 }
 
@@ -131,7 +129,7 @@ function SkillGuide({
   thumbnails?: Record<string, string>;
   children?: ReactNode;
 }) {
-  const { title, description, example, files } = guide;
+  const { title, description, dependencies, example, files } = guide;
   const { command } = SKILLS[skill];
   const topic = command.slice(1);
   const isGallery = skill === "image-prompt";
@@ -141,6 +139,21 @@ function SkillGuide({
     <>
       <h1>{title}</h1>
       <p>{description}</p>
+      <section>
+        <h2 id="dependencies">Depends on</h2>
+        {dependencies.length ? (
+          <ul className="mt-5 space-y-2">
+            {dependencies.map(({ skill, purpose }) => (
+              <li key={skill}>
+                <a href={`?topic=${SKILLS[skill].command.slice(1)}`}>{skillTitle(skill)}</a>:{" "}
+                {purpose}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>This skill works on its own. It needs no other ChiefOS skills.</p>
+        )}
+      </section>
       <section>
         <CopyBlock text={`${command} ${example}`} />
       </section>

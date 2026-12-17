@@ -69,6 +69,10 @@ const ENTRY_IDS = [
   "powerpoint",
 ] as const satisfies readonly EntryId[];
 
+export function skillTitle(id: SkillId) {
+  return id === "image-prompt" ? "Image prompts" : SKILLS[id].name;
+}
+
 export { HELPER_IDS } from "./reducer";
 export { ENTRY_IDS, SKILLS };
 export type { SkillMeta };
