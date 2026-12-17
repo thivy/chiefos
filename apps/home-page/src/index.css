@@ -45,6 +45,63 @@ html {
   }
 }
 
+/* Only the first load has an empty screen. Keep later indicators clear of the content. */
+#root:empty,
+.loading-indicator {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 6rem;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  pointer-events: none;
+  background: color-mix(in oklab, var(--foreground) 10%, transparent);
+
+  &::before {
+    content: "";
+    display: block;
+    width: 40%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--card-sage), var(--foreground) 75%);
+    transform: translateX(75%);
+  }
+}
+
+.loading-indicator[data-placement="navigation"] {
+  top: 0;
+  translate: -50% 0;
+  z-index: 20;
+  width: clamp(7rem, 22vw, 14rem);
+}
+
+.loading-indicator[data-placement="section"] {
+  position: absolute;
+  top: -0.5rem;
+}
+
+@keyframes loading-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loading-indicator:not([data-placement="initial"]) {
+    animation: fade-in var(--motion-fast) var(--ease-out) var(--stagger-step) both;
+  }
+
+  #root:empty::before,
+  .loading-indicator::before {
+    animation: loading-sweep calc(3 * var(--motion-transition)) ease-in-out infinite;
+  }
+}
+
 @theme inline {
   --font-sans: "Inter Variable", sans-serif;
 

@@ -1,9 +1,10 @@
 import { cn } from "cnfast";
 import { domMin, LazyMotion, MotionConfig } from "motion/react";
-import { useState } from "react";
+import { useStore } from "zustand";
 
 import { Button } from "../../../components/button";
 import { CircleCheckIcon } from "../../../components/icons";
+import { useScopedStore } from "../../../use-scoped-store";
 import { Chips } from "./chips";
 import { Diagram } from "./diagram";
 import { buildTrace } from "./inspect";
@@ -19,21 +20,25 @@ const PRESS =
 interface View {
   entry: EntryId;
   cursor: number;
+  go: (cursor: number) => void;
+  pick: (entry: EntryId) => void;
 }
 
 function Flow() {
-  const [view, setView] = useState<View>({ entry: "schedule", cursor: 1 });
-  const { entry, cursor } = view;
+  const view = useScopedStore<View>((set) => ({
+    entry: "schedule",
+    cursor: 1,
+    go: (cursor) => set({ cursor }),
+    // The slash command is the first event, so a new run starts on step 1.
+    pick: (entry) => set({ entry, cursor: 1 }),
+  }));
+  const { entry, cursor, go, pick } = useStore(view);
 
   const run = RUNS[entry];
   const trace = buildTrace(entry);
   const last = run.steps.length;
   const state = trace.states[cursor];
   const event = cursor > 0 ? run.steps[cursor - 1].event : null;
-
-  const go = (next: number) => setView((current) => ({ ...current, cursor: next }));
-  // The slash command is the first event, so a new run starts on step 1.
-  const pick = (next: EntryId) => setView({ entry: next, cursor: 1 });
 
   const announcement =
     cursor === 0

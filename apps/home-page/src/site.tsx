@@ -1,18 +1,24 @@
-import { lazy, startTransition, useLayoutEffect, useState, type MouseEvent } from "react";
+import { lazy, useDeferredValue, useLayoutEffect, type MouseEvent } from "react";
+import { create } from "zustand";
+import { LoadingIndicator } from "./components/loading-indicator";
 
 const Landing = lazy(() => import("./landing-page"));
 const Docs = lazy(() => import("./docs-page"));
 const base = import.meta.env.BASE_URL;
 const pages = new Set([base, `${base}index.html`, `${base}docs.html`]);
+const useNavigation = create(() => ({ url: new URL(location.href) }));
+
+function syncLocation() {
+  useNavigation.setState({ url: new URL(location.href) });
+}
 
 export function Site() {
-  const [url, setUrl] = useState(() => new URL(location.href));
+  const requested = useNavigation((state) => state.url);
+  // External store writes are synchronous. Keep the current route visible until the next is ready.
+  const url = useDeferredValue(requested);
   const docs = url.pathname === `${base}docs.html`;
 
   useLayoutEffect(() => {
-    function syncLocation() {
-      startTransition(() => setUrl(new URL(location.href)));
-    }
     window.addEventListener("popstate", syncLocation);
     return () => window.removeEventListener("popstate", syncLocation);
   }, []);
@@ -25,12 +31,6 @@ export function Site() {
     if (target) target.scrollIntoView();
     else window.scrollTo({ top: 0 });
   }, [url, docs]);
-
-  function navigate(href: string) {
-    const next = new URL(href, location.href);
-    if (next.href !== location.href) history.pushState(null, "", next);
-    startTransition(() => setUrl(next));
-  }
 
   function followLink(event: MouseEvent<HTMLDivElement>) {
     if (
@@ -53,8 +53,14 @@ export function Site() {
     )
       return;
     event.preventDefault();
-    navigate(link.href);
+    if (link.href !== location.href) history.pushState(null, "", link.href);
+    syncLocation();
   }
 
-  return <div onClick={followLink}>{docs ? <Docs url={url} /> : <Landing />}</div>;
+  return (
+    <div onClick={followLink}>
+      {docs ? <Docs url={url} /> : <Landing />}
+      {requested !== url && <LoadingIndicator placement="navigation" />}
+    </div>
+  );
 }

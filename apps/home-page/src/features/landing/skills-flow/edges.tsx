@@ -1,6 +1,8 @@
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
+import { useStore } from "zustand";
 
+import { useScopedStore } from "../../../use-scoped-store";
 import { DURATION, fade } from "./motion";
 import type { EdgeId } from "./reducer";
 import { routeEdges } from "./routes";
@@ -54,7 +56,8 @@ interface EdgeLayerProps {
 function EdgeLayer({ planned, labels, fired, latest, wide }: EdgeLayerProps) {
   const reduced = useReducedMotion();
   const box = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState<Size | null>(null);
+  const dimensions = useScopedStore<Size | null>(() => null);
+  const size = useStore(dimensions);
 
   useLayoutEffect(() => {
     const node = box.current;
@@ -62,13 +65,14 @@ function EdgeLayer({ planned, labels, fired, latest, wide }: EdgeLayerProps) {
 
     const measure = () => {
       const next = { w: node.offsetWidth, h: node.offsetHeight };
-      setSize((current) => (current?.w === next.w && current.h === next.h ? current : next));
+      const current = dimensions.getState();
+      if (current?.w !== next.w || current.h !== next.h) dimensions.setState(next, true);
     };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [dimensions]);
 
   const routes = useMemo(
     () => (size ? routeEdges(planned, size, wide) : []),

@@ -1,6 +1,8 @@
 import { cn } from "cnfast";
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, type PointerEvent, type ReactNode } from "react";
+import { useStore } from "zustand";
 
+import { useScopedStore } from "../use-scoped-store";
 import { XIcon } from "./icons";
 
 interface ImageViewerProps {
@@ -20,8 +22,8 @@ interface DragStart {
 function ImageViewer({ open, onClose, label, children }: ImageViewerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
-  const dragStartRef = useRef<DragStart | null>(null);
-  const [dragging, setDragging] = useState(false);
+  const drag = useScopedStore<DragStart | null>(() => null);
+  const dragging = useStore(drag, (start) => start !== null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -49,17 +51,19 @@ function ImageViewer({ open, onClose, label, children }: ImageViewerProps) {
 
     const scroller = event.currentTarget;
     scroller.setPointerCapture(event.pointerId);
-    dragStartRef.current = {
-      pointerX: event.clientX,
-      pointerY: event.clientY,
-      scrollLeft: scroller.scrollLeft,
-      scrollTop: scroller.scrollTop,
-    };
-    setDragging(true);
+    drag.setState(
+      {
+        pointerX: event.clientX,
+        pointerY: event.clientY,
+        scrollLeft: scroller.scrollLeft,
+        scrollTop: scroller.scrollTop,
+      },
+      true,
+    );
   }
 
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
-    const start = dragStartRef.current;
+    const start = drag.getState();
     if (!start) return;
 
     const scroller = event.currentTarget;
@@ -68,8 +72,7 @@ function ImageViewer({ open, onClose, label, children }: ImageViewerProps) {
   }
 
   function endDrag() {
-    dragStartRef.current = null;
-    setDragging(false);
+    drag.setState(null, true);
   }
 
   return (
@@ -92,6 +95,7 @@ function ImageViewer({ open, onClose, label, children }: ImageViewerProps) {
         onPointerMove={handlePointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
+        onLostPointerCapture={endDrag}
         className={cn(
           "size-full overflow-auto select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
           dragging ? "cursor-grabbing" : "cursor-grab",

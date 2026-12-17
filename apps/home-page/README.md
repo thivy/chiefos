@@ -6,7 +6,11 @@ Run `bun run dev` for development or `bun run build` followed by `bun run previe
 
 Home and Docs share the entry point, not their page content. Register each Docs topic with a module-level lazy import in [docs-page.tsx](src/docs-page.tsx). Keep navigation labels and icons available for search without importing the pages. Put data shared with Home in separate modules so article imports don't pull in landing sections.
 
-The [skill plugin](skill-docs.ts) builds a small navigation index per skill and a separate module for each Markdown document. Opening a skill or reference loads its index, the selected document and the shared reader in parallel. The original Markdown is retained for copying. Gallery assets belong to their respective image routes.
+The [skill plugin](skill-docs.ts) builds a small navigation index per skill and a separate module for each Markdown document. Opening a skill or reference loads its index, the selected document and the shared reader in parallel. Only Image Prompts includes raw Markdown for copying. Other skills show a file tree and rendered instructions. Gallery assets belong to their respective image routes.
+
+## UI state
+
+Navigation uses a shared Zustand store. React defers displaying the requested URL while the next page loads, so the current page stays usable. For transient UI such as preview cards, copy feedback and the skills timeline, use [useScopedStore](src/use-scoped-store.ts) and subscribe with Zustand's `useStore`. Each instance starts fresh on mount. Keep DOM handles and timers in refs.
 
 ## React + TypeScript + Vite
 

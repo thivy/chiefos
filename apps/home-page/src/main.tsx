@@ -1,17 +1,12 @@
 import { StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
+import { LoadingIndicator } from "./components/loading-indicator";
 import { Site } from "./site";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <Suspense
-      fallback={
-        <p role="status" className="p-6">
-          Loading ChiefOS…
-        </p>
-      }
-    >
+    <Suspense fallback={<LoadingIndicator placement="initial" />}>
       <Site />
     </Suspense>
   </StrictMode>,

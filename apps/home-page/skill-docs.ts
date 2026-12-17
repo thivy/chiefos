@@ -56,7 +56,7 @@ export function skillDocs(): Plugin {
         const file = {
           name,
           title: title(name, source),
-          source,
+          source: topic === "chief-os-image-prompt" ? source : undefined,
           html: render(source, topic),
           styleExample: example(name),
         };

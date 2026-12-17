@@ -1,5 +1,6 @@
 import { cn } from "cnfast";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { useStore, type StoreApi } from "zustand";
 
 import { CardCorner } from "../../components/card";
 import {
@@ -15,6 +16,7 @@ import {
 } from "../../components/icons";
 import { ImageViewer } from "../../components/image-viewer";
 import { Text } from "../../components/text";
+import { useScopedStore } from "../../use-scoped-store";
 import { BriefingImage } from "./briefing-image";
 
 // Type roles from the app's design reference, so the preview matches the real chiefos app.
@@ -44,22 +46,39 @@ const TONE_CLASS: Record<PreviewTone, string> = {
   white: "bg-card",
 };
 
-interface TaskToggleProps {
+interface PreviewTask {
   done: boolean;
   saving: boolean;
+}
+
+interface TaskToggleProps {
+  task: StoreApi<PreviewTask>;
   taskTitle: string;
-  onToggle: () => void;
   className?: string;
 }
 
-function TaskToggle({ done, saving, taskTitle, onToggle, className }: TaskToggleProps) {
+function TaskToggle({ task, taskTitle, className }: TaskToggleProps) {
+  const { done, saving } = useStore(task);
+  const saveTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(saveTimer.current), []);
+
+  function toggle() {
+    const current = task.getState();
+    if (current.saving) return;
+    task.setState({ done: !current.done, saving: true });
+    saveTimer.current = window.setTimeout(
+      () => task.setState({ saving: false }),
+      SIMULATED_SAVE_MS,
+    );
+  }
+
   const label = done ? "Done" : "Mark as done";
   const Icon = saving ? LoaderCircleIcon : done ? CircleCheckIcon : CircleIcon;
 
   return (
     <button
       type="button"
-      onClick={onToggle}
+      onClick={toggle}
       aria-label={`${label}: ${taskTitle}`}
       aria-busy={saving}
       aria-disabled={saving}
@@ -123,18 +142,8 @@ function PreviewCard({
   taskTitle,
   startsDone = false,
 }: PreviewCardProps) {
-  const [done, setDone] = useState(startsDone);
-  const [saving, setSaving] = useState(false);
-  const saveTimer = useRef<number | undefined>(undefined);
-
-  useEffect(() => () => window.clearTimeout(saveTimer.current), []);
-
-  function toggle() {
-    if (saving) return;
-    setDone(!done);
-    setSaving(true);
-    saveTimer.current = window.setTimeout(() => setSaving(false), SIMULATED_SAVE_MS);
-  }
+  const task = useScopedStore<PreviewTask>(() => ({ done: startsDone, saving: false }));
+  const done = useStore(task, (state) => state.done);
 
   // A done card fades every part except its toggle, so the surface sits on its own layer.
   const fade = cn(
@@ -202,10 +211,8 @@ function PreviewCard({
         ) : null}
         {taskTitle ? (
           <TaskToggle
-            done={done}
-            saving={saving}
+            task={task}
             taskTitle={taskTitle}
-            onToggle={toggle}
             className={nextStep ? undefined : "mt-auto"}
           />
         ) : null}
@@ -215,7 +222,8 @@ function PreviewCard({
 }
 
 function AppPreview() {
-  const [viewerOpen, setViewerOpen] = useState(false);
+  const viewer = useScopedStore(() => ({ open: false }));
+  const viewerOpen = useStore(viewer, (state) => state.open);
 
   return (
     <figure className="flex flex-col gap-4">
@@ -231,7 +239,7 @@ function AppPreview() {
         <button
           type="button"
           aria-label="Open the briefing image"
-          onClick={() => setViewerOpen(true)}
+          onClick={() => viewer.setState({ open: true })}
           className={cn(
             "relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-sm border border-foreground/5 bg-card shadow-md shadow-foreground/10 sm:aspect-auto sm:min-h-48",
             FOCUS_RING_CLASS,
@@ -281,7 +289,11 @@ function AppPreview() {
       <figcaption className={cn("text-center", CAPTION_CLASS)}>
         An example of the chiefos app. Try Mark as done, or open the image.
       </figcaption>
-      <ImageViewer open={viewerOpen} onClose={() => setViewerOpen(false)} label="Briefing image">
+      <ImageViewer
+        open={viewerOpen}
+        onClose={() => viewer.setState({ open: false })}
+        label="Briefing image"
+      >
         <BriefingImage variant="full" />
       </ImageViewer>
     </figure>

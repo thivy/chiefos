@@ -1,4 +1,5 @@
-import { lazy, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { lazy, useEffect, useLayoutEffect, useRef } from "react";
+import { useStore } from "zustand";
 import { SiteHeader } from "./components/site-header";
 import {
   CalendarIcon,
@@ -12,6 +13,7 @@ import {
 } from "./components/icons";
 import { ENTRY_IDS, HELPER_IDS, SKILLS } from "./features/landing/skills-flow/skills";
 import type { GuideIndex, SkillDocument } from "./skill-guide";
+import { useScopedStore } from "./use-scoped-store";
 import "./docs.css";
 
 const Introduction = lazy(() => import("./features/docs/introduction"));
@@ -131,6 +133,11 @@ function TopicLinks({ current, query = "" }: { current: string; query?: string }
   });
 }
 
+interface Outline {
+  headings: { id: string; label: string; nested: boolean }[];
+  active: string;
+}
+
 function PageOutline({
   content,
   hash,
@@ -138,34 +145,58 @@ function PageOutline({
   content: React.RefObject<HTMLElement | null>;
   hash: string;
 }) {
-  const [headings, setHeadings] = useState<HTMLElement[]>([]);
-  const [active, setActive] = useState("");
+  const outline = useScopedStore<Outline>(() => ({ headings: [], active: "" }));
+  const { headings, active } = useStore(outline);
 
   useEffect(() => {
+    const article = content.current;
+    if (!article) return;
     const sections = Array.from(
-      content.current!.querySelectorAll<HTMLElement>("h2[id], h3[id], .skill-markdown h1[id]"),
+      article.querySelectorAll<HTMLElement>("h2[id], h3[id], .skill-markdown h1[id]"),
     );
-    setHeadings(sections);
-    if (!sections.length) return;
+    const items = sections.map(({ id, textContent, tagName }) => ({
+      id,
+      label: textContent ?? "",
+      nested: tagName === "H3",
+    }));
+    outline.setState({ headings: items });
+    if (!items.length) return;
 
-    const target = sections.find(({ id }) => `#${id}` === hash);
+    const target = items.findIndex(({ id }) => `#${id}` === hash);
+    let offsets: number[] = [];
+    let maxScroll = 0;
+
     function update() {
-      const atEnd =
-        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-      if (atEnd && target && target.getBoundingClientRect().top >= 64) {
-        setActive(target.id);
-        return;
+      const y = window.scrollY;
+      let index = offsets.findLastIndex((top) => top <= y + 120);
+      if (y >= maxScroll - 2) {
+        // Near the end several headings can share the same final scroll position.
+        if (target >= 0 && offsets[target] >= y + 64) index = target;
+        else if (y > 0) index = items.length - 1;
       }
-      const heading =
-        atEnd && window.scrollY > 0
-          ? sections.at(-1)
-          : sections.findLast((heading) => heading.getBoundingClientRect().top <= 120);
-      setActive((heading ?? sections[0]).id);
+      const active = items[Math.max(0, index)].id;
+      if (active !== outline.getState().active) outline.setState({ active });
     }
-    update();
+
+    // Measure on layout changes, never once per heading on every scroll event.
+    function measure() {
+      const y = window.scrollY;
+      offsets = sections.map((node) => node.getBoundingClientRect().top + y);
+      maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      update();
+    }
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(article);
+    observer.observe(document.body);
+    window.addEventListener("resize", measure);
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, [content, hash]);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", update);
+    };
+  }, [content, hash, outline]);
 
   if (!headings.length) return null;
   return (
@@ -176,9 +207,9 @@ function PageOutline({
           key={heading.id}
           href={`#${heading.id}`}
           aria-current={active === heading.id ? "location" : undefined}
-          className={heading.tagName === "H3" ? "pl-3" : undefined}
+          className={heading.nested ? "pl-3" : undefined}
         >
-          {heading.textContent}
+          {heading.label}
         </a>
       ))}
     </nav>

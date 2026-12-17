@@ -1,21 +1,29 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, type ReactNode } from "react";
+import { useStore } from "zustand";
 import logo from "../assets/logo.webp";
+import { useScopedStore } from "../use-scoped-store";
 import { ArrowUpRightIcon, XIcon } from "./icons";
 
 function SiteHeader({ children }: { children: (query: string) => ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [query, setQuery] = useState("");
+  const search = useScopedStore(() => ({ open: false, query: "" }));
+  const { open, query } = useStore(search);
+
+  const openSearch = useCallback(() => {
+    dialog.current?.showModal();
+    search.setState({ open: true });
+  }, [search]);
 
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
       if (event.key.toLowerCase() === "k" && (event.ctrlKey || event.metaKey)) {
         event.preventDefault();
-        dialog.current?.showModal();
+        openSearch();
       }
     }
     window.addEventListener("keydown", shortcut);
     return () => window.removeEventListener("keydown", shortcut);
-  }, []);
+  }, [openSearch]);
 
   return (
     <header className="docs-header">
@@ -37,7 +45,7 @@ function SiteHeader({ children }: { children: (query: string) => ReactNode }) {
           className="docs-search"
           aria-label="Search and browse documentation"
           aria-haspopup="dialog"
-          onClick={() => dialog.current?.showModal()}
+          onClick={openSearch}
         >
           <svg
             viewBox="0 0 24 24"
@@ -70,7 +78,7 @@ function SiteHeader({ children }: { children: (query: string) => ReactNode }) {
         ref={dialog}
         className="docs-dialog"
         aria-label="Browse documentation"
-        onClose={() => setQuery("")}
+        onClose={() => search.setState(search.getInitialState())}
         onKeyDown={(event) => {
           if (event.key === "Escape") event.currentTarget.close();
         }}
@@ -91,7 +99,7 @@ function SiteHeader({ children }: { children: (query: string) => ReactNode }) {
               placeholder="Find a topic or skill…"
               className="min-w-0 flex-1 outline-none"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => search.setState({ query: event.target.value })}
               onKeyDown={(event) => {
                 if (event.key === "Enter" && !event.nativeEvent.isComposing) {
                   event.preventDefault();
@@ -104,7 +112,7 @@ function SiteHeader({ children }: { children: (query: string) => ReactNode }) {
             </button>
           </div>
           <nav aria-label="Search results" className="max-h-[60dvh] overflow-y-auto p-3">
-            {children(query)}
+            {open && children(query)}
           </nav>
         </div>
       </dialog>

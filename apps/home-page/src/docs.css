@@ -398,8 +398,69 @@ html:has(.docs-dialog[open]) {
   }
 }
 
-.docs-gallery,
-.docs-references {
+.docs-files {
+  margin-top: 1.25rem;
+  border: 1px solid var(--docs-line);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: var(--card);
+  font-size: 0.875rem;
+  line-height: 1.4;
+
+  > ul {
+    padding: 0.5rem;
+  }
+
+  ul ul {
+    margin-left: 1rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--docs-line);
+  }
+
+  ul ul li {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: -1rem;
+      top: 1.25rem;
+      width: 0.75rem;
+      border-top: 1px solid var(--docs-line);
+    }
+  }
+
+  .docs-file {
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.625rem 0.5rem;
+    border-radius: 0.45rem;
+    color: var(--docs-ink);
+
+    &:hover {
+      background: var(--docs-soft);
+    }
+
+    &[aria-current] {
+      background: var(--docs-active);
+      font-weight: 550;
+    }
+
+    @media (width < 40rem) {
+      grid-template-columns: 1rem minmax(0, 1fr);
+
+      span:last-child {
+        grid-column: 2;
+        font-size: 0.8125rem;
+      }
+    }
+  }
+}
+
+.docs-gallery {
   display: grid;
   gap: 0.75rem;
   margin-top: 1.25rem;
