@@ -7,7 +7,7 @@ import {
   PenCilSparklesIcon,
   VideoIcon,
 } from "../../../components/icons";
-import type { EntryId, HelperId, SkillId } from "./reducer";
+import type { EntryId, SkillId } from "./reducer";
 
 interface SkillMeta {
   name: string;
@@ -47,6 +47,12 @@ const SKILLS: Record<SkillId, SkillMeta> = {
     tone: "bg-card",
     Icon: ImageIcon,
   },
+  "illustrated-page": {
+    name: "Illustrated Page",
+    command: "/chief-os-illustrated-page",
+    tone: "bg-card",
+    Icon: NewspaperIcon,
+  },
   motion: { name: "Motion", command: "/chief-os-motion", tone: "bg-card", Icon: GaugeIcon },
   design: {
     name: "Look and wording",
@@ -63,7 +69,6 @@ const ENTRY_IDS = [
   "powerpoint",
 ] as const satisfies readonly EntryId[];
 
-const HELPER_IDS = ["image-prompt", "motion", "design"] as const satisfies readonly HelperId[];
-
-export { ENTRY_IDS, HELPER_IDS, SKILLS };
+export { HELPER_IDS } from "./reducer";
+export { ENTRY_IDS, SKILLS };
 export type { SkillMeta };

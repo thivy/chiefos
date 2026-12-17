@@ -447,7 +447,7 @@ html:has(.docs-dialog[open]) {
     padding: 0.75rem;
   }
 
-  svg {
+  > svg {
     position: absolute;
     top: 0.625rem;
     right: 0.625rem;
@@ -467,10 +467,10 @@ html:has(.docs-dialog[open]) {
   .docs-gallery {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
 
-  .docs-pages {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.docs-pages {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
 }
 
 .docs-pager {

@@ -46,7 +46,7 @@ Run unattended in order. Stop on tool/file errors unless specified otherwise.
 
 - Omit rather than invent people, links, dates, commitments, owners or attachments. Flag conflicting evidence. Title, domain or tone alone never establish importance.
 - Report only tool-confirmed outcomes. No scoring details in artifacts, secrets or sensitive personal data in working files, or sends beyond steps 0 and 8. Never send drafts.
-- Only `chief-os-image-prompt` supplies task prompts (one each); `chief-os-motion` supplies app motion; references and `chief-os-design` govern visuals.
+- `chief-os-image-prompt` supplies one prompt per task. `chief-os-illustrated-page` assembles the page. `chief-os-motion` supplies app motion; references and `chief-os-design` govern visuals.
 - First ChiefOS run: title the conversation `🌻 ChiefOS` if possible.
 
 ## Run report

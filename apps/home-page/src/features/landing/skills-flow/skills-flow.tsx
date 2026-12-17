@@ -5,7 +5,7 @@ import { Text } from "../../../components/text";
 import { StaticFlow } from "./static-flow";
 
 const STATIC_LEAD =
-  "Four skills can start a run. Each one asks the same three helpers for what it needs.";
+  "Four skills can start a run. Each one asks the shared helpers for what it needs.";
 const INTERACTIVE_LEAD =
   "Pick a starting point, then step through an example run to see which skills ask each other for help, and why.";
 

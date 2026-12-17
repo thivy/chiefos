@@ -4,24 +4,24 @@ Use final [Meeting Capture](meeting-capture.md) fields unchanged. Add the meetin
 
 ## Compose
 
-Follow `chief-os-image-prompt`: Illustrated Page for style selection, assembly and PNG verification. Never write prompts yourself. Use the same style for every call, once per item, moments first:
+Call `chief-os-image-prompt` once per item, moments first. Use the same style and an empty artwork whitelist for every call. Keep each item's captions with its returned prompt. Never write prompts yourself.
 
 - **Moment:** show the change as it happens. Below the art: marker, heading, display label, summary note.
 - **Action:** show the next step still to be done. No marker.
 
 ## Assemble
 
-Insert the shared page block and fill the template:
+Call `chief-os-illustrated-page` once with the template, meeting line, item prompts and captions. Use the page title role for the meeting line and section labels for the two bands. Send only the returned page prompt to the generator and verify a new, non-empty PNG.
 
 - `{STYLE}`: selected style name.
-- `{MEETING_LINE}`: verbatim. `{KEY_MOMENT_PROMPTS}` and `{FOLLOW_UP_PROMPTS}`: ordered prompts separated by blank lines.
+- `{MEETING_LINE}`: verbatim. `{KEY_MOMENT_PROMPTS}` and `{FOLLOW_UP_PROMPTS}`: ordered prompts with their captions, separated by blank lines.
 
 ```
 **Page**
 
 Illustrate in {STYLE}. Top to bottom: meeting line, Meeting recap, Next steps. Only the meeting line and present section labels appear outside the items. Omit empty bands, their labels and space. No timeline rails, connecting lines, ticks or dots as layout decorations.
 
-[shared page block from Illustrated Page]
+[shared page block and typography from chief-os-illustrated-page]
 
 **Section labels**
 

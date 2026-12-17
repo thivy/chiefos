@@ -8,6 +8,7 @@ const jobs: Record<SkillId, string> = {
   "visual-minutes": "See decisions and next steps from a single meeting.",
   powerpoint: "Turn notes or a document into editable slides.",
   "image-prompt": "Compare illustration styles and copy instructions for an image generator.",
+  "illustrated-page": "Arrange related illustrations and captions in one page prompt.",
   design: "Keep the language, colours and cards consistent.",
   motion: "Make slide transitions and app effects easy to follow.",
 };
