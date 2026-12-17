@@ -1,16 +1,33 @@
 import type { SkillId } from "./src/features/landing/skills-flow/reducer.ts";
 
-const guides: Record<SkillId, { title: string; description: string; example: string }> = {
+export interface Guide {
+  title: string;
+  description: string;
+  dependencies: { skill: SkillId; purpose: string }[];
+  example: string;
+}
+
+const guides: Record<SkillId, Guide> = {
   schedule: {
     title: "Choose your briefing times",
     description:
       "Choose when ChiefOS prepares your morning brief and afternoon recap. Change the times in the example before you paste it. Stay in Cowork to review the permission requests.",
+    dependencies: [
+      { skill: "brief", purpose: "Runs at the times you choose." },
+      { skill: "design", purpose: "Guides the wording of setup questions and reports." },
+    ],
     example: "Schedule my daily briefings for 8 am and 4 pm in my local time zone.",
   },
   brief: {
     title: "Find out what needs you today",
     description:
       "Bring email, meetings and Teams messages together in one list. If you ask for replies, check Outlook Drafts. You decide what to send.",
+    dependencies: [
+      { skill: "image-prompt", purpose: "Writes an illustration prompt for each task." },
+      { skill: "illustrated-page", purpose: "Arranges the tasks on one illustrated page." },
+      { skill: "motion", purpose: "Sets the animations in the briefing app." },
+      { skill: "design", purpose: "Guides the wording, colours and task cards." },
+    ],
     example:
       "Give me my morning brief. Highlight decisions due today and draft replies to urgent requests for my review.",
   },
@@ -18,6 +35,11 @@ const guides: Record<SkillId, { title: string; description: string; example: str
     title: "See what a meeting changed",
     description:
       "Attach a transcript or name a meeting that has ended. You get an illustrated timeline and a list of actions, with names and dates where the meeting recorded them.",
+    dependencies: [
+      { skill: "image-prompt", purpose: "Writes a prompt for each key moment and action." },
+      { skill: "illustrated-page", purpose: "Combines the timeline and actions on one page." },
+      { skill: "design", purpose: "Guides the wording of the summary and captions." },
+    ],
     example:
       "Turn my most recent meeting into one illustrated page. Show what we agreed, who owns each action and when it is due.",
   },
@@ -25,6 +47,11 @@ const guides: Record<SkillId, { title: string; description: string; example: str
     title: "Turn notes into slides",
     description:
       "Attach your notes or a document and tell Cowork who will see the presentation. You get an editable PowerPoint file.",
+    dependencies: [
+      { skill: "image-prompt", purpose: "Writes prompts when slides need illustrations." },
+      { skill: "motion", purpose: "Sets slide transitions and animations." },
+      { skill: "design", purpose: "Guides the colours and card styles." },
+    ],
     example:
       "Turn the attached notes into a short team update. Start with progress, then cover open questions and finish with next steps.",
   },
@@ -32,6 +59,9 @@ const guides: Record<SkillId, { title: string; description: string; example: str
     title: "Describe an illustration",
     description:
       "Choose a style and describe your subject. ChiefOS writes instructions for an image generator, not the picture itself.",
+    dependencies: [
+      { skill: "design", purpose: "Guides how ChiefOS explains the prompt and settings." },
+    ],
     example:
       "Write an Everyday Doodle prompt for a sailor in a walnut shell boat with a yellow paper sail.",
   },
@@ -39,6 +69,11 @@ const guides: Record<SkillId, { title: string; description: string; example: str
     title: "Plan an illustrated page",
     description:
       "Arrange several scenes in one prompt for an image generator. Choose a style, set the reading order and supply the exact text, or ask for a page without text.",
+    dependencies: [
+      { skill: "image-prompt", purpose: "Provides the style and prompts for individual scenes." },
+      { skill: "powerpoint", purpose: "Provides the typography rules for page text." },
+      { skill: "design", purpose: "Guides how ChiefOS explains the page prompt and settings." },
+    ],
     example:
       "Show a garden growing in three scenes from left to right in Mid-Century Storybook Gouache. Use the same red pot throughout. Caption the scenes “Plant the seed”, “Water the sprout” and “Pick the tomatoes”. No other text.",
   },
@@ -46,6 +81,7 @@ const guides: Record<SkillId, { title: string; description: string; example: str
     title: "Choose how things move",
     description:
       "ChiefOS uses this skill automatically for slides and web pages. It guides how information appears without making movement essential to understanding it.",
+    dependencies: [],
     example:
       "Suggest simple transitions for my PowerPoint slides so the main point is clear even with animations turned off.",
   },
@@ -53,6 +89,7 @@ const guides: Record<SkillId, { title: string; description: string; example: str
     title: "Keep the wording and look consistent",
     description:
       "This skill guides the language, colours and cards in ChiefOS. It usually works in the background. You can also ask for its writing rules when preparing a message.",
+    dependencies: [],
     example:
       "Use the ChiefOS Voice rules to suggest how to make the attached update clearer. Put the decision first.",
   },

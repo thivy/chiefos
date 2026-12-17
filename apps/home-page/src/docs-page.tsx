@@ -11,7 +11,7 @@ import {
   PackageIcon,
   ShieldCheckIcon,
 } from "./components/icons";
-import { ENTRY_IDS, HELPER_IDS, SKILLS } from "./features/landing/skills-flow/skills";
+import { ENTRY_IDS, HELPER_IDS, SKILLS, skillTitle } from "./features/landing/skills-flow/skills";
 import type { GuideIndex, SkillDocument } from "./skill-guide";
 import { useScopedStore } from "./use-scoped-store";
 import { docsArticle } from "./docs-classes";
@@ -35,7 +35,7 @@ const documents = import.meta.glob<SkillDocument>("../../../extension/skills/chi
 });
 
 const skillTopics = [...ENTRY_IDS, ...HELPER_IDS].map((skill) => {
-  const { command, name, Icon } = SKILLS[skill];
+  const { command, Icon } = SKILLS[skill];
   const root = `../../../extension/skills${command}/`;
   const index = indexes[`${root}SKILL.md`];
 
@@ -75,7 +75,7 @@ const skillTopics = [...ENTRY_IDS, ...HELPER_IDS].map((skill) => {
 
   return {
     id: command.slice(1),
-    title: skill === "image-prompt" ? "Image prompts" : name,
+    title: skillTitle(skill),
     Icon,
     Page: ({ url }: { url: URL }) => {
       const reference = url.searchParams.get("reference");

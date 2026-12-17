@@ -1,5 +1,5 @@
 import { SkillsFlow } from "./skills-flow";
-import { ENTRY_IDS, HELPER_IDS, SKILLS } from "./skills-flow/skills";
+import { ENTRY_IDS, HELPER_IDS, SKILLS, skillTitle } from "./skills-flow/skills";
 import type { SkillId } from "./skills-flow/reducer";
 
 const jobs: Record<SkillId, string> = {
@@ -17,7 +17,7 @@ function SkillList({ ids }: { ids: readonly SkillId[] }) {
   return (
     <div className="divide-y divide-foreground/10">
       {ids.map((id) => {
-        const { Icon, command, name } = SKILLS[id];
+        const { Icon, command } = SKILLS[id];
         return (
           <a
             className="group flex items-start gap-4 py-4"
@@ -26,9 +26,7 @@ function SkillList({ ids }: { ids: readonly SkillId[] }) {
           >
             <Icon className="mt-1 size-5 shrink-0" aria-hidden="true" />
             <div className="grow">
-              <strong className="group-hover:underline">
-                {id === "image-prompt" ? "Image prompts" : name}
-              </strong>
+              <strong className="group-hover:underline">{skillTitle(id)}</strong>
               <p className="text-foreground/70">{jobs[id]}</p>
             </div>
             <span aria-hidden="true">&rarr;</span>
