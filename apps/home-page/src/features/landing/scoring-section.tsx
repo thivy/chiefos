@@ -1,4 +1,3 @@
-import { cn } from "cnfast";
 import { Card, CardHeader } from "../../components/card";
 import { ContentContainer } from "../../components/container";
 import { GaugeIcon, TagIcon } from "../../components/icons";
@@ -54,10 +53,14 @@ function ScoringSection() {
                     aria-hidden="true"
                     className="h-1.5 overflow-hidden rounded-full bg-foreground/5"
                   >
-                    <div
-                      className={cn("h-full rounded-full", factor.barClass)}
-                      style={{ width: `${(factor.weight / HIGHEST_WEIGHT) * 100}%` }}
-                    />
+                    <svg className="block h-full w-full" preserveAspectRatio="none">
+                      <rect
+                        className={factor.barClass}
+                        width={`${(factor.weight / HIGHEST_WEIGHT) * 100}%`}
+                        height="100%"
+                        rx="3"
+                      />
+                    </svg>
                   </div>
                   <p className="text-sm text-pretty text-foreground/75">{factor.description}</p>
                 </li>

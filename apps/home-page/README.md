@@ -2,6 +2,10 @@
 
 Run `bun run dev` for development or `bun run build` followed by `bun run preview` to inspect production requests.
 
+## Styling
+
+Use Tailwind utilities for both Home and Docs, including Markdown content. Keep `src/index.css` limited to Tailwind imports and theme configuration; do not add custom CSS rules or inline styles.
+
 ## Page loading
 
 Home and Docs share the entry point, not their page content. Register each Docs topic with a module-level lazy import in [docs-page.tsx](src/docs-page.tsx). Keep navigation labels and icons available for search without importing the pages. Put data shared with Home in separate modules so article imports don't pull in landing sections.

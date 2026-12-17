@@ -15,7 +15,7 @@ interface PanelProps {
 
 function Panel({ heading, title, why, how }: PanelProps) {
   return (
-    <div className="flex max-w-2xl animate-fade-in-fast flex-col gap-3">
+    <div className="flex max-w-2xl flex-col gap-3 motion-safe:animate-fade-in-fast">
       <p className="text-[0.8125rem] font-medium text-foreground/70">{heading}</p>
       <Text as="h3" variant="display-sm">
         {title}

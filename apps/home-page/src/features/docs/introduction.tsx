@@ -8,7 +8,13 @@ export default function Introduction() {
         ChiefOS brings your email, calendar, Teams chats and meeting notes into one briefing in
         Microsoft Copilot Cowork. It shows you who needs an answer, what changed and what can wait.
       </p>
-      <img src={hero} width={768} height={296} alt="" className="docs-figure" />
+      <img
+        src={hero}
+        width={768}
+        height={296}
+        alt=""
+        className="docs-figure w-full overflow-hidden rounded-[0.875rem] border border-foreground/10"
+      />
 
       <h2 id="first-brief">Your first briefing</h2>
       <p>

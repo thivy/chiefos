@@ -1,4 +1,4 @@
-// Mirrors the CSS motion tokens in index.css, in seconds, for Motion's JS animations.
+// Mirrors the Tailwind animation timings, in seconds, for Motion's JS animations.
 const DURATION = { fast: 0.2, base: 0.35, slow: 0.5, press: 0.12, reduced: 0.15 } as const;
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;

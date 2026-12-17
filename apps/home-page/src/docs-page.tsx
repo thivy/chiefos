@@ -14,7 +14,7 @@ import {
 import { ENTRY_IDS, HELPER_IDS, SKILLS } from "./features/landing/skills-flow/skills";
 import type { GuideIndex, SkillDocument } from "./skill-guide";
 import { useScopedStore } from "./use-scoped-store";
-import "./docs.css";
+import { docsArticle } from "./docs-classes";
 
 const Introduction = lazy(() => import("./features/docs/introduction"));
 const GetStartedSection = lazy(() => import("./features/landing/get-started-section"));
@@ -120,10 +120,18 @@ function TopicLinks({ current, query = "" }: { current: string; query?: string }
     const pages = matches.filter((page) => page.group === name);
     if (!pages.length) return null;
     return (
-      <div key={name} className="docs-group">
-        <p>{name}</p>
+      <div
+        key={name}
+        className="text-sm leading-[1.35rem] [&+div]:mt-6 [@media(min-width:64rem)_and_(max-height:52rem)]:[&+div]:mt-4"
+      >
+        <p className="mb-2.5 px-3 font-[550]">{name}</p>
         {pages.map(({ id, title, Icon }) => (
-          <a key={id} href={`?topic=${id}`} aria-current={id === current ? "page" : undefined}>
+          <a
+            key={id}
+            href={`?topic=${id}`}
+            aria-current={id === current ? "page" : undefined}
+            className="flex items-center gap-2.5 rounded-[0.45rem] px-3 py-[0.425rem] text-foreground/70 hover:bg-background hover:text-foreground aria-[current]:bg-card-sage aria-[current]:font-[550] aria-[current]:text-foreground [@media(min-width:64rem)_and_(max-height:52rem)]:py-[0.3rem]"
+          >
             <Icon aria-hidden="true" className="size-4 shrink-0" />
             {title}
           </a>
@@ -200,14 +208,14 @@ function PageOutline({
 
   if (!headings.length) return null;
   return (
-    <nav aria-label="On this page" className="docs-outline">
-      <p>On this page</p>
+    <nav aria-label="On this page" className="text-sm leading-[1.35rem]">
+      <p className="mb-2.5 font-[550]">On this page</p>
       {headings.map((heading) => (
         <a
           key={heading.id}
           href={`#${heading.id}`}
           aria-current={active === heading.id ? "location" : undefined}
-          className={heading.nested ? "pl-3" : undefined}
+          className={`flex items-center gap-2.5 py-[0.3rem] text-[0.8125rem] leading-5 text-foreground/70 hover:text-foreground aria-[current]:font-semibold aria-[current]:text-foreground ${heading.nested ? "pl-3" : ""}`}
         >
           {heading.label}
         </a>
@@ -234,24 +242,30 @@ function Docs({ url }: { url: URL }) {
   }, [current]);
 
   return (
-    <div className="docs">
+    <div className="min-h-dvh bg-surface text-foreground [color-scheme:light] [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-foreground [&_button]:cursor-pointer">
       <SiteHeader>{(query) => <TopicLinks current={current.id} query={query} />}</SiteHeader>
-      <div className="docs-layout">
-        <nav aria-label="Documentation" className="docs-sidebar">
+      <div className="mx-auto grid max-w-[94rem] grid-cols-1 gap-[clamp(2rem,4vw,4rem)] px-[clamp(1.25rem,3vw,2rem)] pt-[clamp(2rem,4vw,3.5rem)] pb-16 lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)_13rem]">
+        <nav
+          aria-label="Documentation"
+          className="sticky top-24 hidden max-h-[calc(100dvh-7rem)] [scrollbar-width:thin] self-start overflow-y-auto overscroll-contain p-1 lg:block"
+        >
           <TopicLinks current={current.id} />
         </nav>
-        <main className="min-w-0" id="docs-main">
-          <div className="mb-5 flex items-center gap-2 text-sm text-[var(--docs-muted)]">
+        <main className="mx-auto w-full max-w-[45rem] min-w-0" id="docs-main">
+          <div className="mb-5 flex items-center gap-2 text-sm text-foreground/70">
             <a className="hover:underline" href="docs.html">
               Docs
             </a>
             <span aria-hidden="true">/</span>
             {current.group}
           </div>
-          <article ref={content} className="docs-article">
+          <article ref={content} className={docsArticle}>
             <current.Page url={url} />
           </article>
-          <nav className="docs-pager" aria-label="More pages">
+          <nav
+            className="mt-14 flex justify-between gap-4 border-t border-foreground/10 py-7 text-[0.9375rem] font-medium [&_span]:mb-[0.3rem] [&_span]:block [&_span]:text-[0.8125rem] [&_span]:text-foreground/70"
+            aria-label="More pages"
+          >
             {previous && (
               <a href={`?topic=${previous.id}`}>
                 <span>&larr; Previous</span>
@@ -266,7 +280,7 @@ function Docs({ url }: { url: URL }) {
             )}
           </nav>
         </main>
-        <aside className="docs-rail">
+        <aside className="sticky top-24 hidden max-h-[calc(100dvh-7rem)] [scrollbar-width:thin] self-start overflow-y-auto overscroll-contain p-1 xl:block">
           <PageOutline key={url.search} content={content} hash={url.hash} />
         </aside>
       </div>

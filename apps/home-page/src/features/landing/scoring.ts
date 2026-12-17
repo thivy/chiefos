@@ -5,31 +5,31 @@ export const FACTORS = [
     name: "Impact",
     weight: 30,
     description: "What it costs the business if this is missed",
-    barClass: "bg-card-sage",
+    barClass: "fill-card-sage",
   },
   {
     name: "Action",
     weight: 25,
     description: "What you personally owe, right now",
-    barClass: "bg-card-lemon",
+    barClass: "fill-card-lemon",
   },
   {
     name: "Urgency",
     weight: 20,
     description: "What actually happens if it waits",
-    barClass: "bg-card-lilac",
+    barClass: "fill-card-lilac",
   },
   {
     name: "Risk",
     weight: 15,
     description: "The exposure or dependency behind it",
-    barClass: "bg-card-sand",
+    barClass: "fill-card-sand",
   },
   {
     name: "Stakeholder",
     weight: 10,
     description: "How closely the person is tied to the outcome",
-    barClass: "bg-card-sky",
+    barClass: "fill-card-sky",
   },
 ];
 

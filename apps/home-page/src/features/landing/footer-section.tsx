@@ -2,7 +2,7 @@ import logo from "../../assets/logo.webp";
 import { Text } from "../../components/text";
 
 const FOOTER_LINK_CLASS =
-  "rounded-xs text-sm font-[550] text-foreground/60 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
+  "rounded-xs text-sm font-[550] text-foreground/60 motion-safe:transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
 
 function FooterSection() {
   return (

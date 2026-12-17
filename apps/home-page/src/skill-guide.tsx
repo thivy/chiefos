@@ -32,7 +32,7 @@ function FileIcon({ folder = false }: { folder?: boolean }) {
     >
       {folder ? (
         <path
-          fill="var(--card-lemon)"
+          className="fill-card-lemon"
           d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"
         />
       ) : (
@@ -61,7 +61,11 @@ function SkillFiles({
     const href = `?topic=${topic}${reference}#${hasExample ? "style-example" : "skill-content"}`;
     return (
       <li key={name}>
-        <a className="docs-file" href={href} aria-current={selected === name ? "page" : undefined}>
+        <a
+          className="grid min-h-10 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 gap-y-1 rounded-[0.45rem] px-2 py-2.5 text-foreground hover:bg-background has-[img]:grid-cols-[auto_minmax(0,1fr)] has-[img]:grid-rows-2 has-[img]:gap-x-3.5 has-[img]:py-2 aria-[current]:bg-card-sage aria-[current]:font-[550] sm:grid-cols-[auto_minmax(0,1fr)_auto] [&_img]:row-span-2 [&_img]:h-auto [&_img]:w-14 [&_img]:rounded-md [&_img]:border [&_img]:border-foreground/10 [&_span+span]:col-start-2 [&_span+span]:text-[0.8125rem] sm:[&_span+span]:col-auto sm:[&_span+span]:text-sm has-[img]:[&_span:first-of-type]:self-end has-[img]:[&_span:last-child]:self-start"
+          href={href}
+          aria-current={selected === name ? "page" : undefined}
+        >
           {thumbnail ? (
             <img src={thumbnail} alt="" width={416} height={520} loading="lazy" decoding="async" />
           ) : (
@@ -69,7 +73,7 @@ function SkillFiles({
           )}
           <span className="font-mono">{name}</span>
           {(!thumbnails || name !== main.name) && (
-            <span className="text-[var(--docs-muted)]">{title}</span>
+            <span className="text-foreground/70">{title}</span>
           )}
         </a>
       </li>
@@ -86,11 +90,14 @@ function SkillFiles({
           sequence of scenes.
         </p>
       )}
-      <nav className="docs-files" aria-label="Skill instructions and references">
-        <div className="flex items-center gap-2 border-b border-[var(--docs-line)] bg-[var(--docs-soft)] px-4 py-3">
+      <nav
+        className="mt-5 overflow-hidden rounded-xl border border-foreground/10 bg-card text-sm leading-[1.4] [&_ul_ul]:ml-4 [&_ul_ul]:border-l [&_ul_ul]:border-foreground/10 [&_ul_ul]:pl-4 [&_ul_ul_li]:relative [&_ul_ul_li]:before:absolute [&_ul_ul_li]:before:top-1/2 [&_ul_ul_li]:before:-left-4 [&_ul_ul_li]:before:w-3 [&_ul_ul_li]:before:border-t [&_ul_ul_li]:before:border-foreground/10 [&>ul]:p-2"
+        aria-label="Skill instructions and references"
+      >
+        <div className="flex items-center gap-2 border-b border-foreground/10 bg-background px-4 py-3">
           <FileIcon folder />
           <span className="font-mono font-medium">{topic}</span>
-          <span className="ml-auto shrink-0 text-xs text-[var(--docs-muted)]">
+          <span className="ml-auto shrink-0 text-xs text-foreground/70">
             {files.length} {files.length === 1 ? "file" : "files"}
           </span>
         </div>
@@ -169,7 +176,7 @@ function SkillGuide({
         )}
         <div
           id={isGallery ? undefined : "skill-content"}
-          className="skill-markdown"
+          className="skill-markdown mt-6 border-t border-foreground/10 pt-7 [&_:is(h2,h3)]:mt-9 [&_:is(ol,ul)]:list-[revert] [&_:is(ol,ul)]:pl-6 [&_a]:text-foreground [&_a]:underline [&_a]:decoration-foreground/70 [&_a]:underline-offset-[0.22em] [&_a:hover]:decoration-current [&_h1]:text-2xl [&_li+li]:mt-2.5 [&_li>*+*]:mt-2.5 [&>*+*]:mt-5"
           dangerouslySetInnerHTML={{ __html: file.html }}
         />
         {(isPage || files.length > 1) && (

@@ -15,7 +15,7 @@ const jobs: Record<SkillId, string> = {
 
 function SkillList({ ids }: { ids: readonly SkillId[] }) {
   return (
-    <div className="divide-y divide-[var(--docs-line)]">
+    <div className="divide-y divide-foreground/10">
       {ids.map((id) => {
         const { Icon, command, name } = SKILLS[id];
         return (
@@ -29,7 +29,7 @@ function SkillList({ ids }: { ids: readonly SkillId[] }) {
               <strong className="group-hover:underline">
                 {id === "image-prompt" ? "Image prompts" : name}
               </strong>
-              <p className="text-[var(--docs-muted)]">{jobs[id]}</p>
+              <p className="text-foreground/70">{jobs[id]}</p>
             </div>
             <span aria-hidden="true">&rarr;</span>
           </a>
@@ -52,7 +52,7 @@ export default function SkillsSection() {
       <h2 id="supporting-skills-heading">Supporting skills</h2>
       <p>ChiefOS brings these in when needed. You don’t have to run them separately.</p>
       <SkillList ids={HELPER_IDS} />
-      <div className="docs-demo">
+      <div className="docs-demo rounded-[0.875rem] bg-background p-[clamp(0.5rem,2vw,1.25rem)] leading-normal text-foreground">
         <SkillsFlow />
       </div>
     </>
