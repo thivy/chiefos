@@ -22,7 +22,7 @@ function Chips({ label, items, done, verb }: ChipsProps) {
             <li
               key={item}
               className={cn(
-                "flex items-center gap-1.5 rounded-full border border-foreground/10 bg-white/70 px-2.5 py-0.5 text-[0.8125rem] font-medium transition-opacity duration-(--motion-base) ease-(--ease-out)",
+                "flex items-center gap-1.5 rounded-full border border-foreground/10 bg-white/70 px-2.5 py-0.5 text-[0.8125rem] font-medium motion-safe:transition-opacity motion-safe:duration-350 motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]",
                 reached ? "opacity-100" : "opacity-60",
               )}
             >

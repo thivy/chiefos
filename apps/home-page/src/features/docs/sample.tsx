@@ -1,4 +1,5 @@
 import { AppPreview } from "../landing/app-preview";
+import { docsDemo } from "../../docs-classes";
 
 export default function Sample() {
   return (
@@ -13,7 +14,7 @@ export default function Sample() {
         Coloured cards need action. White cards are for information. Open the illustration to zoom
         in, or select <strong>Mark as done</strong> on a task below.
       </p>
-      <div className="docs-demo">
+      <div className={docsDemo}>
         <AppPreview />
       </div>
       <h2 id="save">Save or undo a change</h2>

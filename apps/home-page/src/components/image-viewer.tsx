@@ -36,12 +36,6 @@ function ImageViewer({ open, onClose, label, children }: ImageViewerProps) {
     } else if (!open && dialog.open) {
       dialog.close();
     }
-    if (!open) return;
-    const previous = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    return () => {
-      document.documentElement.style.overflow = previous;
-    };
   }, [open]);
 
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {

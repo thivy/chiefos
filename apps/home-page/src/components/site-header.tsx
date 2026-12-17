@@ -3,6 +3,7 @@ import { useStore } from "zustand";
 import logo from "../assets/logo.webp";
 import { useScopedStore } from "../use-scoped-store";
 import { ArrowUpRightIcon, XIcon } from "./icons";
+import { docsButton } from "../docs-classes";
 
 function SiteHeader({ children }: { children: (query: string) => ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -26,8 +27,11 @@ function SiteHeader({ children }: { children: (query: string) => ReactNode }) {
   }, [openSearch]);
 
   return (
-    <header className="docs-header">
-      <nav aria-label="Main">
+    <header className="sticky top-0 z-10 border-b border-foreground/10 bg-surface">
+      <nav
+        aria-label="Main"
+        className="mx-auto flex h-16 max-w-[94rem] items-center gap-[clamp(0.6rem,1.5vw,1.25rem)] px-[clamp(1rem,2.5vw,2rem)]"
+      >
         <a
           href={import.meta.env.BASE_URL}
           aria-label="ChiefOS home"
@@ -42,7 +46,7 @@ function SiteHeader({ children }: { children: (query: string) => ReactNode }) {
         </a>
         <button
           type="button"
-          className="docs-search"
+          className="ml-auto inline-flex min-h-[2.125rem] items-center justify-center gap-2 rounded-md border border-foreground/10 bg-card px-3 py-1 text-sm font-medium text-foreground/70 hover:border-foreground/70 lg:w-60"
           aria-label="Search and browse documentation"
           aria-haspopup="dialog"
           onClick={openSearch}
@@ -70,13 +74,13 @@ function SiteHeader({ children }: { children: (query: string) => ReactNode }) {
         >
           GitHub <ArrowUpRightIcon aria-hidden="true" className="size-4" />
         </a>
-        <a className="docs-action hidden sm:inline-flex" href="?topic=get-started">
+        <a className={`${docsButton} hidden sm:inline-flex`} href="?topic=get-started">
           Get started
         </a>
       </nav>
       <dialog
         ref={dialog}
-        className="docs-dialog"
+        className="mx-auto mt-[12dvh] max-h-[80dvh] w-[min(32rem,94vw)] rounded-2xl border border-foreground/10 bg-surface text-foreground shadow-[0_16px_64px_#0002] backdrop:bg-black/45"
         aria-label="Browse documentation"
         onClose={() => search.setState(search.getInitialState())}
         onKeyDown={(event) => {
@@ -92,7 +96,7 @@ function SiteHeader({ children }: { children: (query: string) => ReactNode }) {
         }}
       >
         <div>
-          <div className="flex gap-3 border-b border-[var(--docs-line)] px-5 py-4">
+          <div className="flex gap-3 border-b border-foreground/10 px-5 py-4">
             <input
               type="search"
               aria-label="Find a topic or skill"

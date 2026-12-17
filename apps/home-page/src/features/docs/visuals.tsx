@@ -8,7 +8,7 @@ export default function Visuals() {
         Each drawing represents a task. Look for the image beside your overview or as an attachment
         to your summary email.
       </p>
-      <div className="docs-figure">
+      <div className="docs-figure w-full overflow-hidden rounded-[0.875rem] border border-foreground/10">
         <BriefingImage />
       </div>
       <h2 id="tasks">Where to update tasks</h2>

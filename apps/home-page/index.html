@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="has-[dialog[open]]:overflow-hidden motion-safe:scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -43,6 +43,12 @@
     <script type="module" src="/src/main.tsx"></script>
   </head>
   <body class="bg-background text-foreground">
-    <div id="root"></div>
+    <div id="root">
+      <div
+        role="status"
+        aria-label="Loading ChiefOS"
+        class="pointer-events-none fixed top-1/2 left-1/2 h-[3px] w-24 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-foreground/10 before:block before:h-full before:w-2/5 before:translate-x-3/4 before:rounded-full before:bg-linear-to-r before:from-card-sage before:to-foreground before:to-75% before:content-[''] motion-safe:before:animate-loading-sweep"
+      ></div>
+    </div>
   </body>
 </html>

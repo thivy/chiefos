@@ -127,11 +127,14 @@ export default function IllustratedPages({ style }: { style: string | null }) {
         . Choose a style to copy its sailing-day example. For a single illustration, see{" "}
         <a href="?topic=chief-os-image-prompt#instructions">Image prompts</a>.
       </p>
-      <nav className="docs-gallery docs-pages" aria-label="Illustrated Page examples">
+      <nav
+        className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-3"
+        aria-label="Illustrated Page examples"
+      >
         {pageExamples.map((example) => (
           <a
             key={example.id}
-            className="docs-thumbnail"
+            className="relative overflow-hidden rounded-xl border border-foreground/10 bg-card text-sm leading-[1.4] font-medium text-foreground hover:border-foreground/70 aria-[current]:border-foreground aria-[current]:bg-card-sage [&_img]:border-b [&_img]:border-foreground/10 [&>span]:block [&>span]:p-3"
             href={`?topic=${command.slice(1)}&style=${example.id}#page-example`}
             aria-current={selected?.id === example.id ? "page" : undefined}
           >

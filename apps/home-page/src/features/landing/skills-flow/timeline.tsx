@@ -61,7 +61,7 @@ function Marker({
       tabIndex={current ? 0 : -1}
       onClick={onSelect}
       onKeyDown={onKeyDown}
-      className="relative flex size-8 shrink-0 items-center justify-center rounded-full border border-foreground/15 bg-white/70 text-[0.8125rem] font-semibold text-foreground tabular-nums transition-[transform,border-color] duration-(--motion-press) ease-(--ease-out) hover:border-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground active:scale-[0.97]"
+      className="relative flex size-8 shrink-0 items-center justify-center rounded-full border border-foreground/15 bg-white/70 text-[0.8125rem] font-semibold text-foreground tabular-nums hover:border-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground active:scale-[0.97] motion-safe:transition-[transform,border-color] motion-safe:duration-120 motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]"
     >
       <m.span
         aria-hidden="true"

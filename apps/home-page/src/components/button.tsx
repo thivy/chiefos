@@ -26,7 +26,7 @@ function Button<T extends ElementType = "button">({
       data-slot="button"
       data-variant={variant}
       className={cn(
-        "inline-flex h-10 items-center justify-center rounded-sm border px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex h-10 items-center justify-center rounded-sm border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground disabled:pointer-events-none disabled:opacity-50 motion-safe:transition-colors",
         BUTTON_VARIANT_CLASS[variant],
         className,
       )}

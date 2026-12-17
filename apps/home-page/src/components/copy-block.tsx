@@ -1,5 +1,6 @@
 import { useStore } from "zustand";
 import { useScopedStore } from "../use-scoped-store";
+import { docsButton } from "../docs-classes";
 
 export function CopyBlock({
   text,
@@ -34,7 +35,7 @@ export function CopyBlock({
             {skill ? "Skill instructions" : "Try in Cowork"}
           </h2>
         )}
-        <button type="button" className="docs-copy" onClick={copy}>
+        <button type="button" className={docsButton} onClick={copy}>
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -49,10 +50,14 @@ export function CopyBlock({
           {skill ? "Copy skill" : "Copy prompt"}
         </button>
       </div>
-      <p role="status" className="text-sm text-[var(--docs-muted)]">
+      <p role="status" className="text-sm text-foreground/70">
         {status}
       </p>
-      {!skill && <p className="docs-example">{text}</p>}
+      {!skill && (
+        <p className="mt-4 rounded-xl border border-foreground/10 bg-card p-5 font-mono text-sm leading-[1.7] whitespace-pre-wrap">
+          {text}
+        </p>
+      )}
     </div>
   );
 }

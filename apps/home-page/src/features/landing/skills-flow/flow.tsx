@@ -15,7 +15,7 @@ import { StepPanel } from "./step-panel";
 import { Timeline } from "./timeline";
 
 const PRESS =
-  "transition-[color,background-color,transform] duration-(--motion-press) ease-(--ease-out) active:scale-[0.97]";
+  "motion-safe:transition-[color,background-color,transform] motion-safe:duration-120 motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]";
 
 interface View {
   entry: EntryId;
@@ -77,7 +77,7 @@ function Flow() {
                     <CircleCheckIcon
                       aria-hidden="true"
                       className={cn(
-                        "absolute top-3 right-3 size-4 transition-opacity duration-(--motion-fast) ease-(--ease-out)",
+                        "absolute top-3 right-3 size-4 motion-safe:transition-opacity motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]",
                         selected ? "opacity-100" : "opacity-0",
                       )}
                     />
@@ -114,7 +114,7 @@ function Flow() {
                 {cursor === 0 ? "Start" : `Step ${cursor} of ${last}`}
               </p>
             </div>
-            <div key={entry} className="animate-fade-in">
+            <div key={entry} className="motion-safe:animate-fade-in">
               <Timeline steps={run.steps} cursor={cursor} onSelect={go} />
             </div>
           </div>

@@ -126,13 +126,22 @@ function EdgeLayer({ planned, labels, fired, latest, wide }: EdgeLayerProps) {
         const text = labels[edge];
         if (!label || !text) return null;
         return (
-          <span
+          <svg
             key={edge}
-            className="absolute -translate-x-1/2 -translate-y-1/2"
-            style={{ left: label.x, top: label.y }}
+            className="pointer-events-none absolute inset-0 size-full overflow-visible"
           >
-            <Label text={text} level={edge === latest ? 2 : fired.includes(edge) ? 1 : 0} />
-          </span>
+            <foreignObject
+              x={label.x}
+              y={label.y}
+              width="300"
+              height="32"
+              className="overflow-visible"
+            >
+              <div className="w-max -translate-x-1/2 -translate-y-1/2">
+                <Label text={text} level={edge === latest ? 2 : fired.includes(edge) ? 1 : 0} />
+              </div>
+            </foreignObject>
+          </svg>
         );
       })}
     </div>
