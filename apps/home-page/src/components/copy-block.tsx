@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useStore } from "zustand";
 import { useScopedStore } from "../use-scoped-store";
 import { docsButton } from "../docs-classes";
@@ -11,18 +12,27 @@ export function CopyBlock({
   skill?: boolean;
   heading?: { id: string; title: string };
 }) {
-  const clipboard = useScopedStore(() => ({ status: "" }));
-  const status = useStore(clipboard, (state) => state.status);
+  const label = skill ? "Copy skill" : "Copy prompt";
+  const clipboard = useScopedStore<{ status: "idle" | "copied" | "error" }>(() => ({
+    status: "idle",
+  }));
+  const feedback = useStore(clipboard);
+
+  // Each successful copy gets a fresh two seconds, even on repeated clicks.
+  useEffect(() => {
+    if (feedback.status !== "copied") return;
+    const timer = window.setTimeout(() => clipboard.setState({ status: "idle" }), 2000);
+    return () => window.clearTimeout(timer);
+  }, [clipboard, feedback]);
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(text);
-      clipboard.setState({ status: "Copied to clipboard" });
     } catch {
-      clipboard.setState({
-        status: "Could not access the clipboard. Select the text and copy it manually.",
-      });
+      clipboard.setState({ status: "error" });
+      return;
     }
+    clipboard.setState({ status: "copied" });
   }
 
   return (
@@ -47,12 +57,20 @@ export function CopyBlock({
             <rect x="8" y="8" width="12" height="13" rx="2" />
             <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1" />
           </svg>
-          {skill ? "Copy skill" : "Copy prompt"}
+          <span
+            aria-live="polite"
+            data-label={label}
+            className="text-center after:invisible after:block after:h-0 after:content-[attr(data-label)]"
+          >
+            {feedback.status === "copied" ? "Copied" : label}
+          </span>
         </button>
       </div>
-      <p role="status" className="text-sm text-foreground/70">
-        {status}
-      </p>
+      {feedback.status === "error" && (
+        <p role="alert" className="text-sm text-foreground/70">
+          Could not access the clipboard. Select the text and copy it manually.
+        </p>
+      )}
       {!skill && (
         <p className="mt-4 rounded-xl border border-foreground/10 bg-card p-5 font-mono text-sm leading-[1.7] whitespace-pre-wrap">
           {text}
