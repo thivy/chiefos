@@ -40,8 +40,8 @@ function SiteHeader({ children }: { children: (query: string) => ReactNode }) {
           <img src={logo} alt="" className="size-8 rounded-md bg-white" />
           ChiefOS
         </a>
-        <span className="text-xl font-light opacity-40">/</span>
-        <a href="docs.html" className="font-medium">
+        <span className="hidden text-xl font-light opacity-40 sm:inline">/</span>
+        <a href="docs.html" className="hidden font-medium sm:inline">
           Docs
         </a>
         <button
@@ -74,7 +74,7 @@ function SiteHeader({ children }: { children: (query: string) => ReactNode }) {
         >
           GitHub <ArrowUpRightIcon aria-hidden="true" className="size-4" />
         </a>
-        <a className={`${docsButton} hidden sm:inline-flex`} href="?topic=get-started">
+        <a className={`${docsButton} shrink-0 whitespace-nowrap`} href="?topic=get-started">
           Get started
         </a>
       </nav>
