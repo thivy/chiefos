@@ -12,8 +12,7 @@ const INTERACTIVE_LEAD =
   "Pick a starting point, then step through an example run to see which skills ask each other for help, and why.";
 
 type FlowLoad =
-  | { status: "idle" | "loading" | "failed" }
-  | { status: "ready"; Flow: ComponentType };
+  { status: "idle" | "loading" | "failed" } | { status: "ready"; Flow: ComponentType };
 
 // The interactive flow and Motion load only when this section nears the screen.
 // The static map shows until then, and stays if the load fails.

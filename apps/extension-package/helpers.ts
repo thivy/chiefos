@@ -25,7 +25,11 @@ export async function zipFolder(sourceFolder: string, destinationZipFile: string
   const glob = new Glob("**/*");
   let fileCount = 0;
 
-  for await (const relativePath of glob.scan({ cwd: sourceFolder, dot: true, onlyFiles: true })) {
+  for await (const relativePath of glob.scan({
+    cwd: sourceFolder,
+    dot: true,
+    onlyFiles: true,
+  })) {
     const fileBytes = await Bun.file(`${sourceFolder}/${relativePath}`).bytes();
     zip.file(relativePath.replaceAll("\\", "/"), fileBytes);
     fileCount += 1;
