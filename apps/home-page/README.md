@@ -24,7 +24,7 @@ Navigation uses a shared Zustand store. React defers displaying the requested UR
 
 ## React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Use Bun 1.5.0 or newer. Run `bun lint`, `bun fmt`, or `bun fmt --check` in this directory. [bunfig.toml](bunfig.toml) configures React lint rules and Tailwind class sorting.
 
 Currently, two official plugins are available:
 
@@ -36,23 +36,3 @@ Currently, two official plugins are available:
 The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
 
 Note: This will impact Vite dev & build performances.
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
