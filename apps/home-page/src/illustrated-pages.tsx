@@ -19,7 +19,7 @@ const pageExamples = [
     image: doodle,
     preview: wideDoodle,
     scenes:
-      "Tiny ink sailors handle a real folded map, a walnut-shell boat with a paper sail, a brass telescope and a rope on a metal cleat.",
+      "Follow a tiny ink pilot in a teal shirt as she holds a striped windsock, packs an apple in a wicker basket, lifts off beneath a real orange and floats over ink hills in the same fruit balloon.",
   },
   {
     id: "mid-century-storybook-gouache",
@@ -27,7 +27,7 @@ const pageExamples = [
     image: storybook,
     preview: wideStorybook,
     scenes:
-      "Follow one penguin in a red cap as it reads a map, hoists a teal sail, looks through a yellow telescope and ties a rope to a plum post.",
+      "Follow a plum owl in a lime scarf as it checks an orange windsock, packs an apple in a yellow basket, lifts off in a tangerine and sky-blue hot-air balloon and flies over teal hills.",
   },
   {
     id: "nostalgic-anime-background-art",
@@ -35,7 +35,7 @@ const pageExamples = [
     image: anime,
     preview: wideAnime,
     scenes:
-      "Show a map on a sunlit quay, a blue boat with a red sail, a spyglass facing a lighthouse and a rope around a weathered blue bollard.",
+      "Show a windsock on a mossy wall, a picnic basket among wildflowers, a red, cream and cobalt hot-air balloon rising from a meadow and the same balloon above a village in the hills.",
   },
   {
     id: "retro-futurist-inventor-sketch",
@@ -43,7 +43,7 @@ const pageExamples = [
     image: inventor,
     preview: wideInventor,
     scenes:
-      "Sketch a hand-cranked map, a hinged sail with a winch, a telescopic spyglass on a tripod and a mechanical rope winder.",
+      "Sketch a windsock on a geared mast, a picnic hamper with mechanical hinges, an orange and olive hot-air balloon lifting a propeller-driven scooter and the same craft over teal hills.",
   },
   {
     id: "spectrum-grain-collage",
@@ -51,13 +51,13 @@ const pageExamples = [
     image: collage,
     preview: wideCollage,
     scenes:
-      "Arrange grainy monochrome cutouts of a chart and compass, a sailboat, a spyglass facing a lighthouse and a rope on a bollard. Add violet, orange and lime accents.",
+      "Arrange grainy monochrome cutouts of a striped windsock, a full picnic hamper, a striped hot-air balloon lifting off the grass and the same balloon above mountain ridges. Add violet, orange and lime accents.",
   },
 ];
 
-const pageCaptions = ["Plan the trip", "Raise the sail", "Spot the shore", "Tie the rope"];
+const pageCaptions = ["Check the wind", "Pack a picnic", "Lift off", "Fly over hills"];
 
-function SailingPage({
+function BalloonPage({
   example,
   wide = false,
 }: {
@@ -77,7 +77,7 @@ function SailingPage({
     >
       <img
         src={wide ? example.preview : example.image}
-        alt={wide ? `Sailing day in ${example.title} style. ${pageCaptions.join(". ")}.` : ""}
+        alt={wide ? `Balloon ride in ${example.title} style. ${pageCaptions.join(". ")}.` : ""}
         width={wide ? 1440 : 480}
         height={wide ? 810 : 720}
         loading="lazy"
@@ -101,7 +101,7 @@ function SailingPage({
           fontSize="36"
           letterSpacing="-1"
         >
-          Sailing <tspan fontStyle="italic">day</tspan>
+          Balloon <tspan fontStyle="italic">ride</tspan>
         </text>
         {pageCaptions.map((caption, index) => (
           <text key={caption} x={columns[index % 2]} y={rows[index < 2 ? 0 : 1]}>
@@ -124,7 +124,7 @@ export default function IllustratedPages({ style }: { style: string | null }) {
         <a href="?topic=chief-os-powerpoint&reference=design-system.md#typography">
           PowerPoint Design System
         </a>
-        . Choose a style to copy its sailing-day example. For a single illustration, see{" "}
+        . Choose a style to copy its balloon ride example. For a single illustration, see{" "}
         <a href="?topic=chief-os-image-prompt#instructions">Image prompts</a>.
       </p>
       <nav
@@ -138,7 +138,7 @@ export default function IllustratedPages({ style }: { style: string | null }) {
             href={`?topic=${command.slice(1)}&style=${example.id}#page-example`}
             aria-current={selected?.id === example.id ? "page" : undefined}
           >
-            <SailingPage example={example} />
+            <BalloonPage example={example} />
             <span>
               {selected?.id === example.id && (
                 <CircleCheckIcon aria-hidden="true" className="mr-1 inline size-4" />
@@ -152,7 +152,7 @@ export default function IllustratedPages({ style }: { style: string | null }) {
         <div key={selected.id} className="mt-6">
           <CopyBlock
             heading={{ id: "page-example", title: selected.title }}
-            text={`${command} Compose one page prompt in ${selected.title} style. Follow the PowerPoint Design System typography: title it “Sailing day” in Segoe Serif Display (Georgia fallback), with only “day” italic. Arrange four scenes in two rows, left to right, with clear space and no dividing lines. ${selected.scenes} Set these exact captions in regular Segoe UI Variable Display (Segoe UI, then Arial fallback) below the matching scenes: ${pageCaptions.map((caption) => `“${caption}”`).join(", ")}. Keep the artwork itself text-free. No other words or numbers.`}
+            text={`${command} Compose one page prompt in ${selected.title} style. Follow the PowerPoint Design System typography: title it “Balloon ride” in Segoe Serif Display (Georgia fallback), with only “ride” italic. Arrange four scenes in two rows, left to right, with clear space and no dividing lines. ${selected.scenes} Set these exact captions in regular Segoe UI Variable Display (Segoe UI, then Arial fallback) below the matching scenes: ${pageCaptions.map((caption) => `“${caption}”`).join(", ")}. Keep the artwork itself text-free. No other words or numbers.`}
           />
           <a
             href="#skill-content"
@@ -160,7 +160,7 @@ export default function IllustratedPages({ style }: { style: string | null }) {
           >
             Read the page instructions
           </a>
-          <SailingPage example={selected} wide />
+          <BalloonPage example={selected} wide />
         </div>
       )}
     </section>
