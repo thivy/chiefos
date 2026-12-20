@@ -63,7 +63,7 @@ const guides: Record<SkillId, Guide> = {
       { skill: "design", purpose: "Guides how ChiefOS explains the prompt and settings." },
     ],
     example:
-      "Write an Everyday Doodle prompt for a sailor in a walnut shell boat with a yellow paper sail.",
+      "Write an Everyday Doodle prompt for a tiny pilot riding a hot-air balloon made from a real orange.",
   },
   "illustrated-page": {
     title: "Plan an illustrated page",
@@ -75,7 +75,7 @@ const guides: Record<SkillId, Guide> = {
       { skill: "design", purpose: "Guides how ChiefOS explains the page prompt and settings." },
     ],
     example:
-      "Show a garden growing in three scenes from left to right in Mid-Century Storybook Gouache. Use the same red pot throughout. Caption the scenes “Plant the seed”, “Water the sprout” and “Pick the tomatoes”. No other text.",
+      "Show a balloon ride in four scenes in Mid-Century Storybook Gouache. Follow the same plum owl in a lime scarf throughout. Caption the scenes “Check the wind”, “Pack a picnic”, “Lift off” and “Fly over hills”. No other text.",
   },
   motion: {
     title: "Choose how things move",
@@ -101,33 +101,33 @@ export const guideByTopic = new Map(
 
 export const styleExamples: Record<string, string> = {
   "bioluminescent-macro-organism.md":
-    "Grow a sailboat from translucent marine tissue. Fan fine blue fibres through two ruffled sails and nest a glowing coral-orange cluster of pearls inside the hull. Let smaller forms fade into the midnight-blue water. No text.",
+    "Grow a hot-air balloon from translucent marine tissue. Fan blue fibres through the ruffled teal envelope and suspend a glowing coral-orange basket of pearls from fine tendrils. Let smaller forms fade into the midnight-blue water. No text.",
   "blue-glow-halftone.md":
-    "Turn the centre fold of an open book into a cresting wave carrying a sailboat off the page. Use black-and-white photo cutouts with a single cobalt glow behind the sails on pale dot-grid paper. No text.",
+    "Turn a vintage camera into the basket of a striped hot-air balloon. Suspend it on taut cables with the lens facing us. Use black-and-white photo cutouts with one cobalt glow behind the camera on pale dot-grid paper. No text.",
   "concept-artist-sketch-page.md":
-    "Sketch a little blue sailboat with a lime-green sail and an orange pennant. Surround the main study with two smaller views and a close-up of the bow. Hand-letter only “Sail” and “Hull”, each with an arrow to the matching part.",
+    "Sketch a lime and sky-blue hot-air balloon with teal patches and orange pennants. Add a top view, a smaller balloon study and a close-up of the wicker basket. Hand-letter only “Envelope” and “Basket”, each with an arrow to the matching part.",
   "everyday-doodle.md":
-    "Turn a real walnut shell into a sailboat with a toothpick mast and a yellow paper sail. Draw a tiny ink sailor in a teal shirt bracing both feet inside the shell and leaning back to pull the rigging. Add a few ink ripples. No text.",
+    "Turn a real orange with a green leaf into a hot-air balloon. Draw a tiny pilot in a teal shirt in an ink basket beneath the fruit, holding a cord with one hand and waving with the other. Add two little ink clouds. No text.",
   "luminous-glitch-hologram.md":
-    "Suspend a delicate glass sailboat above a glossy black surface. Light it from within with a violet glow and let the left edges of the sails and hull dissolve into drifting square pixels. Keep the reflection faint. No text.",
+    "Suspend a fluted glass hot-air balloon above a glossy black surface. Light it from within with a violet glow and let the left edges of the envelope and basket dissolve into drifting square pixels. Keep the reflection faint. No text.",
   "mid-century-storybook-gouache.md":
-    "Show a wide-eyed penguin peering over the side of a striped orange sailboat. Give it an oversized teal sail and a lime pennant. Float the boat on a small patch of blue crayon waves with wide cream margins. No text.",
+    "Show a wide-eyed plum owl in a lime scarf peeking out of a mustard basket beneath a sky-blue and tangerine striped hot-air balloon. Add a few teal crayon clouds and leave wide cream margins. No text.",
   "natural-history-codex.md":
-    "Paint a sailboat with a 10 cm amber seed pod for a hull, a twig mast and translucent teal and rose leaf sails. Point dotted lines to “Leaf sail”, “Twig mast” and “Pod hull”. Caption the four circular studies “Leaf veins (2×)”, “Pod section”, “Seed” and “Sprout”. Draw a “Hull scale” half the hull’s length with five equal divisions labelled “0” and “5 cm” at the ends. No other text.",
+    "Paint a hot-air balloon made from a Chinese lantern husk with translucent amber, rose and teal veins. Hang an acorn cap basket from curling tendrils. Show a vein detail, a halved berry, a seed and a sprout in four circles captioned “Veins”, “Berry”, “Seed” and “Sprout”. No other text.",
   "nostalgic-anime-background-art.md":
-    "Look down through sunlit leaves at a weathered blue sailboat moored beside a stone quay. Give it a brick-red mainsail and a cream jib. Show dappled shadows across the deck and stones beneath clear turquoise water. No text.",
+    "Look down through sunlit leaves at a weathered hot-air balloon striped in brick red, cream and cobalt. Float it above the tiled roofs of a hillside village. Follow a stone path towards a winding river in the green valley below. No text.",
   "prism-grain-silhouette.md":
-    "Place a tiny faceless figure in a dark coat on a lavender plinth, looking up at a huge white paper sailboat floating overhead. Refract a single rainbow across the folded sails. Keep the scene quiet and airy. No text.",
+    "Place a tiny faceless figure in a dark coat on a lavender plinth, looking up at a huge white paper hot-air balloon floating overhead. Refract a single rainbow across the folded paper panels. Keep the scene quiet and airy. No text.",
   "retro-futurist-inventor-sketch.md":
-    "Design a wind-powered land sailboat with an orange hull, a lime sail and three wheels on spring suspension. Trace the airflow and wheel motion with pencil arcs. Handwrite only “Wind” beside the airflow and “Spring” pointing to the front suspension.",
+    "Design an orange and olive striped hot-air balloon with a petrol blue scooter for a gondola. Add a rear propeller and sprung landing wheels. Trace the motion in pencil arcs. Handwrite only “Propeller” and “Spring”, pointing to the propeller and front suspension.",
   "scientific-editorial.md":
-    "Illustrate a sailboat with a cutaway nautilus shell for a hull. Echo the curved chambers in the translucent sails and connect one chamber wall to a circular magnified detail. Use ink and watercolour on ivory paper. No text.",
+    "Form a hot-air balloon from a globe of dandelion seeds with a tiny woven basket below. Show seeds drifting to the left and connect the globe to a circular magnified view of a single seed on the right. Use ink and watercolour on ivory paper. No text.",
   "scratchy-ink-single-spot-colour.md":
-    "Draw a small sailboat with a tiny bird perched on its bow. Use loose black pen strokes and a few ripples on white paper. Colour only the little pennant at the masthead bubblegum pink. No text.",
+    "Draw a little mouse peering out of the basket of a striped hot-air balloon. Use loose black pen strokes on white paper. Colour only the mouse’s long scarf bubblegum pink and let it stream to the right. No text.",
   "spectrum-grain-collage.md":
-    "Layer a monochrome sailboat over cutouts of a breaking wave and a cloud. Set a grainy violet disc and a smaller orange sun behind the sails. Add one thin black orbit and a few lime sparks on cream paper. No text.",
+    "Float a monochrome striped hot-air balloon above cutouts of snowy peaks and a cloud. Set a grainy violet disc and a smaller orange sun behind the balloon. Add one thin black orbit and a few lime pixels on cream paper. No text.",
   "technical-blueprint-pen-and-wash.md":
-    "Draw a side view of a sailboat with a cutaway exposing the ribs above the keel. Wash one sail in cobalt with a small yellow patch. Use thin leaders to label only “MAST” and “KEEL”. Omit dimensions.",
+    "Draw a hot-air balloon with a cutaway exposing the load tapes and seams inside the envelope. Wash selected panels in cobalt and add a mustard band near the opening. Use thin leaders to label only “ENVELOPE” and “BURNER”. Omit dimensions.",
   "whimsical-folk-art-acrylic.md":
-    "Paint a chunky red sailboat with vermilion and yellow sails on rolling turquoise waves. Wrap the hull in white swirls, dots and colourful teardrops. Stack purple hills and scalloped cream clouds behind it. No text.",
+    "Paint a vermilion hot-air balloon with a golden basket above a tiny village in rolling mint and purple hills. Wrap the balloon in lemon dots, colourful teardrops, chevrons and white swirls. Add scalloped cream clouds in a turquoise sky. No text.",
 };

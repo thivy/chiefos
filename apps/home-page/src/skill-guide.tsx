@@ -83,7 +83,7 @@ function SkillFiles({
       <h2 id="instructions">Skill files</h2>
       {thumbnails && (
         <p>
-          Choose a sailboat style to copy its example prompt, or explore{" "}
+          Choose a style to copy its hot-air balloon prompt, or explore{" "}
           <a href="?topic=chief-os-illustrated-page#illustrated-pages">Illustrated Page</a> for a
           sequence of scenes.
         </p>
@@ -173,7 +173,7 @@ function SkillGuide({
           </a>
           <img
             src={file.styleExample.preview}
-            alt={`Sailboat in the ${file.title} style`}
+            alt={`Hot-air balloon in the ${file.title} style`}
             width={1440}
             height={810}
             loading="lazy"
