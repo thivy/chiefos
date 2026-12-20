@@ -13,5 +13,3 @@ Centre [SUBJECT] and leave at least half the page blank. Suggest ground with a f
 Build broken contours from quick overlapping black strokes. Leave stray flicks and corrections visible. Use short hatching alone for texture and tone.
 
 Fill only [SPOT_OBJECT] with [SPOT_COLOUR]. Let loose marker strokes stray past the outline, leaving streaks of white paper. Everything else stays black on white.
-
-Avoid grey washes, tinted paper, detailed backgrounds, clean vectors, 3D and anime. No balloon-carrying hamsters, raincoated bears or booted frogs unless requested.

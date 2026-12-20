@@ -34,12 +34,13 @@ Text-free illustrations:
 Design studies with readable annotations:
 
 - [Concept Artist Sketch Page](references/concept-artist-sketch-page.md): variations on one ivory page
+- [Natural History Codex](references/natural-history-codex.md): jewel-toned specimen with four circular details
 - [Technical Blueprint Pen-and-Wash](references/technical-blueprint-pen-and-wash.md): one precise cutaway
 - [Retro-Futurist Inventor Sketch](references/retro-futurist-inventor-sketch.md): playful hybrid inventions
 
 ## Compose
 
-- Fill placeholders from the input. Include all scene, treatment and avoid rules.
+- Fill placeholders from the input. Include all scene and treatment rules.
 - Preserve meaning, count and order. Use one coordinated vignette or study per item. Never invent facts or subjects.
 - Keep context and instructions non-rendering. An empty whitelist or no-text request overrides style annotations: omit all lettering, numbers and label leaders. Never imitate writing or add filler digits.
 - If given a whitelist, render only those fields verbatim. Otherwise, only design studies may add text: compose a few short labels from visible features. Use numbers only for supplied values with their original units or exact counts of visible items.

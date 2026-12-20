@@ -13,5 +13,3 @@ Show [SUBJECT] from [VIEW_ANGLE], filling [SUBJECT_SCALE] of the frame at [PLACE
 Render translucent glass with [SURFACE_DETAIL]. Fade a luminous [CORE_COLOUR] core into nearly transparent tips with iridescent pearl, lavender, cyan and soft pink edges. Convey [MOOD] through cinematic low-key lighting, sharp central detail and soft bloom.
 
 Interrupt the silhouette with [GLITCH_STYLE]: [GLITCH_DESCRIPTION]. Tint fragments with the core colour, violet, magenta, teal and white. Slightly split RGB channels along their edges.
-
-Avoid opaque surfaces, cartoons, blur, neon saturation, clutter and page borders.

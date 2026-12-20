@@ -56,4 +56,4 @@ Next steps:
 {FOLLOW_UP_PROMPTS}
 ```
 
-Before delivery, inspect the generated image: every item appears once in its section and source order; captions, markers, owners and dates are correct and clearly associated; text is legible; the layout is visibly staggered rather than a disguised grid; any notes use only approved text and point to their own scenes. If a check fails, revise the page composition and regenerate before delivery. Report generation failures or unresolved defects rather than presenting the image as finished.
+Before delivery, inspect the generated image: every item appears once in its section and source order; captions, markers, owners and dates are legible, correct and clearly associated; outer margins are even, section labels have equal space above and below and caption gaps are consistent; the layout is visibly staggered rather than a disguised grid; any notes use only approved text and point to their own scenes. If a check fails, revise the page composition and regenerate before delivery. Report generation failures or unresolved defects rather than presenting the image as finished.

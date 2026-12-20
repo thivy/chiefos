@@ -112,6 +112,8 @@ export const styleExamples: Record<string, string> = {
     "Suspend a delicate glass sailboat above a glossy black surface. Light it from within with a violet glow and let the left edges of the sails and hull dissolve into drifting square pixels. Keep the reflection faint. No text.",
   "mid-century-storybook-gouache.md":
     "Show a wide-eyed penguin peering over the side of a striped orange sailboat. Give it an oversized teal sail and a lime pennant. Float the boat on a small patch of blue crayon waves with wide cream margins. No text.",
+  "natural-history-codex.md":
+    "Paint a sailboat with a 10 cm amber seed pod for a hull, a twig mast and translucent teal and rose leaf sails. Point dotted lines to “Leaf sail”, “Twig mast” and “Pod hull”. Caption the four circular studies “Leaf veins (2×)”, “Pod section”, “Seed” and “Sprout”. Draw a “Hull scale” half the hull’s length with five equal divisions labelled “0” and “5 cm” at the ends. No other text.",
   "nostalgic-anime-background-art.md":
     "Look down through sunlit leaves at a weathered blue sailboat moored beside a stone quay. Give it a brick-red mainsail and a cream jib. Show dappled shadows across the deck and stones beneath clear turquoise water. No text.",
   "prism-grain-silhouette.md":

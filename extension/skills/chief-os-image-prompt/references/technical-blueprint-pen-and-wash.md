@@ -13,5 +13,3 @@ Draw [SUBJECT] large enough to crop slightly at the frame edge. Integrate [CUTAW
 Combine fine ruled ink with freehand seams, fasteners and vents. Retain ghost contours and construction lines. Brush transparent cobalt, tomato red, mustard or sage across [WASH_AREAS], spilling slightly past the edges. Shade sparingly in icy blue-grey.
 
 On white drafting paper, use clear block lettering and thin leaders to name visible parts. Place supplied measurements and units between arrows spanning the measured feature. Omit unknown dimensions. Include a spec table or corner title only for supplied data or titles. Keep a thin border and even scan lighting.
-
-Avoid additional views, thumbnails, scenery, trademarked designs, opaque fills, neon, anime, photography and 3D rendering.

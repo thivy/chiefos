@@ -13,5 +13,3 @@ Place [FIGURE] [ACTION_OR_POSE] at [FIGURE_POSITION], usually low with generous 
 Keep soft whites, warm greys, charcoal and lavender shadows. Refract one prism glow across [RAINBOW_PLACEMENT] in orange, coral, magenta, violet and a hint of blue. No rainbow elsewhere.
 
 Use diffuse high-key light, fine risograph grain, stipple and dissolving edges. Fade off-white to pale grey behind the scene. Add subtle holographic edge flares, hairline white orbits and two tiny violet accents in empty space: one dot, one square.
-
-Avoid clutter, harsh shadows, cartoon outlines and borders.

@@ -13,5 +13,3 @@ Look down at [SUBJECT] from a high three-quarter view. Place it off-centre in [S
 Concentrate [WEATHERING] on faded cobalt and brick-red surfaces. Paint warm stone in grainy gouache. Grow grass between slabs and scatter tiny pink blooms. Loosen individual leaf strokes into masses of lime and forest green with distance.
 
 Dapple the scene with late-morning sun, cool blue-green shadows and reflected light. For rain or evening, use teal dusk and golden windows.
-
-Avoid chibi proportions, heavy outlines, photorealism, glossy CGI and neon. No robots, giant machines or temple ruins unless requested.

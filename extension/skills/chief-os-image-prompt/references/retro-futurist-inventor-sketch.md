@@ -13,5 +13,3 @@ Centre a large [SUBJECT] above a soft ground shadow. Join [INVENTION] to it thro
 Streak tangerine and olive marker across broad panels. Leave mechanics in bare ink. Use petrol blue accents, pale blue-grey glass and sparse highlights under flat light.
 
 Sweep red-orange and teal pencil arcs along moving parts. Add brief, legible handwritten notes naming each mechanism or describing its motion. Point each leader to the matching part. Keep a thin border and at most two tiny elevations. No branding.
-
-Avoid polished vectors, CGI, anime, neon and grey, khaki or yellow paper. Include fish-finned spaceships, windmills, coffee machines or winged bicycles only if requested.

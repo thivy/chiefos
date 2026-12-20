@@ -13,5 +13,3 @@ View [SUBJECT] from near the ground. Let it dominate the foreground against [SET
 Set vermilion, coral or raspberry against teal, with lemon, violet and mint accents. Wrap [PATTERN] around curves, covering at most half of each surface. Keep faces, windows and defining features clear.
 
 Use crisp, wavering edges, chalky dry-brush streaks and fine canvas grain. Model volume with soft gradients and small shadow pools. Use even daylight or warm evening lights against navy.
-
-Avoid black outlines, gloss, realism, grey, neon and frames. No extra characters or animals. Include dinosaurs, deserts or cacti only if requested.

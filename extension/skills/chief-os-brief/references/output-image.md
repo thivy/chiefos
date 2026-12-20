@@ -38,4 +38,4 @@ Date: {LOCAL_DATE}
 {TASK_PROMPTS}
 ```
 
-Before delivery, inspect the generated image: every task appears once in source order; captions are correct and clearly associated; text is legible; the layout is visibly staggered rather than a disguised grid; any notes use only approved text and point to their own scenes. If a check fails, revise the page composition and regenerate before delivery. Report generation failures or unresolved defects rather than presenting the image as finished.
+Before delivery, inspect the generated image: every task appears once in source order; captions are legible, correct and clearly associated; outer margins are even, the date has clear space below it and caption gaps are consistent; the layout is visibly staggered rather than a disguised grid; any notes use only approved text and point to their own scenes. If a check fails, revise the page composition and regenerate before delivery. Report generation failures or unresolved defects rather than presenting the image as finished.
