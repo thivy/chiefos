@@ -63,8 +63,9 @@ export function skillDocs(): Plugin {
         if (!style) return `export default ${JSON.stringify(file)}`;
 
         // Import URLs, not image bytes, and only for this reference.
+        const { images: descriptions, ...details } = style;
         const imports: string[] = [];
-        const images = style.images.map((alt, index) => {
+        const images = descriptions.map((alt, index) => {
           const stem = basename(name, ".md") + (index ? `-${index + 1}` : "");
           for (const folder of ["wide", "thumbnails"]) {
             const path = `/src/assets/image-prompts/${folder}/${stem}.avif?url&no-inline`;
@@ -74,7 +75,7 @@ export function skillDocs(): Plugin {
         });
         return `${imports.join("\n")}
           export default { ...${JSON.stringify(file)}, styleExample: {
-            prompt: ${JSON.stringify(style.prompt)}, images: [${images.join(",")}]
+            ...${JSON.stringify(details)}, images: [${images.join(",")}]
           } };`;
       }
 

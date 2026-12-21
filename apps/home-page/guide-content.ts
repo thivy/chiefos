@@ -97,6 +97,7 @@ export const guideByTopic = new Map(
 
 interface StyleExample {
   prompt: string;
+  note?: string;
   images: [string, string, string, string, string, ...string[]];
 }
 
@@ -137,13 +138,15 @@ export const styleExamples: Record<string, StyleExample> = {
   },
   "concept-artist-sketch-page.md": {
     prompt:
-      "Sketch a lime and sky-blue hot-air balloon with teal patches and orange pennants. Add a top view, a smaller balloon study and a close-up of the wicker basket. Hand-letter only “Envelope” and “Basket”, each with an arrow to the matching part.",
+      "Sketch one lime and sky-blue hot-air balloon with teal patches, orange pennants and a tiny pilot in a wicker basket. Hand-letter only “Envelope” and “Basket”, each with an arrow to the matching part.",
+    note: "Variations are optional. For the extra sketches in the last example, add: “Include a top view, a smaller balloon study and a close-up of the wicker basket.”",
     images: [
-      "Studies of a round patchwork balloon and its wicker basket.",
+      "A single patchwork balloon with arrows labelling the envelope and basket.",
       "Orange pennants stream from a round balloon above a hilltop village.",
       "A pear-shaped balloon flies past a cliffside castle.",
       "A spiral balloon tilts in the wind beside a sketch of the basket.",
       "A scalloped balloon with a rope net and studies of its frame.",
+      "The same patchwork balloon with a top view, a smaller study and a close-up of the basket.",
     ],
   },
   "everyday-doodle.md": {

@@ -14,7 +14,7 @@ interface SkillDocument {
   title: string;
   source?: string;
   html: string;
-  styleExample?: { prompt: string; images: CarouselImage[] };
+  styleExample?: { prompt: string; note?: string; images: CarouselImage[] };
 }
 
 function FileIcon({ folder = false }: { folder?: boolean }) {
@@ -165,6 +165,7 @@ function SkillGuide({
             heading={{ id: "style-example", title: file.title }}
             text={`${command} Compose one image prompt in ${file.title} style. ${file.styleExample.prompt}`}
           />
+          {file.styleExample.note && <p className="mt-3 text-sm">{file.styleExample.note}</p>}
           <a
             href="#skill-content"
             className="mt-3 inline-block text-sm underline underline-offset-4"

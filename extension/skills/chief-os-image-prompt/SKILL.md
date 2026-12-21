@@ -38,7 +38,7 @@ Text-free illustrations:
 
 Design studies with readable annotations:
 
-- [Concept Artist Sketch Page](references/concept-artist-sketch-page.md): variations on one ivory page
+- [Concept Artist Sketch Page](references/concept-artist-sketch-page.md): ink and watercolour on ivory with optional variations
 - [Natural History Codex](references/natural-history-codex.md): jewel-toned specimen with four circular details
 - [Technical Blueprint Pen-and-Wash](references/technical-blueprint-pen-and-wash.md): one precise cutaway
 - [Retro-Futurist Inventor Sketch](references/retro-futurist-inventor-sketch.md): playful hybrid inventions
