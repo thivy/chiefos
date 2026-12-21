@@ -5,7 +5,7 @@ description: "Compose a prompt for one ChiefOS illustration in a selected style.
 
 # ChiefOS Image Prompt
 
-For a sequence or group of illustrations on one page, use `chief-os-illustrated-page` instead. A request for one item within that page still produces just one illustration prompt.
+For a sequence or group of illustrations on one page, use `chief-os-illustrated-page` instead. A request for one item within that page still produces just one illustration prompt. A Two-Ink Picture Dictionary pattern counts as one illustration.
 
 ## Style
 
@@ -15,6 +15,10 @@ Illustrations with optional text:
 
 - [Everyday Doodle](references/everyday-doodle.md): witty task vignettes
 - [Scientific Editorial](references/scientific-editorial.md): systems, processes, research
+
+Illustrations with required captions:
+
+- [Two-Ink Picture Dictionary](references/two-ink-picture-dictionary.md): blue and tangerine drawings mixing outlines and solid shapes, each with a caption of at least four words
 
 Text-free posters:
 
@@ -43,8 +47,8 @@ Design studies with readable annotations:
 
 - Fill placeholders from the input. Include all scene and treatment rules.
 - Preserve meaning, count and order. Use one coordinated vignette or study per item. Never invent facts or subjects.
-- Keep context and instructions non-rendering. An empty whitelist or no-text request overrides style annotations: omit all lettering, numbers and label leaders. Never imitate writing or add filler digits.
-- If given a whitelist, render only those fields verbatim. Otherwise, only design studies may add text: compose a few short labels from visible features. Use numbers only for supplied values with their original units or exact counts of visible items.
+- Keep context and instructions non-rendering. An empty whitelist or no-text request forbids lettering, numbers and label leaders. If the style requires captions, report the conflict and stop. Never imitate writing or add filler digits.
+- If given a whitelist, render only those fields verbatim. Otherwise, add text only for required captions or short design-study labels based on visible features. Use numbers only for supplied values with their original units or exact counts of visible items.
 - In design studies, quote each exact label in the prompt and specify which feature it points to. Omit unsupported annotations. Supplied typography overrides the style's lettering treatment.
 - Respect object and character exclusions. Match each object's transformation to the pose and point of contact.
 
