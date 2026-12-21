@@ -14,7 +14,7 @@ The [skill plugin](skill-docs.ts) builds a small navigation index per skill and 
 
 Keep each guide’s `dependencies` in [guide-content.ts](guide-content.ts) in sync with the skills it uses directly. Give each dependency a short purpose, or use an empty list for a standalone skill.
 
-For each image style, match the Markdown filename with a portrait AVIF thumbnail in `src/assets/image-prompts/` and a 1440 × 810 AVIF in `src/assets/image-prompts/wide/`. Only the selected style loads its wide example.
+For each image style, match the Markdown filename with a portrait AVIF in `src/assets/image-prompts/`. Provide at least five distinct 16:9 examples in `wide/` and matching 192 × 108 AVIFs in `thumbnails/`. Name the first pair `<style>.avif`, then `<style>-2.avif`, `<style>-3.avif` and so on. List their alt text in the same order in `styleExamples` in [guide-content.ts](guide-content.ts). The carousel loads only the selected wide image and the small previews.
 
 Illustrated Page pairs each portrait in `src/assets/illustrated-pages/` with a 1440 × 810 example in its `wide/` folder. Keep the artwork text-free: [illustrated-pages.tsx](src/illustrated-pages.tsx) places the title and captions over both formats.
 
