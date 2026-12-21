@@ -59,13 +59,23 @@ export function skillDocs(): Plugin {
           source: topic === "chief-os-image-prompt" ? source : undefined,
           html: render(source, topic),
         };
-        const prompt = example(name);
-        if (prompt) {
-          const image = `/src/assets/image-prompts/wide/${basename(name, ".md")}.avif?url&no-inline`;
-          return `import preview from ${JSON.stringify(image)};
-            export default { ...${JSON.stringify(file)}, styleExample: { prompt: ${JSON.stringify(prompt)}, preview } };`;
-        }
-        return `export default ${JSON.stringify(file)}`;
+        const style = example(name);
+        if (!style) return `export default ${JSON.stringify(file)}`;
+
+        // Import URLs, not image bytes, and only for this reference.
+        const imports: string[] = [];
+        const images = style.images.map((alt, index) => {
+          const stem = basename(name, ".md") + (index ? `-${index + 1}` : "");
+          for (const folder of ["wide", "thumbnails"]) {
+            const path = `/src/assets/image-prompts/${folder}/${stem}.avif?url&no-inline`;
+            imports.push(`import ${folder}${index} from ${JSON.stringify(path)};`);
+          }
+          return `{ src: wide${index}, thumbnail: thumbnails${index}, alt: ${JSON.stringify(alt)} }`;
+        });
+        return `${imports.join("\n")}
+          export default { ...${JSON.stringify(file)}, styleExample: {
+            prompt: ${JSON.stringify(style.prompt)}, images: [${images.join(",")}]
+          } };`;
       }
 
       const refs = join(dir, "references");

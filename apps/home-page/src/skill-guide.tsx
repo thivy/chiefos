@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Guide } from "../guide-content";
 import { CopyBlock } from "./components/copy-block";
+import { ImageCarousel, type CarouselImage } from "./components/image-carousel";
 import type { SkillId } from "./features/landing/skills-flow/reducer";
 import { SKILLS, skillTitle } from "./features/landing/skills-flow/skills";
 
@@ -13,7 +14,7 @@ interface SkillDocument {
   title: string;
   source?: string;
   html: string;
-  styleExample?: { prompt: string; preview: string };
+  styleExample?: { prompt: string; images: CarouselImage[] };
 }
 
 function FileIcon({ folder = false }: { folder?: boolean }) {
@@ -83,7 +84,7 @@ function SkillFiles({
       <h2 id="instructions">Skill files</h2>
       {thumbnails && (
         <p>
-          Choose a style to copy its hot-air balloon prompt, or explore{" "}
+          Choose a style to compare images and copy its hot-air balloon prompt, or explore{" "}
           <a href="?topic=chief-os-illustrated-page#illustrated-pages">Illustrated Page</a> for a
           sequence of scenes.
         </p>
@@ -159,9 +160,8 @@ function SkillGuide({
       </section>
       <SkillFiles topic={topic} files={files} selected={file.name} thumbnails={thumbnails} />
       {file.styleExample && (
-        <div className="mt-6">
+        <div key={file.name} className="mt-6">
           <CopyBlock
-            key={file.name}
             heading={{ id: "style-example", title: file.title }}
             text={`${command} Compose one image prompt in ${file.title} style. ${file.styleExample.prompt}`}
           />
@@ -171,15 +171,7 @@ function SkillGuide({
           >
             Read the style instructions
           </a>
-          <img
-            src={file.styleExample.preview}
-            alt={`Hot-air balloon in the ${file.title} style`}
-            width={1440}
-            height={810}
-            loading="lazy"
-            decoding="async"
-            className="mt-4 h-auto w-full rounded-[0.875rem] ring-1 ring-foreground/10"
-          />
+          <ImageCarousel label={`${file.title} examples`} images={file.styleExample.images} />
         </div>
       )}
       {children}
