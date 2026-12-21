@@ -16,7 +16,7 @@ Keep each guide’s `dependencies` in [guide-content.ts](guide-content.ts) in sy
 
 For each image style, match the Markdown filename with a portrait AVIF in `src/assets/image-prompts/`. Provide at least five distinct 16:9 examples in `wide/` and matching 192 × 108 AVIFs in `thumbnails/`. Name the first pair `<style>.avif`, then `<style>-2.avif`, `<style>-3.avif` and so on. List their alt text in the same order in `styleExamples` in [guide-content.ts](guide-content.ts). The carousel loads only the selected wide image and the small previews.
 
-Illustrated Page pairs each portrait in `src/assets/illustrated-pages/` with a 1440 × 810 example in its `wide/` folder. Keep the artwork text-free: [illustrated-pages.tsx](src/illustrated-pages.tsx) places the title and captions over both formats.
+Illustrated Page pairs each portrait in `src/assets/illustrated-pages/` with a 1440 × 810 example in its `wide/` folder. Keep the artwork text-free: [illustrated-pages.tsx](src/illustrated-pages.tsx) renders the title and captions in separate plain-background areas outside the artwork, with captions in scene order. The Everyday Doodle pair illustrates the updated no-overlap prompt.
 
 ## UI state
 
