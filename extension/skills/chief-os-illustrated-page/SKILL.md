@@ -34,7 +34,9 @@ Unit: 2% of the shorter edge. Equal margins: 3 units. Leave 2 between items and 
 For pages with text, include only the roles used:
 
 ```
-Render only approved fields, verbatim once per occurrence. Keep text horizontal on clear, light space outside the artwork. New wording uses sentence case.
+Render only approved fields, verbatim once per occurrence. New wording uses sentence case.
+
+Reserve a separate, sufficiently large plain light background area for every text field before placing artwork. Keep all text horizontal and entirely outside every illustration, sketch, shape, shadow and decorative mark; never overlay text on artwork or patterned, textured or busy backgrounds. Keep the entire text area clear, including padding around each line. If needed, rearrange or remove optional artwork to preserve this separation and legibility.
 
 Leave 3 units below full-width titles and above and below section labels. Share adjacent gaps. Place captions beside or below their scene, 1 unit away, half between fields. A summary note may sit in the margin with a short leader to its own detail. Keep leaders clear of text and text-free artwork.
 
@@ -48,7 +50,7 @@ Notes: 12, #3F3F3F, spacing 1.15. Markers 11 and diagram labels/legends 10: #6B6
 
 ## Return
 
-**Composition:** insert text and scene prompts verbatim in group order. Check placeholders and counts for items, sketches and shapes. Fit art around wrapped text. Remove optional shapes, then optional sketches. Report overflow rather than shrinking type or dropping content.
+**Composition:** insert text and scene prompts verbatim in group order. Check placeholders and counts for items, sketches and shapes. Reserve plain text areas for wrapped text, then fit art around them without overlap. Remove optional shapes, then optional sketches. Report overflow rather than shrinking type, dropping content or placing text over artwork.
 
 Return one complete prompt. Never generate images or write files.
 

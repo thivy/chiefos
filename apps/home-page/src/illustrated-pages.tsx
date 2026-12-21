@@ -74,28 +74,21 @@ function BalloonPage({
   example: (typeof pageExamples)[number];
   wide?: boolean;
 }) {
-  const positions = wide
-    ? [
-        [71, 185],
-        [183, 247],
-        [297, 190],
-        [409, 248],
-      ]
-    : [
-        [156, 102],
-        [77, 161],
-        [145, 230],
-        [91, 310],
-      ];
   return (
     <div
       className={
         wide
-          ? "relative mt-4 overflow-hidden rounded-[0.875rem] ring-1 ring-foreground/10"
-          : "relative"
+          ? "mt-4 overflow-hidden rounded-[0.875rem] bg-white text-[#1A1A1A] ring-1 ring-foreground/10"
+          : "bg-white text-[#1A1A1A]"
       }
       aria-hidden={!wide}
     >
+      <div
+        aria-hidden="true"
+        className="px-3 py-3 text-center font-serif text-xl tracking-tight"
+      >
+        Balloon <i>ride</i>
+      </div>
       <img
         src={wide ? example.preview : example.image}
         alt={wide ? `Balloon ride in ${example.title} style. ${pageCaptions.join(". ")}.` : ""}
@@ -105,31 +98,16 @@ function BalloonPage({
         decoding="async"
         className="h-auto w-full"
       />
-      <svg
-        viewBox={wide ? "0 0 480 270" : "0 0 240 360"}
+      <div
         aria-hidden="true"
-        className="absolute inset-0 w-full"
-        textAnchor="middle"
-        fill="#1A1A1A"
-        fontFamily="Segoe Print, Bradley Hand, Comic Sans MS, cursive"
-        fontWeight="400"
-        fontSize="12"
+        className={`grid gap-2 px-3 py-3 text-center text-xs leading-normal [font-family:'Segoe_Print','Bradley_Hand','Comic_Sans_MS',cursive] ${wide ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-2"}`}
       >
-        <text
-          x="50%"
-          y={wide ? 36 : 34}
-          fontFamily="Segoe Serif Display, Georgia, serif"
-          fontSize="20"
-          letterSpacing="-1"
-        >
-          Balloon <tspan fontStyle="italic">ride</tspan>
-        </text>
-        {pageCaptions.map((caption, index) => (
-          <text key={caption} x={positions[index][0]} y={positions[index][1]}>
+        {pageCaptions.map((caption) => (
+          <span key={caption}>
             {caption}
-          </text>
+          </span>
         ))}
-      </svg>
+      </div>
     </div>
   );
 }
@@ -142,7 +120,8 @@ export default function IllustratedPages({ style }: { style: string | null }) {
       <h2 id="illustrated-pages">Illustrated Page examples</h2>
       <p>
         Compare the same balloon ride in six styles. Each page pairs a serif title with handwritten
-        captions. Choose a style to copy its prompt. For a single illustration, see{" "}
+        captions in reading order on plain backgrounds, separate from the artwork. Choose a style
+        to copy its prompt. For a single illustration, see{" "}
         <a href="?topic=chief-os-image-prompt#instructions">Image prompts</a>.
       </p>
       <nav
