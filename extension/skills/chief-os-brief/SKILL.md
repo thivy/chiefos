@@ -37,7 +37,7 @@ Run unattended in order. Stop on tool/file errors unless specified otherwise.
 2. **Executive summary:** 2–4 sentences, under 100 words. Lead with the top decision, risk or deadline, naming people and times. No source counts or "Here is…".
 3. **Tasks:** reconcile `todo.md`: [output-todo.md](references/output-todo.md).
 4. **Email drafts** (only if requested): [email-draft.md](references/email-draft.md).
-5. **Briefing JSON** ([output-briefing.md](references/output-briefing.md)) and **image** ([output-image.md](references/output-image.md)). If the image fails, continue without it and don't send the email.
+5. **Briefing JSON** ([output-briefing.md](references/output-briefing.md)) and **image** ([output-image.md](references/output-image.md)); use `chief-os-illustrated-page` for page composition. If the image fails, continue without it and don't send the email.
 6. **App:** use `/app` to list/open `chiefos`; stop if `/app` unavailable. Create only if absent; never duplicate. Update code in place with current data and image; publish per [output-html-design.md](references/output-html-design.md).
 7. **Memory:** update `memory.md` only for new durable context.
 8. **Email:** send one [summary](references/email-html-design.md) to self only, subject `<Morning Brief|Afternoon Recap> | <local date>`, regular attachment `artifact-image.png`. Never retry an unknown send result.
