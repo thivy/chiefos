@@ -22,14 +22,14 @@ export function ImageCarousel({ images, label }: { images: CarouselImage[]; labe
       role="group"
       aria-roledescription="carousel"
       aria-label={label}
-      className="mt-4"
+      className="mt-4 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-3 sm:block"
       onKeyDown={(event) => {
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
         event.preventDefault();
         step(event.key === "ArrowRight" ? 1 : -1);
       }}
     >
-      <div className="relative">
+      <div className="contents sm:relative sm:block">
         <img
           src={image.src}
           alt={image.alt}
@@ -37,7 +37,7 @@ export function ImageCarousel({ images, label }: { images: CarouselImage[]; labe
           height={810}
           loading="lazy"
           decoding="async"
-          className="h-auto w-full rounded-[0.875rem] ring-1 ring-foreground/10"
+          className="col-span-3 h-auto w-full rounded-[0.875rem] ring-1 ring-foreground/10"
         />
         {[-1, 1].map((offset) => (
           <button
@@ -46,8 +46,8 @@ export function ImageCarousel({ images, label }: { images: CarouselImage[]; labe
             aria-label={offset < 0 ? "Previous image" : "Next image"}
             onClick={() => step(offset)}
             className={cn(
-              "absolute top-1/2 grid size-10 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-card/90 shadow-sm ring-1 ring-foreground/10 hover:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground",
-              offset < 0 ? "left-2" : "right-2",
+              "grid size-10 cursor-pointer place-items-center rounded-full bg-card/90 shadow-sm ring-1 ring-foreground/10 hover:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground sm:absolute sm:top-1/2 sm:-translate-y-1/2",
+              offset < 0 ? "sm:left-2" : "col-start-3 sm:right-2",
             )}
           >
             <svg
@@ -65,7 +65,7 @@ export function ImageCarousel({ images, label }: { images: CarouselImage[]; labe
           </button>
         ))}
       </div>
-      <div className="mt-3 flex flex-wrap justify-center gap-2 sm:gap-3">
+      <div className="col-start-2 row-start-2 flex flex-wrap justify-center gap-1 min-[23rem]:gap-2 sm:mt-3 sm:gap-3">
         {images.map(({ thumbnail, alt }, position) => (
           <button
             key={thumbnail}
@@ -73,7 +73,7 @@ export function ImageCarousel({ images, label }: { images: CarouselImage[]; labe
             aria-label={`Show image ${position + 1}: ${alt}`}
             aria-current={position === index ? "true" : undefined}
             onClick={() => selection.setState(position)}
-            className="max-w-24 min-w-10 flex-1 cursor-pointer rounded-md ring-1 ring-foreground/15 hover:ring-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-4 aria-[current]:ring-2 aria-[current]:ring-foreground aria-[current]:ring-offset-2"
+            className="max-w-24 min-w-6 flex-1 cursor-pointer rounded-md ring-1 ring-foreground/15 hover:ring-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-4 aria-[current]:ring-2 aria-[current]:ring-foreground aria-[current]:ring-offset-2 sm:min-w-10"
           >
             <img
               src={thumbnail}

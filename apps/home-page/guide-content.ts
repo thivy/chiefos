@@ -271,6 +271,17 @@ export const styleExamples: Record<string, StyleExample> = {
       "Close-up of a burner and load tapes above the basket rim.",
     ],
   },
+  "two-ink-picture-dictionary.md": {
+    prompt:
+      "Draw a hot-air balloon festival in deep green and apricot. Give these six entries five small illustrated details each. Use these exact titles and captions: Pilot — A fox adjusts its goggles. Balloon — A striped balloon lifts a wicker basket. Tickets — A bird sells tickets from a booth. Picnic — A checked cloth covers the basket. Wind — A rabbit holds up a windsock. Camera — A flash bulb lights up the camera.",
+    images: [
+      "A fox pilot, a striped hot-air balloon, a ticket booth, a picnic basket, a windsock and a camera.",
+      "A pear airship, a winged teacup and a flying whale at a harbour in the clouds.",
+      "An owl sells lanterns, a dormouse pours tea and a moth mends a star at a woodland market.",
+      "Spare socks become a dragon, a hammock, a planter, a shell, a rocket and a nest.",
+      "An octopus plays the keys and a seahorse blows a conch as a ray conducts an underwater orchestra.",
+    ],
+  },
   "whimsical-folk-art-acrylic.md": {
     prompt:
       "Paint a vermilion hot-air balloon with a golden basket above a tiny village in rolling mint and purple hills. Wrap the balloon in lemon dots, colourful teardrops, chevrons and white swirls. Add scalloped cream clouds in a turquoise sky. No text.",

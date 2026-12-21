@@ -18,7 +18,7 @@ Illustrations with optional text:
 
 Illustrations with required captions:
 
-- [Two-Ink Picture Dictionary](references/two-ink-picture-dictionary.md): blue and tangerine drawings mixing outlines and solid shapes, each with a caption of at least four words
+- [Two-Ink Picture Dictionary](references/two-ink-picture-dictionary.md): deep green and apricot drawings mixing outlines and solid shapes, each with a caption of at least four words
 
 Text-free posters:
 
