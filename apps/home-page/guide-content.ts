@@ -127,6 +127,18 @@ export const styleExamples: Record<string, StyleExample> = {
       "A spiral balloon carries an instant camera with a blue shadow.",
     ],
   },
+  "cobalt-ballpoint-engraving.md": {
+    prompt:
+      "Draw a huge striped hot-air balloon rising between banks of curling clouds. Wrap fine cobalt lines around the silk panels and leave the cloud rims bare cream. Reserve coral red for one tiny pennant streaming from the wicker basket. No text.",
+    images: [
+      "A striped balloon trails a coral pennant as sunlight breaks through a towering bank of clouds.",
+      "A round balloon in a diamond rope net drifts beside a towering cloud.",
+      "A spiral-striped balloon floats past a cloud curling like a breaking wave.",
+      "Seen from below, the balloon’s ribs fan out above its wicker basket.",
+      "A dark balloon with a scalloped band rises above layers of mist.",
+      "A striped balloon rises between two banks of clouds, a coral pennant trailing from its basket.",
+    ],
+  },
   "concept-artist-sketch-page.md": {
     prompt:
       "Sketch a lime and sky-blue hot-air balloon with teal patches and orange pennants. Add a top view, a smaller balloon study and a close-up of the wicker basket. Hand-letter only “Envelope” and “Basket”, each with an arrow to the matching part.",

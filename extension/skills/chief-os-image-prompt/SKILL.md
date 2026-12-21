@@ -21,6 +21,7 @@ Text-free posters:
 - [Prism Grain Silhouette](references/prism-grain-silhouette.md): growth, ambition, courage
 - [Spectrum Grain Collage](references/spectrum-grain-collage.md): momentum, launches
 - [Blue-Glow Halftone Concept](references/blue-glow-halftone.md): two objects, one metaphor
+- [Cobalt Ballpoint Engraving](references/cobalt-ballpoint-engraving.md): dreamlike scale, contour hatching and one red accent
 - [Luminous Glitch Hologram](references/luminous-glitch-hologram.md): technology, AI, data
 
 Text-free illustrations:
