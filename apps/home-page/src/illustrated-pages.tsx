@@ -65,7 +65,12 @@ const pageExamples = [
   },
 ];
 
-const pageCaptions = ["Check the wind", "Pack a picnic", "Lift off", "Fly over hills"];
+const pageItems = [
+  { heading: "Check the wind", caption: "A breeze catches the windsock." },
+  { heading: "Pack a picnic", caption: "An apple rests in the basket." },
+  { heading: "Lift off", caption: "The balloon lifts off." },
+  { heading: "Fly over hills", caption: "The balloon crosses the hills." },
+];
 
 function BalloonPage({
   example,
@@ -83,30 +88,42 @@ function BalloonPage({
       }
       aria-hidden={!wide}
     >
-      <div
-        aria-hidden="true"
-        className="px-3 py-3 text-center font-serif text-xl tracking-tight"
-      >
+      <div className="px-3 py-3 text-center font-serif text-xl tracking-tight">
         Balloon <i>ride</i>
       </div>
-      <img
-        src={wide ? example.preview : example.image}
-        alt={wide ? `Balloon ride in ${example.title} style. ${pageCaptions.join(". ")}.` : ""}
-        width={wide ? 1440 : 480}
-        height={wide ? 810 : 720}
-        loading="lazy"
-        decoding="async"
-        className="h-auto w-full"
-      />
-      <div
-        aria-hidden="true"
-        className={`grid gap-2 px-3 py-3 text-center text-xs leading-normal [font-family:'Segoe_Print','Bradley_Hand','Comic_Sans_MS',cursive] ${wide ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-2"}`}
-      >
-        {pageCaptions.map((caption) => (
-          <span key={caption}>
-            {caption}
-          </span>
-        ))}
+      <div className={`grid ${wide ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-2"}`}>
+        {pageItems.map(({ heading, caption }, index) => {
+          const row = Math.floor(index / 2);
+          const x = wide ? -index * 360 : -(index % 2) * 240;
+          const y = wide ? -80 : -row * 360;
+          const viewBox = wide ? "0 0 360 640" : "0 0 240 360";
+          return (
+            <figure
+              key={heading}
+              className="flex min-w-0 flex-col items-center bg-white text-center"
+            >
+              <h3 className="px-1 py-2 text-xs leading-tight font-normal">{heading}</h3>
+              <svg
+                viewBox={viewBox}
+                role={wide ? "img" : undefined}
+                aria-label={wide ? `${heading}. ${caption}` : undefined}
+                aria-hidden={!wide}
+                className="h-auto w-full"
+              >
+                <image
+                  href={wide ? example.preview : example.image}
+                  x={x}
+                  y={y}
+                  width={wide ? 1440 : 480}
+                  height={wide ? 810 : 720}
+                />
+              </svg>
+              <figcaption className="px-1 py-2 text-xs leading-tight [font-family:'Segoe_Print','Bradley_Hand','Comic_Sans_MS',cursive]">
+                {caption}
+              </figcaption>
+            </figure>
+          );
+        })}
       </div>
     </div>
   );
@@ -119,9 +136,9 @@ export default function IllustratedPages({ style }: { style: string | null }) {
     <section>
       <h2 id="illustrated-pages">Illustrated Page examples</h2>
       <p>
-        Compare the same balloon ride in six styles. Each page pairs a serif title with handwritten
-        captions in reading order on plain backgrounds, separate from the artwork. Choose a style
-        to copy its prompt. For a single illustration, see{" "}
+        Compare the same balloon ride in six styles. Each scene is one item: its heading sits above
+        its illustration and its caption below. Choose a style to copy its prompt. For a single
+        illustration, see{" "}
         <a href="?topic=chief-os-image-prompt#instructions">Image prompts</a>.
       </p>
       <nav
@@ -149,7 +166,7 @@ export default function IllustratedPages({ style }: { style: string | null }) {
         <div key={selected.id} className="mt-6">
           <CopyBlock
             heading={{ id: "page-example", title: selected.title }}
-            text={`${command} Compose one page prompt in ${selected.title} style. Title it “Balloon ride” with only “ride” italic. ${selected.scenes} Use these exact handwritten captions in order: ${pageCaptions.map((caption) => `“${caption}”`).join(", ")}. Keep the artwork itself text-free. No other words or numbers.`}
+            text={`${command} Compose one page prompt in ${selected.title} style. Title it “Balloon ride” with only “ride” italic. ${selected.scenes} Treat each scene as its own image item. In order, place this exact heading directly above each scene and its matching caption directly below: ${pageItems.map(({ heading, caption }) => `heading “${heading}”; caption “${caption}”`).join("; ")}. Keep all text on clear, plain light background within its item, outside the artwork. No other words or numbers.`}
           />
           <a
             href="#skill-content"

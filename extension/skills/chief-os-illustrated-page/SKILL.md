@@ -36,9 +36,11 @@ For pages with text, include only the roles used:
 ```
 Render only approved fields, verbatim once per occurrence. New wording uses sentence case.
 
-Reserve a separate, sufficiently large plain light background area for every text field before placing artwork. Keep all text horizontal and entirely outside every illustration, sketch, shape, shadow and decorative mark; never overlay text on artwork or patterned, textured or busy backgrounds. Keep the entire text area clear, including padding around each line. If needed, rearrange or remove optional artwork to preserve this separation and legibility.
+Keep each scene and its text together as one image item: place its heading directly above its illustration and its caption directly below. An annotation belongs beside that same scene; keep it on plain light background and use a short leader to point to its exact detail. Never move item text to a shared page-wide heading, footer, legend or separate text block. A page title may sit above all items.
 
-Leave 3 units below full-width titles and above and below section labels. Share adjacent gaps. Place captions beside or below their scene, 1 unit away, half between fields. A summary note may sit in the margin with a short leader to its own detail. Keep leaders clear of text and text-free artwork.
+Keep text horizontal, readable and entirely outside illustrations, sketches, shapes, shadows and decorative marks. Reserve clear, plain light background within each item's own area for its heading, caption and annotations. Do not place text over artwork or patterned, textured or busy backgrounds. Keep padding around every line; if space is tight, rearrange or remove optional details rather than crowding or separating the text from its scene.
+
+Leave 3 units below a page title and 1 unit between each heading, illustration, caption and annotation. Keep leaders clear of text and unrelated artwork.
 
 Installed fonts, points scaled uniformly. Serif: Segoe Serif Display or Georgia. Default: regular Segoe UI Variable Display, Segoe UI or Arial, #1A1A1A, single spacing, zero tracking. No bold or all caps.
 
@@ -50,7 +52,7 @@ Notes: 12, #3F3F3F, spacing 1.15. Markers 11 and diagram labels/legends 10: #6B6
 
 ## Return
 
-**Composition:** insert text and scene prompts verbatim in group order. Check placeholders and counts for items, sketches and shapes. Reserve plain text areas for wrapped text, then fit art around them without overlap. Remove optional shapes, then optional sketches. Report overflow rather than shrinking type, dropping content or placing text over artwork.
+**Composition:** compose each item as one group in reading order: heading, illustration and caption, with any annotation beside its own scene and a leader to its target. Keep the item's text on reserved plain light background next to its artwork; do not detach it into a page-wide text area or overlay it on the art. Check placeholders and counts for items, sketches and shapes. Remove optional shapes, then optional sketches. Report overflow rather than shrinking type, dropping content or separating text from its item.
 
 Return one complete prompt. Never generate images or write files.
 
