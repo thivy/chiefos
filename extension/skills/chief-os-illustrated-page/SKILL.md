@@ -5,55 +5,52 @@ description: "Compose one image prompt for illustrated sequences, task grids or 
 
 # ChiefOS Illustrated Page
 
-Choose one `chief-os-image-prompt` style (default Everyday Doodle). Unknown: list styles and stop.
-
-Reuse fresh prompts supplied for this page. Otherwise call once per item in order with style, context, exclusions and the scene's action, change or relationship. Vary focus, not identity.
-
-Pass an empty artwork whitelist unless user and style allow annotations; then supply exact labels, targets and page typography. Text-free: no lettering or imitation writing. Report mandatory text conflicts and stop.
-
 ## Compose
 
-For multi-item images, this skill owns the shared page composition. The caller supplies the page title, section labels and order, ordered item prompts, approved captions, and any page-specific layout constraints. Use those inputs to return one complete image prompt; do not ask the caller to provide or maintain a separate shared composition template.
+Use one style (default Everyday Doodle). If unknown, list options and stop.
 
-Unless the caller specifies otherwise:
+Reuse this page's supplied prompts. For each missing scene prompt, call `chief-os-image-prompt` once in order with style, context, exclusions and the action, change or relationship. Keep identities consistent.
 
-- Use a free-flowing illustrated journal composition, not a grid, dashboard, set of cards or panels. Guide the eye through items in source order using staggered placements, varied vignette silhouettes and generous, irregular whitespace.
-- Keep each illustration and its captions together as a distinct, readable cluster. Do not overlap lettering or make an item's association ambiguous. Keep peer items comparably prominent without forcing identical footprints.
-- Place captions beside or below their own scenes, following open space instead of a repeated caption baseline. An approved summary note may become a marginal callout once, with a short leader to a relevant detail in that item's scene; do not repeat or add wording.
-- Keep leaders clear of text and other items. Never connect unrelated items or imply dependencies. Keep lettering horizontal, legible and outside the artwork; text-free styles also keep annotation marks outside the art.
-- Preserve all caller-specified order, labels, wording, grouping and layout constraints. Skip empty sections unless the caller explicitly requires them. Do not invent text or content.
+Default to an empty artwork whitelist. If user and style permit annotations, pass exact labels, targets and page typography. Text-free pages: no lettering or imitation writing. Report conflicts and stop.
 
 ## Shared page block
 
-**Page:** style, layout, order (default left to right, then down), section rules. Skip empty sections. Insert:
+**Page:** use only supplied content. Specify style, layout, order and section rules. Honour caller constraints over layout defaults. Skip empty sections unless required.
+
+For each scene, name and place five distinct miniature sketches and three smaller shapes based on its parts and patterns. Count existing details first. Use fewer to respect style, exclusions and available space. Details share the scene's caption and require no extra calls.
+
+Include applicable directions:
 
 ```
-Clean magazine cover. Match background, palette, lighting and detail. Balance illustrations without panels, dividers or badges.
+Clean magazine cover. Stagger equally prominent scenes left to right, then down. Vary silhouettes without panels, dividers or badges. Match background, palette, lighting and detail.
 
-Unit: 2% of the shorter edge. Clear margins: 3 units all round. Leave 2 between items and 3 between groups. Measure visible edges including shadows. Keep gaps even; widen only for staggering or explicit instructions.
+Nest sketches inside forms. Scatter others along contours at quarter scale with lighter marks. Tuck shapes into bends. Vary the split by subject. Keep actions and lettering clear.
+
+Unit: 2% of the shorter edge. Equal margins: 3 units. Leave 2 between items and 3 between groups. Measure from outer edges, including details, captions and shadows.
 ```
 
 ### Typography
 
-Only with text. Include applicable roles from `chief-os-powerpoint/references/design-system.md`:
+For pages with text, include only the roles used:
 
 ```
-Render only approved fields, verbatim once per occurrence. New text in sentence case. Keep lettering on light space clear of art and leaders.
+Render only approved fields, verbatim once per occurrence. Keep text horizontal on clear, light space outside the artwork. New wording uses sentence case.
 
-Leave 3 units below full-width titles and above and below section labels. Share adjacent gaps. Align captions beside or below their art, 1 unit away, half between fields.
+Leave 3 units below full-width titles and above and below section labels. Share adjacent gaps. Place captions beside or below their scene, 1 unit away, half between fields. A summary note may sit in the margin with a short leader to its own detail. Keep leaders clear of text and text-free artwork.
 
-Installed fonts, points scaled uniformly. Serif: Segoe Serif Display or Georgia. Default: regular Segoe UI Variable Display, Segoe UI or Arial, #1A1A1A, single spacing, zero tracking. No handwriting, bold or all caps.
+Installed fonts, points scaled uniformly. Serif: Segoe Serif Display or Georgia. Default: regular Segoe UI Variable Display, Segoe UI or Arial, #1A1A1A, single spacing, zero tracking. No bold or all caps.
 
-Title/date/meeting: 36 serif (hero 44), tracking -1, italicise only the takeaway.
-Section labels: 15 serif italic. Item headings: 14. Display labels/captions: 12.
+Title/date/meeting: 20 serif, tracking -1, italicise only the takeaway.
+Section labels: 15 serif italic. Item headings: 14.
+Display labels/captions: 12 pt regular Segoe Print (fallback Bradley Hand or Comic Sans MS). Keep handwriting legible.
 Notes: 12, #3F3F3F, spacing 1.15. Markers 11 and diagram labels/legends 10: #6B6B6B.
 ```
 
 ## Return
 
-**Composition:** insert text and prompts verbatim in group order. Check counts and placeholders. Fit art around wrapped text and gaps; report overflow rather than shrinking text or dropping items.
+**Composition:** insert text and scene prompts verbatim in group order. Check placeholders and counts for items, sketches and shapes. Fit art around wrapped text. Remove optional shapes, then optional sketches. Report overflow rather than shrinking type or dropping content.
 
-Never generate images or files.
+Return one complete prompt. Never generate images or write files.
 
-- User: one Markdown prompt, style and settings per `chief-os-design` Voice.
-- Skill: return one complete prompt, style and total item calls internally only. Caller sends only the prompt to the image generator, verifies a fresh nonempty image at the required destination and reports failures.
+- User: Markdown prompt, style and settings in plain language.
+- Skill: prompt, style and total item calls, internally only. The caller sends only the prompt to the generator, verifies a fresh nonempty image at the destination and reports failures.

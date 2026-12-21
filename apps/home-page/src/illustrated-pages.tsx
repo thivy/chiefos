@@ -3,11 +3,13 @@ import storybook from "./assets/illustrated-pages/mid-century-storybook-gouache.
 import anime from "./assets/illustrated-pages/nostalgic-anime-background-art.avif";
 import inventor from "./assets/illustrated-pages/retro-futurist-inventor-sketch.avif";
 import collage from "./assets/illustrated-pages/spectrum-grain-collage.avif";
+import blueprint from "./assets/illustrated-pages/technical-blueprint-pen-and-wash.avif";
 import wideDoodle from "./assets/illustrated-pages/wide/everyday-doodle.avif";
 import wideStorybook from "./assets/illustrated-pages/wide/mid-century-storybook-gouache.avif";
 import wideAnime from "./assets/illustrated-pages/wide/nostalgic-anime-background-art.avif";
 import wideInventor from "./assets/illustrated-pages/wide/retro-futurist-inventor-sketch.avif";
 import wideCollage from "./assets/illustrated-pages/wide/spectrum-grain-collage.avif";
+import wideBlueprint from "./assets/illustrated-pages/wide/technical-blueprint-pen-and-wash.avif";
 import { CopyBlock } from "./components/copy-block";
 import { CircleCheckIcon } from "./components/icons";
 import { SKILLS } from "./features/landing/skills-flow/skills";
@@ -19,7 +21,7 @@ const pageExamples = [
     image: doodle,
     preview: wideDoodle,
     scenes:
-      "Follow a tiny ink pilot in a teal shirt as she holds a striped windsock, packs an apple in a wicker basket, lifts off beneath a real orange and floats over ink hills in the same fruit balloon.",
+      "Follow a tiny ink pilot in a teal shirt as she holds a striped windsock, packs an apple in a wicker basket, lifts off beneath a real orange and floats over ink hills in the same fruit balloon. Tuck a knot and ribbon under the windsock, a weave study beside the basket and a citrus slice beneath the orange.",
   },
   {
     id: "mid-century-storybook-gouache",
@@ -27,7 +29,7 @@ const pageExamples = [
     image: storybook,
     preview: wideStorybook,
     scenes:
-      "Follow a plum owl in a lime scarf as it checks an orange windsock, packs an apple in a yellow basket, lifts off in a tangerine and sky-blue hot-air balloon and flies over teal hills.",
+      "Follow a plum owl in a lime scarf as it checks an orange windsock, packs an apple in a yellow basket, lifts off in a tangerine and sky-blue hot-air balloon and flies over teal hills. Scatter leaves in the breeze, nest sandwiches beneath the handle and echo the balloon’s bunting in tiny triangles.",
   },
   {
     id: "nostalgic-anime-background-art",
@@ -35,7 +37,7 @@ const pageExamples = [
     image: anime,
     preview: wideAnime,
     scenes:
-      "Show a windsock on a mossy wall, a picnic basket among wildflowers, a red, cream and cobalt hot-air balloon rising from a meadow and the same balloon above a village in the hills.",
+      "Show a windsock on a mossy wall, a picnic basket among wildflowers, a red, cream and cobalt hot-air balloon rising from a meadow and the same balloon above a village in the hills. Tuck flower studies beside the wall and basket, a coil of rope in the grass and a bridge between the hills.",
   },
   {
     id: "retro-futurist-inventor-sketch",
@@ -43,7 +45,7 @@ const pageExamples = [
     image: inventor,
     preview: wideInventor,
     scenes:
-      "Sketch a windsock on a geared mast, a picnic hamper with mechanical hinges, an orange and olive hot-air balloon lifting a propeller-driven scooter and the same craft over teal hills.",
+      "Sketch a windsock on a geared mast, a picnic hamper with mechanical hinges, an orange and olive hot-air balloon lifting a propeller-driven scooter and the same craft over teal hills. Fit small studies of gears, springs and a propeller into the curves of the inventions. Trace moving parts with pencil arcs.",
   },
   {
     id: "spectrum-grain-collage",
@@ -51,7 +53,15 @@ const pageExamples = [
     image: collage,
     preview: wideCollage,
     scenes:
-      "Arrange grainy monochrome cutouts of a striped windsock, a full picnic hamper, a striped hot-air balloon lifting off the grass and the same balloon above mountain ridges. Add violet, orange and lime accents.",
+      "Arrange grainy monochrome cutouts of a striped windsock, a full picnic hamper, a striped hot-air balloon lifting off the grass and the same balloon above mountain ridges. Layer violet discs and orange suns behind the cutouts. Nest a ribbon, an apple slice, a mooring line and cloud scraps in the gaps. Trail lime squares from the edges.",
+  },
+  {
+    id: "technical-blueprint-pen-and-wash",
+    title: "Technical Blueprint Pen-and-Wash",
+    image: blueprint,
+    preview: wideBlueprint,
+    scenes:
+      "Draw four cutaways on white drafting paper: the swivel inside a striped windsock mast, the insulated tray in a picnic hamper, the load tapes above a balloon’s burner and the crown vent of the same balloon over contour hills. Tuck small studies of bearings, hinges, coils and pulleys beside the matching parts. Leave at least 60% as black linework. Brush cobalt and tomato red over selected panels. Omit dimensions and part labels.",
   },
 ];
 
@@ -64,8 +74,19 @@ function BalloonPage({
   example: (typeof pageExamples)[number];
   wide?: boolean;
 }) {
-  const columns = wide ? [127, 353] : [60, 180];
-  const rows = wide ? [146, 261] : [186, 345];
+  const positions = wide
+    ? [
+        [71, 185],
+        [183, 247],
+        [297, 190],
+        [409, 248],
+      ]
+    : [
+        [156, 102],
+        [77, 161],
+        [145, 230],
+        [91, 310],
+      ];
   return (
     <div
       className={
@@ -90,21 +111,21 @@ function BalloonPage({
         className="absolute inset-0 w-full"
         textAnchor="middle"
         fill="#1A1A1A"
-        fontFamily="Segoe UI Variable Display, Segoe UI, Arial, sans-serif"
+        fontFamily="Segoe Print, Bradley Hand, Comic Sans MS, cursive"
         fontWeight="400"
         fontSize="12"
       >
         <text
           x="50%"
-          y="34"
+          y={wide ? 36 : 34}
           fontFamily="Segoe Serif Display, Georgia, serif"
-          fontSize="36"
+          fontSize="20"
           letterSpacing="-1"
         >
           Balloon <tspan fontStyle="italic">ride</tspan>
         </text>
         {pageCaptions.map((caption, index) => (
-          <text key={caption} x={columns[index % 2]} y={rows[index < 2 ? 0 : 1]}>
+          <text key={caption} x={positions[index][0]} y={positions[index][1]}>
             {caption}
           </text>
         ))}
@@ -120,11 +141,8 @@ export default function IllustratedPages({ style }: { style: string | null }) {
     <section>
       <h2 id="illustrated-pages">Illustrated Page examples</h2>
       <p>
-        One page, four scenes. The artwork changes, but the type follows the{" "}
-        <a href="?topic=chief-os-powerpoint&reference=design-system.md#typography">
-          PowerPoint Design System
-        </a>
-        . Choose a style to copy its balloon ride example. For a single illustration, see{" "}
+        Compare the same balloon ride in six styles. Each page pairs a serif title with handwritten
+        captions. Choose a style to copy its prompt. For a single illustration, see{" "}
         <a href="?topic=chief-os-image-prompt#instructions">Image prompts</a>.
       </p>
       <nav
@@ -152,7 +170,7 @@ export default function IllustratedPages({ style }: { style: string | null }) {
         <div key={selected.id} className="mt-6">
           <CopyBlock
             heading={{ id: "page-example", title: selected.title }}
-            text={`${command} Compose one page prompt in ${selected.title} style. Follow the PowerPoint Design System typography: title it “Balloon ride” in Segoe Serif Display (Georgia fallback), with only “ride” italic. Arrange four scenes in two rows, left to right, with clear space and no dividing lines. ${selected.scenes} Set these exact captions in regular Segoe UI Variable Display (Segoe UI, then Arial fallback) below the matching scenes: ${pageCaptions.map((caption) => `“${caption}”`).join(", ")}. Keep the artwork itself text-free. No other words or numbers.`}
+            text={`${command} Compose one page prompt in ${selected.title} style. Title it “Balloon ride” with only “ride” italic. ${selected.scenes} Use these exact handwritten captions in order: ${pageCaptions.map((caption) => `“${caption}”`).join(", ")}. Keep the artwork itself text-free. No other words or numbers.`}
           />
           <a
             href="#skill-content"

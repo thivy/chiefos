@@ -19,6 +19,6 @@ Choose a treatment per subject. Repeat favourites across related items. Mix trea
 - **Green silhouette:** leave eyes or markings white within solid green. Use apricot sparingly.
 - **Folded planes:** draw boxy forms in three-quarter view with a white front, green side and apricot top or trim.
 
-Specify five distinct miniature sketches per item, sharing its caption. Nest some inside the form, like bottles in a vending machine. Tuck others into nearby gaps at quarter scale, like a dipping bowl beside noodles. Vary the split by subject. Motion ticks and curls do not count.
+Specify at least three to five distinct sketches per item that is surrounding the main drawing and sharing its caption. Nest them inside the form where possible and tuck others into nearby gaps at quarter scale. Vary the split by subject.
 
 Tuck [KEY] and [CAPTIONS] into the nearest white space beside or below each drawing. Use one rounded green font at the same size throughout. Titles may be bold; captions stay regular. Keep all text intact.

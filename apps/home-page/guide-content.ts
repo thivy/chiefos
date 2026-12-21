@@ -68,14 +68,10 @@ const guides: Record<SkillId, Guide> = {
   "illustrated-page": {
     title: "Plan an illustrated page",
     description:
-      "Arrange several scenes in one prompt for an image generator. Choose a style, set the reading order and supply the exact text, or ask for a page without text.",
-    dependencies: [
-      { skill: "image-prompt", purpose: "Provides the style and prompts for individual scenes." },
-      { skill: "powerpoint", purpose: "Provides the typography rules for page text." },
-      { skill: "design", purpose: "Guides how ChiefOS explains the page prompt and settings." },
-    ],
+      "Combine related scenes in one image prompt. Choose a style and reading order. Small sketches fit around the main drawings, leaving room for handwritten captions. Supply the exact wording or ask for a page without text.",
+    dependencies: [{ skill: "image-prompt", purpose: "Writes prompts for scenes that need one." }],
     example:
-      "Show a balloon ride in four scenes in Mid-Century Storybook Gouache. Follow the same plum owl in a lime scarf throughout. Caption the scenes “Check the wind”, “Pack a picnic”, “Lift off” and “Fly over hills”. No other text.",
+      "Show a balloon ride in four staggered scenes in Mid-Century Storybook Gouache. Follow the same plum owl in a lime scarf throughout. Nest leaves, picnic details and tiny pennants around the owl. Handwrite the captions “Check the wind”, “Pack a picnic”, “Lift off” and “Fly over hills”. No other text.",
   },
   motion: {
     title: "Choose how things move",
