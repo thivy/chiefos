@@ -68,10 +68,10 @@ const guides: Record<SkillId, Guide> = {
   "illustrated-page": {
     title: "Plan an illustrated page",
     description:
-      "Combine related scenes in one image prompt. Choose a style and reading order. Small sketches fit around the main drawings, leaving room for handwritten captions. Supply the exact wording or ask for a page without text.",
+      "Combine related scenes in one image prompt. Choose a style and reading order. Keep each scene's heading, illustration and caption together as one item on the page. Supply exact wording or ask for a page without text.",
     dependencies: [{ skill: "image-prompt", purpose: "Writes prompts for scenes that need one." }],
     example:
-      "Show a balloon ride in four staggered scenes in Mid-Century Storybook Gouache. Follow the same plum owl in a lime scarf throughout. Nest leaves, picnic details and tiny pennants around the owl. Handwrite the captions “Check the wind”, “Pack a picnic”, “Lift off” and “Fly over hills”. No other text.",
+      "Show a balloon ride in four scenes in Mid-Century Storybook Gouache. Follow the same plum owl in a lime scarf throughout. Nest leaves and picnic details around the scenes. Group each exact heading directly above its scene and matching caption directly below on clear, plain paper: “Check the wind” / “A breeze catches the windsock.”; “Pack a picnic” / “An apple rests in the basket.”; “Lift off” / “The balloon lifts off.”; “Fly over hills” / “The balloon crosses the hills.” Keep text outside the artwork. No other words.",
   },
   motion: {
     title: "Choose how things move",
