@@ -67,7 +67,7 @@ const pageExamples = [
 
 const pageItems = [
   { heading: "Check the wind", caption: "A breeze catches the windsock." },
-  { heading: "Pack a picnic", caption: "An apple rests in the basket." },
+  { heading: "Pack a picnic", caption: "An apple is ready for the picnic." },
   { heading: "Lift off", caption: "The balloon lifts off." },
   { heading: "Fly over hills", caption: "The balloon crosses the hills." },
 ];
@@ -140,6 +140,10 @@ export default function IllustratedPages({ style }: { style: string | null }) {
         its illustration and its caption below. Choose a style to copy its prompt. For a single
         illustration, see{" "}
         <a href="?topic=chief-os-image-prompt#instructions">Image prompts</a>.
+      </p>
+      <p>
+        You can specify how many miniature sketches or shapes to include in a scene, or leave the
+        counts open.
       </p>
       <nav
         className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-3"

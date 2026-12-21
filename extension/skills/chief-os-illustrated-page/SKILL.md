@@ -17,13 +17,11 @@ Default to an empty artwork whitelist. If user and style permit annotations, pas
 
 **Page:** use only supplied content. Specify style, layout, order and section rules. Honour caller constraints over layout defaults. Skip empty sections unless required.
 
-For each scene, name and place five distinct miniature sketches and three smaller shapes based on its parts and patterns. Count existing details first. Use fewer to respect style, exclusions and available space. Details share the scene's caption and require no extra calls.
+When adding miniature sketches or smaller shapes based on a scene's parts and patterns, honour any counts the caller specifies; otherwise, leave the count open. Count existing details first. Respect style, exclusions and available space. Details share the scene's caption and require no extra calls.
 
 Include applicable directions:
 
 ```
-Clean magazine cover. Stagger equally prominent scenes left to right, then down. Vary silhouettes without panels, dividers or badges. Match background, palette, lighting and detail.
-
 Nest sketches inside forms. Scatter others along contours at quarter scale with lighter marks. Tuck shapes into bends. Vary the split by subject. Keep actions and lettering clear.
 
 Unit: 2% of the shorter edge. Equal margins: 3 units. Leave 2 between items and 3 between groups. Measure from outer edges, including details, captions and shadows.
@@ -52,7 +50,7 @@ Notes: 12, #3F3F3F, spacing 1.15. Markers 11 and diagram labels/legends 10: #6B6
 
 ## Return
 
-**Composition:** compose each item as one group in reading order: heading, illustration and caption, with any annotation beside its own scene and a leader to its target. Keep the item's text on reserved plain light background next to its artwork; do not detach it into a page-wide text area or overlay it on the art. Check placeholders and counts for items, sketches and shapes. Remove optional shapes, then optional sketches. Report overflow rather than shrinking type, dropping content or separating text from its item.
+**Composition:** compose each item as one group in reading order: heading, illustration and caption, with any annotation beside its own scene and a leader to its target. Keep the item's text on reserved plain light background next to its artwork; do not detach it into a page-wide text area or overlay it on the art. Check placeholders and any specified counts for items, sketches and shapes. Remove optional shapes, then optional sketches. Report overflow rather than shrinking type, dropping required content or separating text from its item.
 
 Return one complete prompt. Never generate images or write files.
 
