@@ -4,12 +4,6 @@ import anime from "./assets/illustrated-pages/nostalgic-anime-background-art.avi
 import inventor from "./assets/illustrated-pages/retro-futurist-inventor-sketch.avif";
 import collage from "./assets/illustrated-pages/spectrum-grain-collage.avif";
 import blueprint from "./assets/illustrated-pages/technical-blueprint-pen-and-wash.avif";
-import wideDoodle from "./assets/illustrated-pages/wide/everyday-doodle.avif";
-import wideStorybook from "./assets/illustrated-pages/wide/mid-century-storybook-gouache.avif";
-import wideAnime from "./assets/illustrated-pages/wide/nostalgic-anime-background-art.avif";
-import wideInventor from "./assets/illustrated-pages/wide/retro-futurist-inventor-sketch.avif";
-import wideCollage from "./assets/illustrated-pages/wide/spectrum-grain-collage.avif";
-import wideBlueprint from "./assets/illustrated-pages/wide/technical-blueprint-pen-and-wash.avif";
 import { CopyBlock } from "./components/copy-block";
 import { CircleCheckIcon } from "./components/icons";
 import { SKILLS } from "./features/landing/skills-flow/skills";
@@ -18,116 +12,94 @@ const pageExamples = [
   {
     id: "everyday-doodle",
     title: "Everyday Doodle",
+    subject: "Morning tasks",
     image: doodle,
-    preview: wideDoodle,
+    alt: "A tiny ink figure opens an envelope, pins a calendar, clips papers and ticks off a task with an oversized pencil.",
     scenes:
-      "Follow a tiny ink pilot in a teal shirt as she holds a striped windsock, packs an apple in a wicker basket, lifts off beneath a real orange and floats over ink hills in the same fruit balloon. Tuck a knot and ribbon under the windsock, a weave study beside the basket and a citrus slice beneath the orange.",
+      "On white paper, draw a tiny ink figure in a teal shirt working with real stationery: a yellow envelope, a red pin and calendar, a blue binder clip and a giant pencil. Tuck a paper plane, clock, paper clip and pencil shaving into the gaps.",
+    items: [
+      ["Open the mail", "Pull the letter from the envelope."],
+      ["Save the date", "Pin the meeting on the calendar."],
+      ["Sort the papers", "Clip the reports into one stack."],
+      ["Mark it done", "Tick off the last task."],
+    ],
   },
   {
     id: "mid-century-storybook-gouache",
     title: "Mid-Century Storybook Gouache",
+    subject: "Balloon ride",
     image: storybook,
-    preview: wideStorybook,
+    alt: "A plum owl checks the wind, packs an apple and floats over teal hills in a striped balloon.",
     scenes:
-      "Follow a plum owl in a lime scarf as it checks an orange windsock, packs an apple in a yellow basket, lifts off in a tangerine and sky-blue hot-air balloon and flies over teal hills. Scatter leaves in the breeze, nest sandwiches beneath the handle and echo the balloon’s bunting in tiny triangles.",
+      "On cream paper, follow a plum owl in a lime scarf from a striped windsock to a yellow picnic basket, then into a tangerine and sky-blue balloon above teal hills. Sketch leaves on the breeze, an apple slice and tiny triangles of bunting.",
+    items: [
+      ["Check the wind", "Leaves flutter past the windsock."],
+      ["Pack a picnic", "The owl packs a red apple."],
+      ["Lift off", "The basket clears the grass."],
+      ["Drift away", "The balloon floats over rolling hills."],
+    ],
   },
   {
     id: "nostalgic-anime-background-art",
     title: "Nostalgic Anime Background Art",
+    subject: "The coast by rail",
     image: anime,
-    preview: wideAnime,
+    alt: "A coastal journey from a flower-covered station across a stone viaduct, down garden steps and out to a lighthouse.",
     scenes:
-      "Show a windsock on a mossy wall, a picnic basket among wildflowers, a red, cream and cobalt hot-air balloon rising from a meadow and the same balloon above a village in the hills. Tuck flower studies beside the wall and basket, a coil of rope in the grass and a bridge between the hills.",
+      "On warm off-white paper, paint a red and cream train arriving at a sunny platform and crossing a stone bridge. Follow hydrangea-lined steps down to a lighthouse at sunset. Nest small sketches of flowers, petals and gulls between the scenes.",
+    items: [
+      ["At the station", "The train pulls into the sunshine."],
+      ["Across the bay", "Waves break beneath the stone arches."],
+      ["Down the steps", "Hydrangeas frame a blue gate."],
+      ["Last light", "The lighthouse glows at sunset."],
+    ],
   },
   {
     id: "retro-futurist-inventor-sketch",
     title: "Retro-Futurist Inventor Sketch",
+    subject: "Greenhouse on wheels",
     image: inventor,
-    preview: wideInventor,
+    alt: "An orange cart gains a hinged glass dome and a watering arm as a seedling grows into a fruiting tomato plant.",
     scenes:
-      "Sketch a windsock on a geared mast, a picnic hamper with mechanical hinges, an orange and olive hot-air balloon lifting a propeller-driven scooter and the same craft over teal hills. Fit small studies of gears, springs and a propeller into the curves of the inventions. Trace moving parts with pencil arcs.",
+      "On ivory paper, develop an orange garden cart from a sprung seed tray into a mobile greenhouse. Show the glass lid opening, a jointed watering arm tipping and ripe tomatoes under the dome. Sketch the spring, hinge, spout and leaf beside their parts.",
+    items: [
+      ["Soft suspension", "Springs cushion the young seedling."],
+      ["Hinged dome", "The lid opens for fresh air."],
+      ["Watering arm", "A pivot tips the watering can."],
+      ["Rolling harvest", "Ripe tomatoes travel under glass."],
+    ],
   },
   {
     id: "spectrum-grain-collage",
     title: "Spectrum Grain Collage",
+    subject: "Festival planning recap",
     image: collage,
-    preview: wideCollage,
+    alt: "A stage, microphone, megaphone and ticket punch illustrate the festival team's decisions and next steps.",
     scenes:
-      "Arrange grainy monochrome cutouts of a striped windsock, a full picnic hamper, a striped hot-air balloon lifting off the grass and the same balloon above mountain ridges. Layer violet discs and orange suns behind the cutouts. Nest a ribbon, an apple slice, a mooring line and cloud scraps in the gaps. Trail lime squares from the edges.",
+      "Recap a festival planning meeting on cream paper. Layer grainy cutouts of an outdoor stage, a chrome microphone, a megaphone and a ticket punch over violet and orange shapes. Tuck a cable, stars and paper dots into the gaps.",
+    items: [
+      ["Venue confirmed", "We booked the outdoor stage."],
+      ["Lineup agreed", "The headline act is confirmed."],
+      ["Publicity", "Mira will announce the lineup."],
+      ["Box office", "Ticket sales open on Friday."],
+    ],
   },
   {
     id: "technical-blueprint-pen-and-wash",
     title: "Technical Blueprint Pen-and-Wash",
+    subject: "Inside a film camera",
     image: blueprint,
-    preview: wideBlueprint,
+    alt: "Pen-and-wash studies show the lens, aperture, shutter and film inside a mechanical camera.",
     scenes:
-      "Draw four cutaways on white drafting paper: the swivel inside a striped windsock mast, the insulated tray in a picnic hamper, the load tapes above a balloon’s burner and the crown vent of the same balloon over contour hills. Tuck small studies of bearings, hinges, coils and pulleys beside the matching parts. Leave at least 60% as black linework. Brush cobalt and tomato red over selected panels. Omit dimensions and part labels.",
+      "On white drafting paper, show how light reaches the film in a mechanical camera. Draw a lens cutaway, iris blades, shutter curtains and the open camera back. Add cobalt and tomato-red washes. Nest studies of a glass element, blade, spring and film loop beside the matching parts.",
+    items: [
+      ["Lens", "Glass elements focus the light."],
+      ["Aperture", "Overlapping blades control the opening."],
+      ["Shutter", "Moving curtains expose the film."],
+      ["Film", "The emulsion records the image."],
+    ],
   },
-];
-
-const pageItems = [
-  { heading: "Check the wind", caption: "A breeze catches the windsock." },
-  { heading: "Pack a picnic", caption: "An apple rests in the basket." },
-  { heading: "Lift off", caption: "The balloon lifts off." },
-  { heading: "Fly over hills", caption: "The balloon crosses the hills." },
-];
-
-function BalloonPage({
-  example,
-  wide = false,
-}: {
-  example: (typeof pageExamples)[number];
-  wide?: boolean;
-}) {
-  return (
-    <div
-      className={
-        wide
-          ? "mt-4 overflow-hidden rounded-[0.875rem] bg-white text-[#1A1A1A] ring-1 ring-foreground/10"
-          : "bg-white text-[#1A1A1A]"
-      }
-      aria-hidden={!wide}
-    >
-      <div className="px-3 py-3 text-center font-serif text-xl tracking-tight">
-        Balloon <i>ride</i>
-      </div>
-      <div className={`grid ${wide ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-2"}`}>
-        {pageItems.map(({ heading, caption }, index) => {
-          const row = Math.floor(index / 2);
-          const x = wide ? -index * 360 : -(index % 2) * 240;
-          const y = wide ? -80 : -row * 360;
-          const viewBox = wide ? "0 0 360 640" : "0 0 240 360";
-          return (
-            <figure
-              key={heading}
-              className="flex min-w-0 flex-col items-center bg-white text-center"
-            >
-              <h3 className="px-1 py-2 text-xs leading-tight font-normal">{heading}</h3>
-              <svg
-                viewBox={viewBox}
-                role={wide ? "img" : undefined}
-                aria-label={wide ? `${heading}. ${caption}` : undefined}
-                aria-hidden={!wide}
-                className="h-auto w-full"
-              >
-                <image
-                  href={wide ? example.preview : example.image}
-                  x={x}
-                  y={y}
-                  width={wide ? 1440 : 480}
-                  height={wide ? 810 : 720}
-                />
-              </svg>
-              <figcaption className="px-1 py-2 text-xs leading-tight [font-family:'Segoe_Print','Bradley_Hand','Comic_Sans_MS',cursive]">
-                {caption}
-              </figcaption>
-            </figure>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
+] as const;
 
 export default function IllustratedPages({ style }: { style: string | null }) {
   const selected = pageExamples.find(({ id }) => id === style);
@@ -136,28 +108,35 @@ export default function IllustratedPages({ style }: { style: string | null }) {
     <section>
       <h2 id="illustrated-pages">Illustrated Page examples</h2>
       <p>
-        Compare the same balloon ride in six styles. Each scene is one item: its heading sits above
-        its illustration and its caption below. Choose a style to copy its prompt. For a single
-        illustration, see{" "}
+        Choose a page to see the finished image and copy the request that describes it. The
+        drawings, titles and captions are all part of the image. For a single illustration, see{" "}
         <a href="?topic=chief-os-image-prompt#instructions">Image prompts</a>.
       </p>
-      <nav
-        className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-3"
-        aria-label="Illustrated Page examples"
-      >
+      <nav className="mt-5 grid gap-3 sm:grid-cols-2" aria-label="Illustrated Page examples">
         {pageExamples.map((example) => (
           <a
             key={example.id}
-            className="relative overflow-hidden rounded-xl border border-foreground/10 bg-card text-sm leading-[1.4] font-medium text-foreground hover:border-foreground/70 aria-[current]:border-foreground aria-[current]:bg-card-sage [&_img]:border-b [&_img]:border-foreground/10 [&>span]:block [&>span]:p-3"
+            className="relative flex flex-col overflow-hidden rounded-xl border border-foreground/10 bg-card text-sm leading-[1.4] font-medium text-foreground hover:border-foreground/70 aria-[current]:border-foreground aria-[current]:bg-card-sage"
             href={`?topic=${command.slice(1)}&style=${example.id}#page-example`}
             aria-current={selected?.id === example.id ? "page" : undefined}
           >
-            <BalloonPage example={example} />
-            <span>
+            <img
+              src={example.image}
+              alt=""
+              width={1254}
+              height={1254}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full"
+            />
+            <span className="border-t border-foreground/10 p-3">
               {selected?.id === example.id && (
                 <CircleCheckIcon aria-hidden="true" className="mr-1 inline size-4" />
               )}
-              {example.title}
+              {example.subject}
+              <span className="mt-1 block text-xs font-normal text-foreground/70">
+                {example.title}
+              </span>
             </span>
           </a>
         ))}
@@ -165,8 +144,8 @@ export default function IllustratedPages({ style }: { style: string | null }) {
       {selected && (
         <div key={selected.id} className="mt-6">
           <CopyBlock
-            heading={{ id: "page-example", title: selected.title }}
-            text={`${command} Compose one page prompt in ${selected.title} style. Title it “Balloon ride” with only “ride” italic. ${selected.scenes} Treat each scene as its own image item. In order, place this exact heading directly above each scene and its matching caption directly below: ${pageItems.map(({ heading, caption }) => `heading “${heading}”; caption “${caption}”`).join("; ")}. Keep all text on clear, plain light background within its item, outside the artwork. No other words or numbers.`}
+            heading={{ id: "page-example", title: selected.subject }}
+            text={`${command} Write one self-contained prompt for a single square image in ${selected.title} style. ${selected.scenes} Stagger the four drawings in two rows, reading left to right, then down. Keep every drawing fully visible on one continuous background. Print the text directly in the image using one medium-sized font. Under each drawing, set its title in bold and its caption in regular weight on the next line. Include only these pairs, in order, without quotation marks or separators:\n${selected.items.map(([heading, caption]) => `“${heading}” / “${caption}”`).join("\n")}`}
           />
           <a
             href="#skill-content"
@@ -174,7 +153,15 @@ export default function IllustratedPages({ style }: { style: string | null }) {
           >
             Read the page instructions
           </a>
-          <BalloonPage example={selected} wide />
+          <img
+            src={selected.image}
+            alt={selected.alt}
+            width={1254}
+            height={1254}
+            loading="lazy"
+            decoding="async"
+            className="mt-4 h-auto w-full rounded-[0.875rem] ring-1 ring-foreground/10"
+          />
         </div>
       )}
     </section>

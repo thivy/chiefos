@@ -68,10 +68,10 @@ const guides: Record<SkillId, Guide> = {
   "illustrated-page": {
     title: "Plan an illustrated page",
     description:
-      "Combine related scenes in one image prompt. Choose a style and reading order. Keep each scene's heading, illustration and caption together as one item on the page. Supply exact wording or ask for a page without text.",
-    dependencies: [{ skill: "image-prompt", purpose: "Writes prompts for scenes that need one." }],
+      "Describe a sequence, task list or meeting recap in reading order. Give each item a visual detail, a title and a caption of at least four words, excluding the title. ChiefOS returns one prompt. Paste it into an image generator to create a single page with the drawings and all the text in the image.",
+    dependencies: [],
     example:
-      "Show a balloon ride in four scenes in Mid-Century Storybook Gouache. Follow the same plum owl in a lime scarf throughout. Nest leaves and picnic details around the scenes. Group each exact heading directly above its scene and matching caption directly below on clear, plain paper: “Check the wind” / “A breeze catches the windsock.”; “Pack a picnic” / “An apple rests in the basket.”; “Lift off” / “The balloon lifts off.”; “Fly over hills” / “The balloon crosses the hills.” Keep text outside the artwork. No other words.",
+      "Write one prompt for a single square image of a plum owl in a lime scarf taking a balloon ride in Mid-Century Storybook Gouache. Stagger four drawings on one cream background. Add small sketches of leaves, an apple slice and bunting. Print these bold titles and regular captions in the image, each pair below its drawing in reading order: “Check the wind” / “Leaves flutter past the windsock.”; “Pack a picnic” / “The owl packs a red apple.”; “Lift off” / “The basket clears the grass.”; “Drift away” / “The balloon floats over rolling hills.”",
   },
   motion: {
     title: "Choose how things move",

@@ -16,7 +16,7 @@ Keep each guide’s `dependencies` in [guide-content.ts](guide-content.ts) in sy
 
 For each image style, match the Markdown filename with a portrait AVIF in `src/assets/image-prompts/`. Provide at least five distinct 16:9 examples in `wide/` and matching 192 × 108 AVIFs in `thumbnails/`. Name the first pair `<style>.avif`, then `<style>-2.avif`, `<style>-3.avif` and so on. List their alt text in the same order in `styleExamples` in [guide-content.ts](guide-content.ts). The carousel loads only the selected wide image and the small previews.
 
-Illustrated Page pairs each portrait in `src/assets/illustrated-pages/` with a 1440 × 810 example in its `wide/` folder. Keep the artwork text-free: [illustrated-pages.tsx](src/illustrated-pages.tsx) crops each scene into its own item, with a heading above and caption below on a plain background.
+Each [Illustrated Page example](src/illustrated-pages.tsx) uses one finished square AVIF in `src/assets/illustrated-pages/` for both the thumbnail and the full preview. Generate the entire page in one image, including the supporting sketches, bold titles and regular captions on a continuous background. Check the wording and order against the copyable prompt. Each caption needs at least four words, excluding the title. If the text is wrong, regenerate the page rather than adding text in HTML or SVG.
 
 ## UI state
 

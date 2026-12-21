@@ -58,8 +58,11 @@ You can ask for seven skills directly. The eighth, `chief-os-design`, supplies t
 | **chief-os-motion**           | "Add consistent animation to this page"          | One motion style for web pages and PowerPoint decks: the same effects, timings, and easing, with reduced motion respected                                                                        |
 | **chief-os-design**           | You never call it yourself                       | The shared look and voice that the others name: the house wording, the colour palette, and the card style                                                                                        |
 
-For one illustration, use `chief-os-image-prompt`. For a sequence or grid, use
-`chief-os-illustrated-page`. Briefings and visual minutes use both: one prompt per
+For one illustration, use `chief-os-image-prompt`. For a sequence, task list or recap,
+use `chief-os-illustrated-page`. Give each item a title and a caption of at least
+four words, excluding the title. Send the single prompt it returns to an image
+generator. The result is one image with the drawings, titles and captions on a
+continuous background. Briefings and visual minutes use both skills: one prompt per
 item, then one page prompt for the image generator.
 
 You can also ask for one part on its own, such as "triage my email" or "what is on my
