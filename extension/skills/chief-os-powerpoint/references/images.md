@@ -1,32 +1,22 @@
 # Slide Images
 
-Plan illustrations with the deck; generate during design. Use only `chief-os-image-prompt`. Never author, paraphrase, edit, batch or reuse prompts. Start each run fresh; don't reuse earlier images.
+Illustrate at most half the slides. One full-slide image (L05/L06), one quiet motif (L01/L02/L03/L22) or separate gallery frames (L07). Record purpose. Use native objects or supplied files for evidence, charts, tables, diagrams, data, logos, screenshots, portraits and real people/products/places.
 
-## Where to use one
+## Compose around the content
 
-- Required in L05 and L07 image regions; optional quiet motifs in L01, L02, L03, L22 only. Never L06: overlay text conflicts with detail; choose visual-led L05 instead.
-- Never illustrate charts, tables, diagrams, data, logos, screenshots, real people/products/places, quotation portraits or evidence (use the user's file).
-- Cover at most half the slides; one illustration per slide except galleries. Record why, e.g. `illustration of the bottleneck metaphor`.
+Reserve plain light space with padding for wrapped text, pills, callouts, charts and footer across builds. Fit subject, props and effects inside the largest free safe area, at least 5% from every edge. Reduce art, change layout or omit optional art.
 
-## Style
+Adapt these image percentages from top left:
 
-Choose one listed style (default `Everyday Doodle`); name it in every call and final report, never describe it yourself. Crop each image with its own background into its region; don't blend or recolour.
-
-## One call per image, in slide order
-
-Pass:
-
-- **Content:** one idea from the slide title and points; no added claims, numbers, names or facts.
-- **Text whitelist:** empty; keep slide text editable and separate.
-- **Style:** deck style name.
-- **Exclusions:** all objects and characters from every earlier deck call.
+- Left text: clear left 55%; tall subject x 60–92%, y 8–92%. Mirror for right text.
+- Top title: clear upper 35%; wide subject x 8–92%, y 40–92%. Reverse for bottom text. Keep cover art below the subtitle or in a free corner.
 
 ## Generate and place
 
-Set the output format in the image generator, not the prompt. Use the nearest common aspect ratio to the slide region, shared across each gallery.
+Call `chief-os-image-prompt` once per attempt in slide order. Pass one slide idea, one deck-wide style supporting text-free art (default Everyday Doodle), empty text whitelist, subject bounds, blank zones, continuous opaque canvas colour and previous objects/characters to exclude. No visible guides. Generate fresh art from the returned prompt; never author, edit, batch or reuse prompts.
 
-Generate from the returned prompt; verify non-empty output. Retry generation once on failure, then switch to a text-led layout and report if still unsuccessful. Keep working images outside the output folder. Place unstretched. Alt text explains subject and purpose without repeating the title. No independent animation: enter with transition or fade per `chief-os-motion`.
+Set opaque output and frame ratio in generator, not prompt. Fit proportionally without cropping, masking or stretching. Pad only with seamless matching background. Full-slide: 16:9 (1920 × 1080) at (0,0), 100% opaque behind editable objects, transition only. Store working images outside output.
 
 ## Check
 
-Match call and image counts. Verify one style, distinct objects and characters, no text, placeholders, invented facts, overlay text or safe-area violations.
+Verify nonempty output, final ratio, full opacity, no checkerboard or lettering, whole subject and blank reserved zones. Recheck visibility and contrast on rendered slide. Refit placement errors; otherwise retry once via fresh call specifying fault and revised bounds. If unsuccessful, report and switch to text-led layout. Count retries.

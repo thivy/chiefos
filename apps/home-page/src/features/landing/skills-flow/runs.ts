@@ -315,8 +315,8 @@ const RUNS: Record<EntryId, FlowRun> = {
           calls: 4,
         },
         title: "It asks for four picture prompts",
-        why: "A slide with a picture needs one illustration each. Pictures go on at most half the slides.",
-        how: "It asks the picture maker once for each picture, in slide order. The deck keeps one style, and each request lists what the earlier pictures show, so none repeat.",
+        why: "Each picture needs room for the whole subject and the slide text. Illustrations appear on at most half the slides.",
+        how: "It places the text first, then asks the picture maker for each illustration in slide order. Each request specifies where the subject fits and what to leave blank. The deck uses one style without repeating subjects.",
       },
       {
         event: {
@@ -333,7 +333,7 @@ const RUNS: Record<EntryId, FlowRun> = {
       {
         event: { type: "artifact_saved", skill: "powerpoint", artifact: "Q4 budget deck" },
         title: "It checks and saves the deck",
-        why: "No slide may ship with overlap, overflow, or a missing font.",
+        why: "Every subject must be fully visible, the text must fit, and all fonts must be available.",
         how: "It renders every slide as an image, inspects each one, fixes any fault, and checks again. Then it saves one PowerPoint file named after the deck title.",
       },
       {

@@ -46,14 +46,14 @@ const guides: Record<SkillId, Guide> = {
   powerpoint: {
     title: "Turn notes into slides",
     description:
-      "Attach your notes or a document and tell Cowork who will see the presentation. You get an editable PowerPoint file.",
+      "Attach your notes or a document and tell Cowork who will see the presentation. On illustrated slides, ChiefOS keeps the whole subject in view and leaves clear space for editable text and other slide elements.",
     dependencies: [
       { skill: "image-prompt", purpose: "Writes prompts when slides need illustrations." },
       { skill: "motion", purpose: "Sets slide transitions and animations." },
       { skill: "design", purpose: "Guides the colours and card styles." },
     ],
     example:
-      "Turn the attached notes into a short team update. Start with progress, then cover open questions and finish with next steps.",
+      "Turn the attached notes into a short team update. Start with progress, then cover open questions and finish with next steps. On the cover, place the illustration below the editable title on a solid background.",
   },
   "image-prompt": {
     title: "Describe an illustration",

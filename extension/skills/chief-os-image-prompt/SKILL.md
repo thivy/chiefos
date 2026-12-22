@@ -46,6 +46,7 @@ Design studies with readable annotations:
 ## Compose
 
 - Fill placeholders from the input. Include all scene and treatment rules.
+- For PowerPoint, include the supplied subject bounds, clear areas and opaque background in the prompt. These override conflicting style directions to centre, crop or fill the frame. Keep the subject whole and reserved areas blank. Never draw layout guides.
 - Preserve meaning, count and order. Use one coordinated vignette or study per item. Never invent facts or subjects.
 - Keep context and instructions non-rendering. An empty whitelist or no-text request forbids lettering, numbers and label leaders. If the style requires captions, report the conflict and stop. Never imitate writing or add filler digits.
 - If given a whitelist, render only those fields verbatim. Otherwise, add text only for required captions or short design-study labels based on visible features. Use numbers only for supplied values with their original units or exact counts of visible items.

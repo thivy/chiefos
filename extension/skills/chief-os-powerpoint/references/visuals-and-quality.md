@@ -1,51 +1,34 @@
 # Visuals, Accessibility, and Quality
 
-Use [design-system.md](design-system.md) tokens, type and components throughout. Dimensions and coordinates in inches, type and strokes in points.
-
-## Images
-
-Use one dominant image or structured gallery for evidence, context, scale or emotional relevance; never scatter thumbnails. Crop to cover without losing the subject; full bleed requires sufficient quality. Avoid text over detail; add a solid/translucent scrim if contrast requires. Illustrations only via `chief-os-image-prompt` per [images.md](images.md).
+Follow the [design system](design-system.md) and [image rules](images.md).
 
 ## Icons
 
-Use `Segoe Fluent Icons` as separate labelled objects or beside text, never inline. Sizes: labels 16–20, content 24–32, pillars 40–48, rarely 64. Inherit colour; one style and weight per slide. No decorative bullets, emoji or mixed sets. Verify installation before export; use approved SVG or simple shape if missing, never a missing glyph.
+Installed Segoe Fluent Icons beside text or separately labelled. Inherit colour, consistent style and weight. Labels 16–20, content 24–32, pillars 40–48, rarely 64. Fallback: approved SVG or shape. No emoji or decorative bullets.
 
 ## Charts, tables and diagrams
 
 ### Charts
 
-- Match question: bars compare categories, lines show time, scatter shows relationships. Pie/doughnut only for simple shares with ≤5 categories.
-- Highlight insight in `#1A1A1A`, positive `#9FF2B5` or caution `#FEA28C`; context `#C9CCC2` / `#DDDEDA`.
-- Direct Sans labels (10–12), units, period, consistent precision. Start bar axes at zero or disclose exceptions; label secondary axes.
-- No gauges, reflections, 3D, bevels, shadows or gradients.
+Bars compare (zero baseline or disclose exception), lines show time, scatter relationships, pie/doughnut shares only (≤5 categories). No gauges or reflections. Highlight in primary or strongest mint/warm; context border/stone. Direct 10–12 labels; include units, period, consistent precision and secondary axis labels.
 
 ### Tables
 
-- Transparent cells on sage paper; horizontal top/bottom rules only (0.50 `#C9CCC2`). No vertical borders or zebra stripes.
-- Use 11 pt `table-header`, 10 pt `table-cell`. Status/score/highlight column: 10 pt Bold `table-highlight` on the three-step warm risk/friction or mint positive/scale ramp.
-- Centre KPI pill strip above data tables (y 1.38) and legend below (y 6.90; 0.16 × 0.13 swatches with 10 pt muted labels).
+Transparent on sage; horizontal hairlines only. Headers 11, cells 10. Status/score: bold 10 on three-step mint or warm ramp. Centre KPIs above and legend y=6.90 (swatches 0.16 × 0.13).
 
 ### Diagrams
 
-Apply [design-system.md](design-system.md) primitives. Attach connectors to boundaries, size peers identically, keep labels horizontal and leave generous space between unrelated objects.
+Equal peers, horizontal labels, generous gaps; connect boundaries.
 
-- **System:** transparent outer `RoundRect` (`adj = 0.06`, 1.00 dashed `#B5B8AE`), white callout pill straddling top, inner white system card (`adj = 0.06`) with recessed chips.
-- **Actor/hub:** `#E2F1F9` circle (1.60 primary; 0.44 with 0.75 `#C9CCC2` border for inline icon badges), topic pill and 12 pt muted caption.
-- **Directional flow:** five-segment [progressive connector ramp](design-system.md#progressive-connector-ramp) flanked by 12 pt Italic annotations in muted or note ink.
-- **Secondary/output:** straight 1.25 `#8A8A8A` arrow (`begin=none`, `end=triangle`).
-- **Editorial callout:** link white callout pill to visual detail with hand-drawn curved freeform stroke (1.87 `#3F3F3F`) and matching freeform chevron tip.
-- **Vertical timeline:** 1.00 `#C9CCC2` spine, 0.14 circles with 1.00 rings. Fill/ring: standard white/note, muted gap canvas/border, highlighted accent-pill/note. Labels 12 pt body ink; muted steps 12 pt Italic note ink.
+- Actor: topic circle 1.60 (outlined icon badge 0.44), topic pill, muted caption.
+- System: transparent dashed RoundRect adj 0.06, white callout straddling top; inner 0.06 card with icon, eyebrow, topic pill and chips.
+- Flow: [progressive ramp](design-system.md#progressive-connector-ramp) with italic muted/note annotations. Output: straight note arrow 1.25, triangle end only. Editorial: curved freeform body stroke 1.87 with matching chevron.
+- Timeline: 0.14 circles, 1 pt rings. Fill/ring: white/note, gap sage/border, highlight topic/note. Body labels, muted steps italic note.
 
 ## Accessibility
 
-Give meaningful images, charts and diagrams alt text; mark decorative objects decorative. Match reading and z-order: title, primary content, supporting content, footer. Ensure contrast (primary ink on canvas, white and all pastels); never convey meaning by colour alone. Use unique titles (hidden if visually absent), descriptive links, simple tables with header rows and captions or transcripts for embedded media.
+Unique titles (hidden if absent), descriptive links, simple tables with headers, caption or transcribe media. Mark decorative objects; describe meaningful visuals and purpose in alt text without repeating titles. Reading order: title, primary, support, footer. Check contrast; never rely on colour alone.
 
 ## Delivery checks
 
-Render every slide. Block export on unintended overlap, overflow, missing fonts or accessibility failure. Verify:
-
-- Sage canvas, mixed Regular/Italic Serif titles (36–44, `-1.0 pt` tracking, never bold), Sans Regular except prescribed italics and 10 pt Bold table highlights. No shadows, gradients or bullet glyphs.
-- Safe area respected except intended full bleed. Fonts resolve without substitution, icons render cleanly, images retain ratio and resolution.
-- Charts and heatmap tables include labels, units, periods and swatch legends. Logical reading order, coherent title sequence, varied layouts, consistent flat style, editable content.
-- Smooth Fade transitions (0.7 s); `chief-os-motion` builds (subtle Fade, Float In, Wipe); static dense tables unanimated. Fully readable without animation.
-- One `chief-os-image-prompt` call per generated image; no rendered image text. No placeholders. Deliver the final `.pptx`, not just previews.
+Render every slide; inspect by eye at presentation size. Check evidence, hierarchy, alignment, consistency, resolution, editability and readability without motion. Verify animation lists separately; never animate dense tables. Never distort visuals. Only backgrounds may bleed. Block export for clipping, unintended overlap, overflow, font substitution, missing icons, placeholders or accessibility failures. Fix and re-render.
