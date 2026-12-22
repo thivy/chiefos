@@ -1,4 +1,4 @@
-# Natural History Codex
+# Codex
 
 A vintage natural-history plate combining botanical watercolour with architectural drafting.
 

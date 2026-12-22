@@ -1,4 +1,4 @@
-# Scratchy Ink with a Single Spot Colour
+# Ink
 
 A quiet, text-free fine-liner drawing with one bright detail on white paper.
 

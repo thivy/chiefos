@@ -1,4 +1,4 @@
-# Scientific Editorial
+# Science
 
 A natural-history plate with drafting precision: intricate up close, clear at a distance.
 

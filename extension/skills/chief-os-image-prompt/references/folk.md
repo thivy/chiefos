@@ -1,4 +1,4 @@
-# Whimsical Folk-Art Acrylic
+# Folk
 
 A playful, text-free folk painting in matte acrylic on canvas.
 

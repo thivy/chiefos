@@ -1,4 +1,4 @@
-# Nostalgic Anime Background Art
+# Anime
 
 A quiet, text-free scene pairing a hand-painted Japanese animation background with cel-shaded subjects.
 

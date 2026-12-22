@@ -58,12 +58,12 @@ const guides: Record<SkillId, Guide> = {
   "image-prompt": {
     title: "Describe an illustration",
     description:
-      "Choose a style and describe your subject. ChiefOS writes instructions for an image generator, not the picture itself.",
+      "Name a style in one word and describe your subject. If you leave out the style, ChiefOS uses Doodle. You get instructions for an image generator, not the picture itself.",
     dependencies: [
       { skill: "design", purpose: "Guides how ChiefOS explains the prompt and settings." },
     ],
     example:
-      "Write an Everyday Doodle prompt for a tiny pilot riding a hot-air balloon made from a real orange.",
+      "Write a Doodle prompt for a tiny pilot riding a hot-air balloon made from a real orange.",
   },
   "illustrated-page": {
     title: "Plan an illustrated page",
@@ -71,7 +71,7 @@ const guides: Record<SkillId, Guide> = {
       "Describe a sequence, task list or meeting recap in reading order. Give each item a visual detail, a title and a caption of at least four words, excluding the title. ChiefOS returns one prompt. Paste it into an image generator to create a single page with the drawings and all the text in the image.",
     dependencies: [],
     example:
-      "Write one prompt for a single square image of a plum owl in a lime scarf taking a balloon ride in Mid-Century Storybook Gouache. Stagger four drawings on one cream background. Add small sketches of leaves, an apple slice and bunting. Print these bold titles and regular captions in the image, each pair below its drawing in reading order: “Check the wind” / “Leaves flutter past the windsock.”; “Pack a picnic” / “The owl packs a red apple.”; “Lift off” / “The basket clears the grass.”; “Drift away” / “The balloon floats over rolling hills.”",
+      "Write one prompt for a single square image in Storybook style. Show a plum owl in a lime scarf taking a balloon ride. Stagger four drawings on one cream background. Add small sketches of leaves, an apple slice and bunting. Print these bold titles and regular captions in the image, each pair below its drawing in reading order: “Check the wind” / “Leaves flutter past the windsock.”; “Pack a picnic” / “The owl packs a red apple.”; “Lift off” / “The basket clears the grass.”; “Drift away” / “The balloon floats over rolling hills.”",
   },
   motion: {
     title: "Choose how things move",
@@ -102,7 +102,7 @@ interface StyleExample {
 }
 
 export const styleExamples: Record<string, StyleExample> = {
-  "bioluminescent-macro-organism.md": {
+  "macro.md": {
     prompt:
       "Grow a hot-air balloon from translucent marine tissue. Fan blue fibres through the ruffled teal envelope and suspend a glowing coral-orange basket of pearls from fine tendrils. Let smaller forms fade into the midnight-blue water. No text.",
     images: [
@@ -113,7 +113,7 @@ export const styleExamples: Record<string, StyleExample> = {
       "A balloon of translucent leaves rises through bubbles.",
     ],
   },
-  "blue-glow-halftone.md": {
+  "halftone.md": {
     prompt:
       "Turn a vintage camera into the basket of a striped hot-air balloon. Suspend it on taut cables with the lens facing us. Use black-and-white photo cutouts with one cobalt glow behind the camera on pale dot-grid paper. No text.",
     images: [
@@ -124,7 +124,7 @@ export const styleExamples: Record<string, StyleExample> = {
       "A spiral balloon carries an instant camera with a blue shadow.",
     ],
   },
-  "cobalt-ballpoint-engraving.md": {
+  "cobalt.md": {
     prompt:
       "Draw a huge striped hot-air balloon rising between banks of curling clouds. Wrap fine cobalt lines around the silk panels and leave the cloud rims bare cream. Reserve coral red for one tiny pennant streaming from the wicker basket. No text.",
     images: [
@@ -136,7 +136,7 @@ export const styleExamples: Record<string, StyleExample> = {
       "A striped balloon rises between two banks of clouds, a coral pennant trailing from its basket.",
     ],
   },
-  "concept-artist-sketch-page.md": {
+  "sketch.md": {
     prompt:
       "Sketch one lime and sky-blue hot-air balloon with teal patches, orange pennants and a tiny pilot in a wicker basket. Hand-letter only “Envelope” and “Basket”, each with an arrow to the matching part.",
     note: "Variations are optional. For the extra sketches in the last example, add: “Include a top view, a smaller balloon study and a close-up of the wicker basket.”",
@@ -149,7 +149,7 @@ export const styleExamples: Record<string, StyleExample> = {
       "The same patchwork balloon with a top view, a smaller study and a close-up of the basket.",
     ],
   },
-  "everyday-doodle.md": {
+  "doodle.md": {
     prompt:
       "Turn a real orange with a green leaf into a hot-air balloon. Draw a tiny pilot in a teal shirt in an ink basket beneath the fruit, holding a cord with one hand and waving with the other. Add two little ink clouds. No text.",
     images: [
@@ -160,7 +160,7 @@ export const styleExamples: Record<string, StyleExample> = {
       "A pilot with a moustache flies a little orange with a long leafy stem.",
     ],
   },
-  "luminous-glitch-hologram.md": {
+  "glitch.md": {
     prompt:
       "Suspend a fluted glass hot-air balloon above a glossy black surface. Light it from within with a violet glow and let the left edges of the envelope and basket dissolve into drifting square pixels. Keep the reflection faint. No text.",
     images: [
@@ -171,7 +171,7 @@ export const styleExamples: Record<string, StyleExample> = {
       "A distant pointed balloon casts a violet reflection on rippling water.",
     ],
   },
-  "mid-century-storybook-gouache.md": {
+  "storybook.md": {
     prompt:
       "Show a wide-eyed plum owl in a lime scarf peeking out of a mustard basket beneath a sky-blue and tangerine striped hot-air balloon. Add a few teal crayon clouds and leave wide cream margins. No text.",
     images: [
@@ -182,7 +182,7 @@ export const styleExamples: Record<string, StyleExample> = {
       "An owl under a garland of flags meets a little blue bird.",
     ],
   },
-  "natural-history-codex.md": {
+  "codex.md": {
     prompt:
       "Paint a hot-air balloon made from a Chinese lantern husk with translucent amber, rose and teal veins. Hang an acorn cap basket from curling tendrils. Show a vein detail, a halved berry, a seed and a sprout in four circles captioned “Veins”, “Berry”, “Seed” and “Sprout”. No other text.",
     images: [
@@ -193,7 +193,7 @@ export const styleExamples: Record<string, StyleExample> = {
       "An open orange husk reveals a berry inside the balloon.",
     ],
   },
-  "nostalgic-anime-background-art.md": {
+  "anime.md": {
     prompt:
       "Look down through sunlit leaves at a weathered hot-air balloon striped in brick red, cream and cobalt. Float it above the tiled roofs of a hillside village. Follow a stone path towards a winding river in the green valley below. No text.",
     images: [
@@ -204,7 +204,7 @@ export const styleExamples: Record<string, StyleExample> = {
       "A small balloon drifts past a flower-covered balcony in golden light.",
     ],
   },
-  "prism-grain-silhouette.md": {
+  "prism.md": {
     prompt:
       "Place a tiny faceless figure in a dark coat on a lavender plinth, looking up at a huge white paper hot-air balloon floating overhead. Refract a single rainbow across the folded paper panels. Keep the scene quiet and airy. No text.",
     images: [
@@ -215,7 +215,7 @@ export const styleExamples: Record<string, StyleExample> = {
       "A figure on a floating triangle watches a spiral balloon trail a rainbow.",
     ],
   },
-  "retro-futurist-inventor-sketch.md": {
+  "inventor.md": {
     prompt:
       "Design an orange and olive striped hot-air balloon with a petrol blue scooter for a gondola. Add a rear propeller and sprung landing wheels. Trace the motion in pencil arcs. Handwrite only “Propeller” and “Spring”, pointing to the propeller and front suspension.",
     images: [
@@ -226,7 +226,7 @@ export const styleExamples: Record<string, StyleExample> = {
       "Close-up of a flying scooter with a large wooden propeller.",
     ],
   },
-  "scientific-editorial.md": {
+  "science.md": {
     prompt:
       "Form a hot-air balloon from a globe of dandelion seeds with a tiny woven basket below. Show seeds drifting to the left and connect the globe to a circular magnified view of a single seed on the right. Use ink and watercolour on ivory paper. No text.",
     images: [
@@ -237,7 +237,7 @@ export const styleExamples: Record<string, StyleExample> = {
       "Close-up of a dandelion globe and its suspended wicker basket.",
     ],
   },
-  "scratchy-ink-single-spot-colour.md": {
+  "ink.md": {
     prompt:
       "Draw a little mouse peering out of the basket of a striped hot-air balloon. Use loose black pen strokes on white paper. Colour only the mouse’s long scarf bubblegum pink and let it stream to the right. No text.",
     images: [
@@ -248,7 +248,7 @@ export const styleExamples: Record<string, StyleExample> = {
       "A mouse waves beneath a large netted balloon as its pink scarf billows.",
     ],
   },
-  "spectrum-grain-collage.md": {
+  "collage.md": {
     prompt:
       "Float a monochrome striped hot-air balloon above cutouts of snowy peaks and a cloud. Set a grainy violet disc and a smaller orange sun behind the balloon. Add one thin black orbit and a few lime pixels on cream paper. No text.",
     images: [
@@ -259,7 +259,7 @@ export const styleExamples: Record<string, StyleExample> = {
       "A balloon floats above an orange sun rising behind a volcano.",
     ],
   },
-  "technical-blueprint-pen-and-wash.md": {
+  "blueprint.md": {
     prompt:
       "Draw a hot-air balloon with a cutaway exposing the load tapes and seams inside the envelope. Wash selected panels in cobalt and add a mustard band near the opening. Use thin leaders to label only “ENVELOPE” and “BURNER”. Omit dimensions.",
     images: [
@@ -270,7 +270,7 @@ export const styleExamples: Record<string, StyleExample> = {
       "Close-up of a burner and load tapes above the basket rim.",
     ],
   },
-  "two-ink-picture-dictionary.md": {
+  "dictionary.md": {
     prompt:
       "Draw a hot-air balloon festival in deep green and apricot. Give these six entries five small illustrated details each. Use these exact titles and captions: Pilot — A fox adjusts its goggles. Balloon — A striped balloon lifts a wicker basket. Tickets — A bird sells tickets from a booth. Picnic — A checked cloth covers the basket. Wind — A rabbit holds up a windsock. Camera — A flash bulb lights up the camera.",
     images: [
@@ -281,7 +281,7 @@ export const styleExamples: Record<string, StyleExample> = {
       "An octopus plays the keys and a seahorse blows a conch as a ray conducts an underwater orchestra.",
     ],
   },
-  "whimsical-folk-art-acrylic.md": {
+  "folk.md": {
     prompt:
       "Paint a vermilion hot-air balloon with a golden basket above a tiny village in rolling mint and purple hills. Wrap the balloon in lemon dots, colourful teardrops, chevrons and white swirls. Add scalloped cream clouds in a turquoise sky. No text.",
     images: [

@@ -1,4 +1,4 @@
-# Bioluminescent Macro Organism
+# Macro
 
 A text-free, photoreal macro view of an imaginary living form.
 

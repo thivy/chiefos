@@ -1,4 +1,4 @@
-# Everyday Doodle
+# Doodle
 
 A witty mixed-media image: a photorealistic everyday object combined with a hand-drawn cartoon scene.
 

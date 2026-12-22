@@ -1,4 +1,4 @@
-# Two-Ink Picture Dictionary
+# Dictionary
 
 A playful, close-cropped picture dictionary printed in two risograph inks: deep green (#315C50) and apricot (#F2B77E). White is bare paper.
 

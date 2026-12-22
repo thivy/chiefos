@@ -1,4 +1,4 @@
-# Blue-Glow Halftone Concept
+# Halftone
 
 A text-free Swiss editorial poster: two unlikely objects form one metaphor.
 

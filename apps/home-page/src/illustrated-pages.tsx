@@ -1,17 +1,17 @@
-import doodle from "./assets/illustrated-pages/everyday-doodle.avif";
-import storybook from "./assets/illustrated-pages/mid-century-storybook-gouache.avif";
-import anime from "./assets/illustrated-pages/nostalgic-anime-background-art.avif";
-import inventor from "./assets/illustrated-pages/retro-futurist-inventor-sketch.avif";
-import collage from "./assets/illustrated-pages/spectrum-grain-collage.avif";
-import blueprint from "./assets/illustrated-pages/technical-blueprint-pen-and-wash.avif";
+import doodle from "./assets/illustrated-pages/doodle.avif";
+import storybook from "./assets/illustrated-pages/storybook.avif";
+import anime from "./assets/illustrated-pages/anime.avif";
+import inventor from "./assets/illustrated-pages/inventor.avif";
+import collage from "./assets/illustrated-pages/collage.avif";
+import blueprint from "./assets/illustrated-pages/blueprint.avif";
 import { CopyBlock } from "./components/copy-block";
 import { CircleCheckIcon } from "./components/icons";
 import { SKILLS } from "./features/landing/skills-flow/skills";
 
 const pageExamples = [
   {
-    id: "everyday-doodle",
-    title: "Everyday Doodle",
+    id: "doodle",
+    title: "Doodle",
     subject: "Morning tasks",
     image: doodle,
     alt: "A tiny ink figure opens an envelope, pins a calendar, clips papers and ticks off a task with an oversized pencil.",
@@ -25,8 +25,8 @@ const pageExamples = [
     ],
   },
   {
-    id: "mid-century-storybook-gouache",
-    title: "Mid-Century Storybook Gouache",
+    id: "storybook",
+    title: "Storybook",
     subject: "Balloon ride",
     image: storybook,
     alt: "A plum owl checks the wind, packs an apple and floats over teal hills in a striped balloon.",
@@ -40,8 +40,8 @@ const pageExamples = [
     ],
   },
   {
-    id: "nostalgic-anime-background-art",
-    title: "Nostalgic Anime Background Art",
+    id: "anime",
+    title: "Anime",
     subject: "The coast by rail",
     image: anime,
     alt: "A coastal journey from a flower-covered station across a stone viaduct, down garden steps and out to a lighthouse.",
@@ -55,8 +55,8 @@ const pageExamples = [
     ],
   },
   {
-    id: "retro-futurist-inventor-sketch",
-    title: "Retro-Futurist Inventor Sketch",
+    id: "inventor",
+    title: "Inventor",
     subject: "Greenhouse on wheels",
     image: inventor,
     alt: "An orange cart gains a hinged glass dome and a watering arm as a seedling grows into a fruiting tomato plant.",
@@ -70,8 +70,8 @@ const pageExamples = [
     ],
   },
   {
-    id: "spectrum-grain-collage",
-    title: "Spectrum Grain Collage",
+    id: "collage",
+    title: "Collage",
     subject: "Festival planning recap",
     image: collage,
     alt: "A stage, microphone, megaphone and ticket punch illustrate the festival team's decisions and next steps.",
@@ -85,8 +85,8 @@ const pageExamples = [
     ],
   },
   {
-    id: "technical-blueprint-pen-and-wash",
-    title: "Technical Blueprint Pen-and-Wash",
+    id: "blueprint",
+    title: "Blueprint",
     subject: "Inside a film camera",
     image: blueprint,
     alt: "Pen-and-wash studies show the lens, aperture, shutter and film inside a mechanical camera.",

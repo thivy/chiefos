@@ -1,4 +1,4 @@
-# Luminous Glitch Hologram
+# Glitch
 
 A text-free poster blending [REAL_WORLD_STYLE] photography with generative glitch art.
 

@@ -1,4 +1,4 @@
-# Spectrum Grain Collage
+# Collage
 
 A bold, text-free risograph poster with 90s zine grain and Y2K glitch accents.
 

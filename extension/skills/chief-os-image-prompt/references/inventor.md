@@ -1,4 +1,4 @@
-# Retro-Futurist Inventor Sketch
+# Inventor
 
 A mid-century inventor's study in black ink and alcohol marker on warm off-white paper (#FFFCF6). Keep the paper nearly white with a subtle ivory tint and fine grain.
 

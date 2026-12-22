@@ -1,4 +1,4 @@
-# Mid-Century Storybook Gouache
+# Storybook
 
 A text-free picture-book vignette in chalky gouache and crayon on cream paper.
 

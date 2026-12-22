@@ -34,6 +34,31 @@ const documents = import.meta.glob<SkillDocument>("../../../extension/skills/chi
   import: "default",
 });
 
+// Older Docs links use the original style IDs in both reference= and style=.
+const legacyStyleIds = new Map([
+  ["bioluminescent-macro-organism", "macro"],
+  ["blue-glow-halftone", "halftone"],
+  ["cobalt-ballpoint-engraving", "cobalt"],
+  ["concept-artist-sketch-page", "sketch"],
+  ["everyday-doodle", "doodle"],
+  ["luminous-glitch-hologram", "glitch"],
+  ["mid-century-storybook-gouache", "storybook"],
+  ["natural-history-codex", "codex"],
+  ["nostalgic-anime-background-art", "anime"],
+  ["prism-grain-silhouette", "prism"],
+  ["retro-futurist-inventor-sketch", "inventor"],
+  ["scientific-editorial", "science"],
+  ["scratchy-ink-single-spot-colour", "ink"],
+  ["spectrum-grain-collage", "collage"],
+  ["technical-blueprint-pen-and-wash", "blueprint"],
+  ["two-ink-picture-dictionary", "dictionary"],
+  ["whimsical-folk-art-acrylic", "folk"],
+]);
+
+function styleId(id: string) {
+  return legacyStyleIds.get(id) ?? id;
+}
+
 const skillTopics = [...ENTRY_IDS, ...HELPER_IDS].map((skill) => {
   const { command, Icon } = SKILLS[skill];
   const root = `../../../extension/skills${command}/`;
@@ -64,7 +89,9 @@ const skillTopics = [...ENTRY_IDS, ...HELPER_IDS].map((skill) => {
                     file={file}
                     thumbnails={gallery?.thumbnails}
                   >
-                    {IllustratedPages && <IllustratedPages style={url.searchParams.get("style")} />}
+                    {IllustratedPages && (
+                      <IllustratedPages style={styleId(url.searchParams.get("style") ?? "")} />
+                    )}
                   </SkillGuide>
                 ),
               };
@@ -78,7 +105,11 @@ const skillTopics = [...ENTRY_IDS, ...HELPER_IDS].map((skill) => {
     title: skillTitle(skill),
     Icon,
     Page: ({ url }: { url: URL }) => {
-      const reference = url.searchParams.get("reference");
+      const requested = url.searchParams.get("reference");
+      const reference =
+        skill === "image-prompt" && requested?.endsWith(".md")
+          ? `${styleId(requested.slice(0, -3))}.md`
+          : requested;
       const Page = pages[`${root}references/${reference}`] ?? pages[`${root}SKILL.md`];
       return <Page url={url} />;
     },

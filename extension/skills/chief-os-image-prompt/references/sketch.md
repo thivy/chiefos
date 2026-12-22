@@ -1,4 +1,4 @@
-# Concept Artist Sketch Page
+# Sketch
 
 Loose ink-and-watercolour studies on a single ivory page.
 

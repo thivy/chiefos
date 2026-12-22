@@ -1,4 +1,4 @@
-# Prism Grain Silhouette
+# Prism
 
 A calm, dreamlike, text-free poster.
 

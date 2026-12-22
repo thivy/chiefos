@@ -1,4 +1,4 @@
-# Cobalt Ballpoint Engraving
+# Cobalt
 
 A text-free ballpoint print with the precision of a copperplate etching and the quiet melancholy of a fable.
 

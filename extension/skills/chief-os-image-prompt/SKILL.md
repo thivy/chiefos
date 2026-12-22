@@ -5,43 +5,43 @@ description: "Compose a prompt for one ChiefOS illustration in a selected style.
 
 # ChiefOS Image Prompt
 
-For a sequence or group of illustrations on one page, use `chief-os-illustrated-page` instead. A request for one item within that page still produces just one illustration prompt. A Two-Ink Picture Dictionary pattern counts as one illustration.
+For a sequence or group of illustrations on one page, use `chief-os-illustrated-page` instead. A request for one item within that page still produces just one illustration prompt. A Dictionary pattern counts as one illustration.
 
 ## Style
 
-Default to Everyday Doodle. For an unknown style, list the options and stop. Read the selected reference in full. Never mix styles.
+Default to Doodle. For an unknown style, list the options and stop. Read the selected reference in full. Never mix styles.
 
 Illustrations with optional text:
 
-- [Everyday Doodle](references/everyday-doodle.md): witty task vignettes
-- [Scientific Editorial](references/scientific-editorial.md): systems, processes, research
+- [Doodle](references/doodle.md): real objects and ink characters
+- [Science](references/science.md): illustrated systems, processes and research
 
 Illustrations with required captions:
 
-- [Two-Ink Picture Dictionary](references/two-ink-picture-dictionary.md): deep green and apricot drawings mixing outlines and solid shapes, each with a caption of at least four words
+- [Dictionary](references/dictionary.md): green and apricot drawings, at least four words per caption
 
 Text-free posters:
 
-- [Prism Grain Silhouette](references/prism-grain-silhouette.md): growth, ambition, courage
-- [Spectrum Grain Collage](references/spectrum-grain-collage.md): momentum, launches
-- [Blue-Glow Halftone Concept](references/blue-glow-halftone.md): two objects, one metaphor
-- [Cobalt Ballpoint Engraving](references/cobalt-ballpoint-engraving.md): dreamlike scale, contour hatching and one red accent
-- [Luminous Glitch Hologram](references/luminous-glitch-hologram.md): technology, AI, data
+- [Prism](references/prism.md): grainy silhouettes and refracted light
+- [Collage](references/collage.md): photo cutouts and vivid risograph grain
+- [Halftone](references/halftone.md): two objects, one metaphor, blue glow
+- [Cobalt](references/cobalt.md): blue ballpoint engraving, one red accent
+- [Glitch](references/glitch.md): luminous holograms dissolving into pixels
 
 Text-free illustrations:
 
-- [Whimsical Folk-Art Acrylic](references/whimsical-folk-art-acrylic.md): patterned forms, rolling landscapes
-- [Bioluminescent Macro Organism](references/bioluminescent-macro-organism.md): luminous living textures
-- [Mid-Century Storybook Gouache](references/mid-century-storybook-gouache.md): playful picture-book vignettes
-- [Nostalgic Anime Background Art](references/nostalgic-anime-background-art.md): weathered places, dappled light
-- [Scratchy Ink with a Single Spot Colour](references/scratchy-ink-single-spot-colour.md): quiet moments, one bright detail
+- [Folk](references/folk.md): patterned acrylic landscapes
+- [Macro](references/macro.md): luminous organisms up close
+- [Storybook](references/storybook.md): playful mid-century gouache
+- [Anime](references/anime.md): weathered places, dappled light
+- [Ink](references/ink.md): scratchy black lines, one bright detail
 
 Design studies with readable annotations:
 
-- [Concept Artist Sketch Page](references/concept-artist-sketch-page.md): ink and watercolour on ivory with optional variations
-- [Natural History Codex](references/natural-history-codex.md): jewel-toned specimen with four circular details
-- [Technical Blueprint Pen-and-Wash](references/technical-blueprint-pen-and-wash.md): one precise cutaway
-- [Retro-Futurist Inventor Sketch](references/retro-futurist-inventor-sketch.md): playful hybrid inventions
+- [Sketch](references/sketch.md): ink and watercolour, optional variations
+- [Codex](references/codex.md): jewel-toned specimen with four circular details
+- [Blueprint](references/blueprint.md): precise pen-and-wash cutaway
+- [Inventor](references/inventor.md): playful retro-futurist inventions
 
 ## Compose
 

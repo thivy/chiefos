@@ -1,4 +1,4 @@
-# Technical Blueprint Pen-and-Wash
+# Blueprint
 
 A hand-inked industrial design sheet inspired by 1980s Japanese product drawings.
 

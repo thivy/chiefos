@@ -13,7 +13,7 @@ Adapt these image percentages from top left:
 
 ## Generate and place
 
-Call `chief-os-image-prompt` once per attempt in slide order. Pass one slide idea, one deck-wide style supporting text-free art (default Everyday Doodle), empty text whitelist, subject bounds, blank zones, continuous opaque canvas colour and previous objects/characters to exclude. No visible guides. Generate fresh art from the returned prompt; never author, edit, batch or reuse prompts.
+Call `chief-os-image-prompt` once per attempt in slide order. Pass one slide idea, one deck-wide style supporting text-free art (default Doodle), empty text whitelist, subject bounds, blank zones, continuous opaque canvas colour and previous objects/characters to exclude. No visible guides. Generate fresh art from the returned prompt; never author, edit, batch or reuse prompts.
 
 Set opaque output and frame ratio in generator, not prompt. Fit proportionally without cropping, masking or stretching. Pad only with seamless matching background. Full-slide: 16:9 (1920 × 1080) at (0,0), 100% opaque behind editable objects, transition only. Store working images outside output.
 
