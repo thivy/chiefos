@@ -66,5 +66,4 @@ Annotated design studies:
 ## Return
 
 - **Skill:** return one prompt internally with separate style and settings metadata, never in chat.
-- **User:** Markdown prompt with style and settings per `chief-os-design` Voice.
 - Never generate images, write files or claim image creation.
