@@ -56,7 +56,7 @@ You can ask for any skill directly. Brief, Schedule, Visual Minutes and PowerPoi
 | **chief-os-illustrated-page** | "Show a balloon ride in four scenes on one page" | Combines illustrations, headings and captions into [one page prompt](extension/skills/chief-os-illustrated-page/SKILL.md). It never generates images                                             |
 | **chief-os-powerpoint**       | "Build a deck from these notes"                  | Plans the story, picks a layout for each slide, adds consistent motion and illustrations, checks every slide by eye, and delivers an editable PowerPoint file                                    |
 | **chief-os-motion**           | "Add consistent animation to this page"          | Uses short web transitions and [automatic PowerPoint builds](extension/skills/chief-os-motion/references/powerpoint.md) with Ascend and Fade. Both remain readable without motion                  |
-| **chief-os-voice**            | "Rewrite this update with the decision first"    | Applies the [writing conventions](extension/skills/chief-os-voice/references/conventions.md) to messages, summaries and presentations                                                             |
+| **chief-os-voice**            | "Rewrite this update with the decision first"    | Applies the [writing conventions](extension/skills/chief-os-voice/SKILL.md#conventions) to messages, summaries and presentations                                                                   |
 
 For one illustration, use `chief-os-image-prompt`. For a sequence, task list or recap,
 use `chief-os-illustrated-page`. Give each item a title and a caption of at least
@@ -330,6 +330,5 @@ Keep the browser and email layout rules separate. The shape of
 the data they render is defined as TypeScript interfaces in
 [output-briefing.md](extension/skills/chief-os-brief/references/output-briefing.md).
 
-The shared writing rules live in `chief-os-voice`, in
-[conventions.md](extension/skills/chief-os-voice/references/conventions.md): ASD-STE100
-Simplified Technical English (Issue 9), no em dashes, concise and action-oriented.
+The [Voice skill](extension/skills/chief-os-voice/SKILL.md) contains all shared writing rules:
+ASD-STE100 Simplified Technical English (Issue 9), no em dashes, concise and action-oriented.
