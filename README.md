@@ -131,18 +131,17 @@ appear in anything you read.
 
 ## Visual minutes
 
-`chief-os-visual-minutes` turns one meeting into a single illustrated page rather than a
-wall of notes. Point it at a meeting you attended and it reads that meeting's own recap,
-transcript, chat, and calendar entry, then produces one wide image holding two things:
+`chief-os-visual-minutes` [captures one completed meeting](extension/skills/chief-os-visual-minutes/SKILL.md#meeting-capture)
+and reports the results in chat before it [creates one illustrated page](extension/skills/chief-os-visual-minutes/references/output-image.md).
 
-- **Key moments**, six or eight of them, running left to right along a hand-drawn timeline
-  in the order they happened, each marked with the point in the meeting it came from.
-- **Follow-up actions**, in a separate band beneath, each carrying the owner and the due
-  date exactly as they were recorded.
+- **Meeting recap:** key moments in chronological order, with time markers or numbered
+  parts when timing is unavailable. Unresolved decisions stay open.
+- **Next steps:** agreed actions in agreement order, with recorded owners and due dates.
+  Missing owners and dates are marked explicitly.
 
-The two bands are held apart by empty space rather than a line, so the meeting reads at a
-glance. Nothing is invented: a decision that was raised but never settled stays an open
-question, and an action with no recorded owner says so.
+Six to eight moments and two to four actions are targets, not limits. Empty sections
+are omitted. If nothing qualifies or the full page would be illegible, the skill
+explains why in chat instead of producing an image.
 
 ---
 
