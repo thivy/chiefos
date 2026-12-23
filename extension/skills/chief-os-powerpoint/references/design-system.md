@@ -54,4 +54,4 @@ RoundRect adj 0.5, outlined, vertically centred, horizontal padding 0.12–0.14 
 
 Only peer comparisons, frameworks and systems. White outlined RoundRect adj 0.05–0.06, padding 0.20. Equal heights, align tops. No nesting or corner dots.
 
-Stack left 10.5 eyebrow (optional right badge), topic pill (15), lead, optional segments or 2×3 chips, body (4–5 lines max), bottom-aligned note footer (regular or italic). Group for animation or Morph.
+Stack left 10.5 eyebrow (optional right badge), topic pill (15), lead, optional segments or 2×3 chips, body (4–5 lines max), bottom-aligned note footer (regular or italic). Keep the frame, each content row and footer separate for animation.

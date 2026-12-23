@@ -264,9 +264,8 @@ function Landing() {
                 Consistent motion
               </Text>
               <div>
-                Keeps animation in one style across a web page and a PowerPoint deck: the same few
-                effects, the same timings, and the same easing. Every movement has a purpose, and
-                everything still reads with motion turned off.
+                Uses short transitions on web pages and automatic, click-free builds on PowerPoint
+                slides. Everything still reads with motion turned off.
               </div>
             </CardContent>
           </Card>

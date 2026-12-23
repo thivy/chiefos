@@ -31,4 +31,4 @@ Unique titles (hidden if absent), descriptive links, simple tables with headers,
 
 ## Delivery checks
 
-Render every slide; inspect by eye at presentation size. Check evidence, hierarchy, alignment, consistency, resolution, editability and readability without motion. Verify animation lists separately; never animate dense tables. Never distort visuals. Only backgrounds may bleed. Block export for clipping, unintended overlap, overflow, font substitution, missing icons, placeholders or accessibility failures. Fix and re-render.
+Render every slide; inspect by eye at presentation size. Check evidence, hierarchy, alignment, consistency, resolution, editability and readability without motion. Check the Animation Pane and playback separately against `chief-os-motion`; keep tables static. Never distort visuals. Only backgrounds may bleed. Block export for clipping, unintended overlap, overflow, font substitution, missing icons, placeholders or accessibility failures. Fix and re-render.

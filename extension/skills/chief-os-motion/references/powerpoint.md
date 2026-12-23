@@ -1,44 +1,35 @@
 # Motion for PowerPoint
 
-Plan [motion](../SKILL.md) with slides before rendering. Use shared [tokens](../SKILL.md#tokens) in seconds; `budget` starts when the transition ends.
-
-## Easing and effects
-
-PowerPoint lacks curves. Set smooth start/end explicitly on every animation: off/on (ease-out) for entrances and `motion-fast` exits; on/on for movement A to B. Never linear, bounce end or auto-reverse.
-
-Fade for entrances and transitions; Float In Up (shortest travel); Reveal via Wipe entrance from reading start; Continuity via Morph below; optional emphasis via one Pulse.
-
 ## Slide Transitions
 
-- Fade at `transition` throughout, including title; `motion-slow` on section dividers.
-- Substitute Morph at `motion-slow` only for objects changing position, size or emphasis across consecutive slides. Assign identical `!!` names on both slides in the Selection Pane.
-- Same transition both directions. No others or sounds.
-
-## Build Rules for Slides
-
-Apply shared rules by layout:
-
-- Transition only: title, footer, page number, tables, appendix slides, full-page images and quotes. Never animate behind another element.
-- Primary statement, whole chart or image arrives with transition. Generated images may instead fade at `motion-base` after title.
-- Peer metrics, steps, gallery images, stages or next steps fade with `stagger-step`. Wipe connectors and axes; float in interpretation and supporting text afterwards.
+Fade between slides (0.7 s). Builds start automatically after the transition (t=0). No clicks or automatic slide advance.
 
 ## Timing and Triggers
 
-Choose and report one deck-wide mode:
+Animation Pane: **With Previous** for every entrance. Use absolute delays from t=0 in one parallel sequence, never chain After Previous. Only:
 
-- **Automatic** (default): first build After Previous immediately after transition, then After Previous or With Previous. No click to finish.
-- **Presenter-paced** (only on request): On Click per group, never per element. Stagger within groups With Previous or After Previous.
+- **Ascend** (0.50 s): fade in while rising about 10% of slide height (54 pt). Shorten travel to stay on-slide. Effect Options → Effect → Smooth end: 100%. No bounce or fly-ins.
+- **Fade** (0.30 s): opacity only.
 
-Match Animation Pane order to accessibility reading order. Finish all items within `budget`. Over 20 slides: transitions and primary build only, no supporting builds.
+## Builds
+
+Count cards `i` left to right and rows `j` top to bottom per card, both from zero. Group each row (label with tag, whole toggle) as one editable beat. Animate the frame separately, not the parent group.
+
+|Element|Entrance|Start (s)|
+|---|---|---|
+|Title|Ascend|0.00|
+|Subtitle|Fade|0.30|
+|Card frame|Ascend|`C = 0.60 + 0.21 × i`|
+|Content row|Ascend|`C + 0.28 + 0.05 × j`|
+|Card footer or label|Fade|With that card's last row, or its frame if empty|
+|Final summary or slide footer|Fade|2.25, last|
+
+Skip absent roles without shifting delays. Everything else stays static. Simplify or split if the wave would exceed 2.55 s or start a row after the summary.
+
+## Check
+
+Write native `.pptx` effects. Verify starts, durations, grouping and smoothing in the Animation Pane. Check playback for clipping and completion in about 2.5 s. If unsupported, disclose and deliver static slides plus timings; no substitutes or duplicate slides.
 
 ## Reduced Motion
 
-Follow shared [reduced-motion rules](../SKILL.md#reduced-motion). Tell users how to disable motion for presenters or audiences: Slide Show → Set Up Slide Show → Show without animation.
-
-## Never in PowerPoint
-
-Bounce, spin, grow and turn, swivel, boomerang, pop, spring, zoom, dissolve, checkerboard, random bars, by-letter effects, loops, sound, motion paths.
-
-## Authoring and Checking
-
-Write transitions and animations into the `.pptx`. If unsupported, disclose and deliver static deck plus per-slide plan. Never simulate motion with duplicate slides. Verify each slide's animation list (effect, duration, delay, trigger, easing) against these rules, consistent transition family, matching Morph names and `budget`.
+Slide Show → Set Up Slide Show → Show without animation.

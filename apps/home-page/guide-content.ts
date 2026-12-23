@@ -75,10 +75,10 @@ const guides: Record<SkillId, Guide> = {
   motion: {
     title: "Choose how things move",
     description:
-      "ChiefOS uses this skill automatically for slides and web pages. It guides how information appears without making movement essential to understanding it.",
+      "PowerPoint slides fade in, then the title and cards rise into place automatically. Each card reveals its contents one row at a time. The sequence takes about 2.5 seconds without clicks. Web pages use separate, shorter timings.",
     dependencies: [],
     example:
-      "Suggest simple transitions for my PowerPoint slides so the main point is clear even with animations turned off.",
+      "Plan the automatic animations for a PowerPoint slide with a title, subtitle, three cards and a final summary. Show the start time of each card and its rows.",
   },
   design: {
     title: "Keep the wording and look consistent",

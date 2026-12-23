@@ -326,9 +326,9 @@ const RUNS: Record<EntryId, FlowRun> = {
           use: "Slide motion",
           calls: 1,
         },
-        title: "It asks motion for the transitions",
-        why: "The deck should move in the same calm way as the app, and still read fully with animation off.",
-        how: "Motion supplies a gentle fade between slides and a few simple builds. The whole deck advances the same way.",
+        title: "It plans the slide animations",
+        why: "The audience can follow each card without waiting for a click. The slide still makes sense with motion off.",
+        how: "Slides fade in. Cards rise from left to right, their contents appear row by row, and the final summary fades in last.",
       },
       {
         event: { type: "artifact_saved", skill: "powerpoint", artifact: "Q4 budget deck" },
