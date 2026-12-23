@@ -99,6 +99,14 @@ captions, so it conflicts with `--no-text` and `--slide`. Use
 
 ### PowerPoint and motion
 
+The [slide layouts](extension/skills/chief-os-powerpoint/references/layouts.md) pair
+serif headlines and italic emphasis with a pale sage canvas. Use open columns for
+phases, rounded white cards for comparisons, and a blue next-step bar for decisions.
+[Corner sizes](extension/skills/chief-os-powerpoint/references/design-system.md#rounded-corners)
+depend on the shape: 0.12 in for short rows, 0.18 in for standard cards, 0.25 in for
+decision cards and fully rounded ends for pills. These are editable PowerPoint
+shapes, not part of the background image.
+
 Decks without images skip the [image rules](extension/skills/chief-os-powerpoint/references/images.md).
 For supplied or generated images, ChiefOS reserves room for editable content before
 placing the artwork. Only generated illustrations need Image Prompt.

@@ -46,7 +46,7 @@ const guides: Record<SkillId, Guide> = {
   powerpoint: {
     title: "Turn notes into slides",
     description:
-      "Attach your notes or a document and tell Cowork who will see the presentation. Decks without images skip the image rules. For slides with images, ChiefOS reserves space for editable content first and keeps the whole subject in view.",
+      "Attach your notes and name the audience. ChiefOS pairs serif titles with italic emphasis on a pale sage background. Comparisons use rounded white cards, while decision slides use softer corners and a blue next-step bar. Text and shapes stay editable. Decks without images skip the image rules.",
     dependencies: [
       { skill: "image-prompt", purpose: "Writes prompts when slides need illustrations." },
       {
@@ -56,7 +56,7 @@ const guides: Record<SkillId, Guide> = {
       { skill: "voice", purpose: "Guides the wording of slides, speaker notes and alt text." },
     ],
     example:
-      "Turn the attached notes into a short team update. Start with progress, then cover open questions and finish with next steps. On the cover, place the illustration below the editable title on a solid background.",
+      "Turn the attached notes into a short team update. Put the editable cover title on the left and a complete watercolour illustration on the right. Close with three rounded decision cards and one blue next-step bar. Use only the owners and dates in the notes.",
   },
   "image-prompt": {
     title: "Describe an illustration",

@@ -1,6 +1,6 @@
 # Slide Images
 
-Illustrate at most half the slides. One full-slide image (L05/L06), one quiet motif (L01/L02/L03/L22) or separate gallery frames (L07). Record purpose. Use native objects or supplied files for evidence, charts, tables, diagrams, data, logos, screenshots, portraits and real people/products/places.
+Illustrate at most half the slides. One full-slide image (L01/L05/L06), one quiet motif (L01/L02/L03/L22) or separate gallery frames (L07). Record purpose. Use native objects or supplied files for evidence, charts, tables, diagrams, data, logos, screenshots, portraits and real people/products/places.
 
 ## Compose around the content
 
@@ -8,8 +8,10 @@ Reserve plain light space with padding for wrapped text, pills, callouts, charts
 
 Adapt these image percentages from top left:
 
-- Left text: clear left 55%; tall subject x 60–92%, y 8–92%. Mirror for right text.
-- Top title: clear upper 35%; wide subject x 8–92%, y 40–92%. Reverse for bottom text. Keep cover art below the subtitle or in a free corner.
+- Split cover or challenge: clear left 55% for text and native rows; tall subject x 60–92%, y 8–92%, facing inward. Mirror for right text.
+- Centred hero: clear through the subtitle (at least upper 35%); wide art x 8–92%, y 40–92% or lower. Reverse for bottom text.
+
+For an ink-and-watercolour hero use Sketch with one expressive subject, teal washes and small orange accents. Keep captions, arrows, cards and pills editable in PowerPoint, never painted into the art.
 
 ## Generate and place
 

@@ -21,7 +21,7 @@ Transparent on sage; horizontal hairlines only. Headers 11, cells 10. Status/sco
 Equal peers, horizontal labels, generous gaps; connect boundaries.
 
 - Actor: topic circle 1.60 (outlined icon badge 0.44), topic pill, muted caption.
-- System: transparent dashed RoundRect adj 0.06, white callout straddling top; inner 0.06 card with icon, eyebrow, topic pill and chips.
+- System: transparent rounded dashed boundary, white callout straddling top; inset white card with icon, eyebrow, topic pill and chips.
 - Flow: [progressive ramp](design-system.md#progressive-connector-ramp) with italic muted/note annotations. Output: straight note arrow 1.25, triangle end only. Editorial: curved freeform body stroke 1.87 with matching chevron.
 - Timeline: 0.14 circles, 1 pt rings. Fill/ring: white/note, gap sage/border, highlight topic/note. Body labels, muted steps italic note.
 
@@ -30,5 +30,7 @@ Equal peers, horizontal labels, generous gaps; connect boundaries.
 Unique titles (hidden if absent), descriptive links, simple tables with headers, caption or transcribe media. Mark decorative objects; describe meaningful visuals and purpose in alt text without repeating titles. Reading order: title, primary, support, footer. Check contrast; never rely on colour alone.
 
 ## Delivery checks
+
+At slideshow size, check [corner radii](design-system.md#rounded-corners), thin continuous card outlines and fully round pill ends. Fix square overlays, clipped curves or mismatched peers. Never reproduce selection boxes, collaborator marks or proofing underlines from reference slides.
 
 Render every slide; inspect by eye at presentation size. Check evidence, hierarchy, alignment, consistency, resolution, editability and readability without motion. Check the Animation Pane and playback separately against `chief-os-motion`; keep tables static. Never distort visuals. Only backgrounds may bleed. Block export for clipping, unintended overlap, overflow, font substitution, missing icons, placeholders or accessibility failures. Fix and re-render.
