@@ -1,60 +1,70 @@
 ---
 name: chief-os-image-prompt
-description: "Compose a prompt for one ChiefOS illustration in a selected style. Use only when explicitly named."
+description: "Compose one illustration prompt in a selected style. Use only when explicitly named."
 ---
 
 # ChiefOS Image Prompt
 
-For a sequence or group of illustrations on one page, use `chief-os-illustrated-page` instead. A request for one item within that page still produces just one illustration prompt. A Dictionary pattern counts as one illustration.
+One item or Dictionary pattern counts as one illustration. For multiple illustrations use `chief-os-illustrated-page`.
+
+## Shorthand
+
+Accept natural language or leading flags followed by the subject. `--help`: list styles, shortest shortcuts, options and examples; stop.
+
+- Style: `--` plus a unique prefix (2+ letters) or full name. On ambiguity, list matches and stop: `--co` → `--cob`, `--cod`, `--col`; `--in` → `--ink`, `--inv`.
+- `--r W:H`, `--ratio W:H` or bare `W:H` immediately after the style flag. Simplify positive integer width:height in settings only (`--bl 9:6` = Blueprint, 3:2).
+- `--space left:55%`: keep the left 55% blank, subject opposite. Accept left/right/top/bottom, 1–99%.
+- `--no-text`: empty whitelist.
+- `--slide`: 16:9, `--no-text`, opaque sage `#F5F7EF`, minimum 5% margins.
+
+Explain unknown flags, invalid values, multiple styles or conflicting ratios (including `--slide`) and stop. Ask for a missing subject.
 
 ## Style
 
-Default to Doodle. For an unknown style, list the options and stop. Read the selected reference in full. Never mix styles.
+Default to Doodle. Unknown style: list options and stop. Read one reference fully; never mix styles.
 
-Illustrations with optional text:
+Optional text:
 
-- [Doodle](references/doodle.md): real objects and ink characters
-- [Science](references/science.md): illustrated systems, processes and research
+- [Doodle](references/doodle.md): real objects, ink characters
+- [Science](references/science.md): illustrated research
 
-Illustrations with required captions:
+Required captions:
 
-- [Dictionary](references/dictionary.md): green and apricot drawings, at least four words per caption
+- [Dictionary](references/dictionary.md): two inks, four words minimum per caption
 
 Text-free posters:
 
-- [Prism](references/prism.md): grainy silhouettes and refracted light
-- [Collage](references/collage.md): photo cutouts and vivid risograph grain
-- [Halftone](references/halftone.md): two objects, one metaphor, blue glow
-- [Cobalt](references/cobalt.md): blue ballpoint engraving, one red accent
-- [Glitch](references/glitch.md): luminous holograms dissolving into pixels
+- [Prism](references/prism.md): refracted silhouettes
+- [Collage](references/collage.md): grainy photo cutouts
+- [Halftone](references/halftone.md): blue-glow metaphor
+- [Cobalt](references/cobalt.md): ballpoint engraving
+- [Glitch](references/glitch.md): pixelated holograms
 
 Text-free illustrations:
 
-- [Folk](references/folk.md): patterned acrylic landscapes
-- [Macro](references/macro.md): luminous organisms up close
-- [Storybook](references/storybook.md): playful mid-century gouache
-- [Anime](references/anime.md): weathered places, dappled light
-- [Ink](references/ink.md): scratchy black lines, one bright detail
+- [Folk](references/folk.md): patterned acrylic
+- [Macro](references/macro.md): luminous organisms
+- [Storybook](references/storybook.md): playful gouache
+- [Anime](references/anime.md): dappled scenery
+- [Ink](references/ink.md): one bright detail
 
-Design studies with readable annotations:
+Annotated design studies:
 
-- [Sketch](references/sketch.md): ink and watercolour, optional variations
-- [Codex](references/codex.md): jewel-toned specimen with four circular details
-- [Blueprint](references/blueprint.md): precise pen-and-wash cutaway
-- [Inventor](references/inventor.md): playful retro-futurist inventions
+- [Sketch](references/sketch.md): watercolour, optional variations
+- [Codex](references/codex.md): specimen with four details
+- [Blueprint](references/blueprint.md): precise cutaway
+- [Inventor](references/inventor.md): playful machines
 
 ## Compose
 
-- Fill placeholders from the input. Include all scene and treatment rules.
-- For PowerPoint, include the supplied subject bounds, clear areas and opaque background in the prompt. These override conflicting style directions to centre, crop or fill the frame. Keep the subject whole and reserved areas blank. Never draw layout guides.
-- Preserve meaning, count and order. Use one coordinated vignette or study per item. Never invent facts or subjects.
-- Keep context and instructions non-rendering. An empty whitelist or no-text request forbids lettering, numbers and label leaders. If the style requires captions, report the conflict and stop. Never imitate writing or add filler digits.
-- If given a whitelist, render only those fields verbatim. Otherwise, add text only for required captions or short design-study labels based on visible features. Use numbers only for supplied values with their original units or exact counts of visible items.
-- In design studies, quote each exact label in the prompt and specify which feature it points to. Omit unsupported annotations. Supplied typography overrides the style's lettering treatment.
-- Respect object and character exclusions. Match each object's transformation to the pose and point of contact.
+- Fill placeholders. Preserve scene, treatment, meaning, count and order. One vignette or study per item. Never invent facts or subjects. Respect exclusions; match transformations to pose and contact.
+- For PowerPoint, `--slide` or `--space`, include requested bounds, blank areas and background in the prompt, overriding conflicting style rules. Keep subjects whole without visible guides.
+- Never render flags, context, instructions, imitation writing or filler digits. For no-text or an empty whitelist, omit lettering, numbers and leaders. If this conflicts with required captions, explain and stop.
+- Render only whitelisted fields verbatim. Without a whitelist, allow only required captions or short design-study labels. Numbers require supplied values with original units or exact visible counts.
+- Quote each design label and identify its visible target. Omit unsupported annotations. Supplied typography takes precedence.
 
 ## Return
 
-- **Skill:** return one prompt internally, with style and settings as separate metadata. Never post prompts to chat.
-- **User:** show the Markdown prompt alongside style and settings. Follow `chief-os-design`: Voice.
+- **Skill:** return one prompt internally with separate style and settings metadata, never in chat.
+- **User:** Markdown prompt with style and settings per `chief-os-design` Voice.
 - Never generate images, write files or claim image creation.

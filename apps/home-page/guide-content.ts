@@ -58,12 +58,11 @@ const guides: Record<SkillId, Guide> = {
   "image-prompt": {
     title: "Describe an illustration",
     description:
-      "Name a style in one word and describe your subject. If you leave out the style, ChiefOS uses Doodle. You get instructions for an image generator, not the picture itself.",
+      "Describe your subject in plain language or start with a style shortcut. ChiefOS uses Doodle if you don’t choose a style. It returns a prompt and settings for an image generator, not the image itself.",
     dependencies: [
       { skill: "design", purpose: "Guides how ChiefOS explains the prompt and settings." },
     ],
-    example:
-      "Write a Doodle prompt for a tiny pilot riding a hot-air balloon made from a real orange.",
+    example: "--bl --r 9:6 A vintage camera with a cutaway lens",
   },
   "illustrated-page": {
     title: "Plan an illustrated page",

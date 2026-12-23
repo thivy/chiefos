@@ -68,6 +68,29 @@ item, then one page prompt for the image generator.
 You can also ask for one part on its own, such as "triage my email" or "what is on my
 calendar", without running the full routine.
 
+### Image prompt shortcuts
+
+In Cowork, describe the subject in plain language or put options before it.
+These two requests select Blueprint and return the same 3:2 landscape setting:
+
+```text
+/chief-os-image-prompt --bl 9:6 A vintage camera
+/chief-os-image-prompt --bl --r 9:6 A vintage camera
+```
+
+Use `--ratio` or `--r` for width:height, or put the ratio directly after the
+style flag. Leave out the style for Doodle. Use `--no-text` to omit lettering.
+For a 16:9 slide with an opaque sage background and no text, reserve space for
+editable content on the left:
+
+```text
+/chief-os-image-prompt --bl --slide --space left:55% A vintage camera
+```
+
+`--space` accepts left, right, top or bottom and 1–99%. Dictionary requires
+captions, so it conflicts with `--no-text` and `--slide`. Use
+`/chief-os-image-prompt --help` for all [style shortcuts and options](extension/skills/chief-os-image-prompt/SKILL.md#shorthand).
+
 ---
 
 ## How a run works

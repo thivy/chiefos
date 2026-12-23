@@ -17,6 +17,17 @@ interface SkillDocument {
   styleExample?: { prompt: string; note?: string; images: CarouselImage[] };
 }
 
+function styleShortcut(name: string, files: GuideIndex["files"]) {
+  const style = name.replace(/\.md$/, "");
+  for (let length = 2; length < style.length; length++) {
+    const prefix = style.slice(0, length);
+    if (!files.some((file) => file.name !== name && file.name.startsWith(prefix))) {
+      return `--${prefix}`;
+    }
+  }
+  return `--${style}`;
+}
+
 function FileIcon({ folder = false }: { folder?: boolean }) {
   return (
     <svg
@@ -72,7 +83,12 @@ function SkillFiles({
           )}
           <span className="font-mono">{name}</span>
           {(!thumbnails || name !== main.name) && (
-            <span className="text-foreground/70">{title}</span>
+            <span className="text-foreground/70">
+              {title}{" "}
+              {hasExample && (
+                <code className="ml-1 text-foreground">{styleShortcut(name, files)}</code>
+              )}
+            </span>
           )}
         </a>
       </li>
@@ -158,12 +174,58 @@ function SkillGuide({
       <section>
         <CopyBlock text={`${command} ${example}`} />
       </section>
+      {isGallery && (
+        <section>
+          <h2 id="shortcuts">Image shortcuts</h2>
+          <p>
+            Put options before your subject in Cowork. Here, <code>--bl</code> selects Blueprint and{" "}
+            <code>--r 9:6</code> sets a landscape ratio of <code>3:2</code>. For the short version,
+            use <code>--bl 9:6</code>.
+          </p>
+          <ul className="mt-4 list-disc space-y-2 pl-6">
+            <li>
+              <strong>Style.</strong> Use one shortcut from the list below or the full name, like{" "}
+              <code>--blueprint</code>. Start with at least two letters. If you enter{" "}
+              <code>--co</code> or <code>--in</code>, ChiefOS lists the matches instead of guessing.
+            </li>
+            <li>
+              <strong>Ratio.</strong> Use positive whole numbers for width and height. Put{" "}
+              <code>9:16</code> directly after the style for a portrait, or use{" "}
+              <code>--r 9:16</code> or <code>--ratio 9:16</code>. The ratio goes in the settings,
+              not the prompt.
+            </li>
+            <li>
+              <strong>Clear space.</strong> <code>--space left:55%</code> keeps the left 55% blank
+              and puts the subject on the right. Choose left, right, top or bottom and 1–99%.
+            </li>
+            <li>
+              <strong>No lettering.</strong> <code>--no-text</code> removes labels, numbers and
+              their arrows. Dictionary needs captions, so it can’t use this option or{" "}
+              <code>--slide</code>.
+            </li>
+            <li>
+              <strong>Help.</strong> Type <code>{command} --help</code> to see styles, shortcuts and
+              examples without writing a prompt.
+            </li>
+          </ul>
+          <div className="mt-6">
+            <CopyBlock
+              heading={{ id: "slide-example", title: "Leave room for slide text" }}
+              text={`${command} --bl --slide --space left:55% A vintage camera with a cutaway lens`}
+            />
+          </div>
+          <p>
+            <code>--slide</code> sets 16:9, an opaque sage background and no lettering. It keeps the
+            whole subject at least 5% from the edges. Add editable text in PowerPoint later.
+          </p>
+        </section>
+      )}
       <SkillFiles topic={topic} files={files} selected={file.name} thumbnails={thumbnails} />
       {file.styleExample && (
         <div key={file.name} className="mt-6">
           <CopyBlock
             heading={{ id: "style-example", title: file.title }}
-            text={`${command} Compose one image prompt in ${file.title} style. ${file.styleExample.prompt}`}
+            text={`${command} ${styleShortcut(file.name, files)} 16:9 ${file.styleExample.prompt}`}
           />
           {file.styleExample.note && <p className="mt-3 text-sm">{file.styleExample.note}</p>}
           <a
