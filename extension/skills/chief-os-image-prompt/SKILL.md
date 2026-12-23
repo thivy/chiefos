@@ -5,7 +5,7 @@ description: "Compose one illustration prompt in a selected style. Use only when
 
 # ChiefOS Image Prompt
 
-One item or Dictionary pattern counts as one illustration. For multiple illustrations use `chief-os-illustrated-page`.
+One item, Dictionary pattern or Splash montage counts as one illustration. For multiple illustrations use `chief-os-illustrated-page`.
 
 ## Shorthand
 
@@ -27,6 +27,7 @@ Optional text:
 
 - [Doodle](references/doodle.md): real objects, ink characters
 - [Science](references/science.md): illustrated research
+- [Splash](references/splash.md): comic ink, iridescent washes
 
 Required captions:
 
@@ -60,7 +61,7 @@ Annotated design studies:
 - Fill placeholders. Preserve scene, treatment, meaning, count and order. One vignette or study per item. Never invent facts or subjects. Respect exclusions; match transformations to pose and contact.
 - For PowerPoint, `--slide` or `--space`, include requested bounds, blank areas and background in the prompt, overriding conflicting style rules. Keep subjects whole without visible guides.
 - Never render flags, context, instructions, imitation writing or filler digits. For no-text or an empty whitelist, omit lettering, numbers and leaders. If this conflicts with required captions, explain and stop.
-- Render only whitelisted fields verbatim. Without a whitelist, allow only required captions or short design-study labels. Numbers require supplied values with original units or exact visible counts.
+- Render only whitelisted fields verbatim. Without a whitelist, allow only required captions, short design-study labels or explicitly supplied Splash titles and labels. Numbers require supplied values with original units or exact visible counts.
 - Quote each design label and identify its visible target. Omit unsupported annotations. Supplied typography takes precedence.
 
 ## Return

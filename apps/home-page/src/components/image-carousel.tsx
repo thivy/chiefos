@@ -1,6 +1,4 @@
 import { cn } from "cnfast";
-import { useStore } from "zustand";
-import { useScopedStore } from "../use-scoped-store";
 
 export interface CarouselImage {
   src: string;
@@ -8,13 +6,21 @@ export interface CarouselImage {
   alt: string;
 }
 
-export function ImageCarousel({ images, label }: { images: CarouselImage[]; label: string }) {
-  const selection = useScopedStore(() => 0);
-  const index = useStore(selection);
+export function ImageCarousel({
+  images,
+  label,
+  index,
+  onSelect,
+}: {
+  images: CarouselImage[];
+  label: string;
+  index: number;
+  onSelect: (index: number) => void;
+}) {
   const image = images[index];
 
   function step(offset: number) {
-    selection.setState((current) => (current + offset + images.length) % images.length);
+    onSelect((index + offset + images.length) % images.length);
   }
 
   return (
@@ -72,7 +78,7 @@ export function ImageCarousel({ images, label }: { images: CarouselImage[]; labe
             type="button"
             aria-label={`Show image ${position + 1}: ${alt}`}
             aria-current={position === index ? "true" : undefined}
-            onClick={() => selection.setState(position)}
+            onClick={() => onSelect(position)}
             className="max-w-24 min-w-6 flex-1 cursor-pointer rounded-md ring-1 ring-foreground/15 hover:ring-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-4 aria-[current]:ring-2 aria-[current]:ring-foreground aria-[current]:ring-offset-2 sm:min-w-10"
           >
             <img

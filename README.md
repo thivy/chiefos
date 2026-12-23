@@ -52,7 +52,7 @@ You can ask for any skill directly. Brief, Schedule, Visual Minutes and PowerPoi
 | **chief-os-brief**            | "Give me my morning brief"                       | The whole daily routine, from reading your inbox to sending the summary email                                                                                                                    |
 | **chief-os-schedule**         | "Set up my daily runs"                           | Sets the two daily times. Run once, then forget about it                                                                                                                                         |
 | **chief-os-visual-minutes**   | "Sketch out this meeting for me"                 | Turns one meeting into a single illustrated page: the key moments along its timeline, and the follow-up actions that came out of it                                                              |
-| **chief-os-image-prompt**     | "Use chief-os-image-prompt for a Doodle balloon"  | Composes a prompt in one of [17 illustration styles](extension/skills/chief-os-image-prompt/SKILL.md#style). Choose a style by name, such as Doodle (default), Anime or Blueprint. It never generates images |
+| **chief-os-image-prompt**     | "Use chief-os-image-prompt for a Doodle balloon"  | Composes a prompt in one of [18 illustration styles](extension/skills/chief-os-image-prompt/SKILL.md#style). Choose a style by name, such as Doodle (default), Anime or Blueprint. It never generates images |
 | **chief-os-illustrated-page** | "Show a balloon ride in four scenes on one page" | Combines illustrations, headings and captions into [one page prompt](extension/skills/chief-os-illustrated-page/SKILL.md). It never generates images                                             |
 | **chief-os-powerpoint**       | "Build a deck from these notes"                  | Plans the story, picks a layout for each slide, adds consistent motion and illustrations, checks every slide by eye, and delivers an editable PowerPoint file                                    |
 | **chief-os-motion**           | "Add consistent animation to this page"          | Uses short web transitions and [automatic PowerPoint builds](extension/skills/chief-os-motion/references/powerpoint.md) with Ascend and Fade. Both remain readable without motion                  |
@@ -82,6 +82,16 @@ Choose one style by its full name or a unique prefix of at least two letters.
 For example, `--co` lists Cobalt (`--cob`), Codex (`--cod`) and Collage (`--col`)
 instead of guessing. Without a style, [Doodle](extension/skills/chief-os-image-prompt/references/doodle.md)
 pairs a photorealistic everyday object with a hand-drawn character.
+
+[Splash](extension/skills/chief-os-image-prompt/references/splash.md) (`--sp`) uses
+black comic ink and iridescent marker washes. It adds only the title or labels
+you supply. In the [Splash gallery](https://thivy.github.io/chiefos/docs.html?topic=chief-os-image-prompt&reference=splash.md#style-example),
+follow Pip's search for rain and copy each scene's prompt. The third and fifth
+scenes tell the story without words.
+
+```text
+/chief-os-image-prompt --sp Draw a fox catching rain from a balloon with a butterfly net. Title the burst "CATCH THE RAIN". Label the net "MIST NET" and the falling droplet "FIRST DROP".
+```
 
 Use `--ratio` or `--r` for width:height, or put the ratio directly after the
 style flag. Use `--no-text` to omit lettering.

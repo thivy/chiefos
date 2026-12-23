@@ -95,13 +95,65 @@ export const guideByTopic = new Map(
   Object.entries(guides).map(([id, guide]) => [`chief-os-${id}`, guide]),
 );
 
+type Gallery<T> = [T, T, T, T, T, ...T[]];
+
+export interface StoryScene {
+  alt: string;
+  story: string;
+  prompt: string;
+}
+
 interface StyleExample {
   prompt: string;
+  omitRatio?: boolean;
   note?: string;
-  images: [string, string, string, string, string, ...string[]];
+  images: [] | Gallery<string> | Gallery<StoryScene>;
 }
 
 export const styleExamples: Record<string, StyleExample> = {
+  "splash.md": {
+    prompt:
+      "Draw a little orange fox with brass goggles and a red scarf, and a blue and violet hot-air balloon with a golden crescent patch.",
+    omitRatio: true,
+    note: "Follow Pip’s search for rain. Choose a scene to copy its prompt. Scenes 3 and 5 tell the story without lettering.",
+    images: [
+      {
+        alt: "“THE LAST SEED”. A fox lifts off above a dry valley. “SUN SEED” points to a seed under glass and “RAIN FLASK” to an empty bottle.",
+        story:
+          "The valley’s last sunflower seed has put out a tiny root. Pip has until sunset to find it a drink.",
+        prompt:
+          "Show the fox lifting off with an empty glass flask, looking back at the last sunflower seed under a glass dome on cracked earth. Title the burst “THE LAST SEED”. Label the seed “SUN SEED” and the bottle “RAIN FLASK”.",
+      },
+      {
+        alt: "“CATCH THE RAIN”. Pip catches a shower in a “MIST NET”. The “FIRST DROP” falls into a hanging flask.",
+        story:
+          "The only cloud Pip can find is smaller than the basket. A butterfly net and a little patience coax a few drops into the flask.",
+        prompt:
+          "Show the fox leaning out of the basket to catch rain from a tiny cloud with a copper butterfly net. Hang a glass flask beneath it. Title the burst “CATCH THE RAIN”. Label the net “MIST NET” and the falling droplet “FIRST DROP”.",
+      },
+      {
+        alt: "Pip leans from the basket and tips the last drops of water into a thirsty flying whale calf’s mouth.",
+        story:
+          "On the way home, Pip meets a sky whale too thirsty to sing for its family. Pip tips the flask until the very last drop falls.",
+        prompt:
+          "At sunset, show the fox leaning out of the basket to share the last drops of water with a thirsty blue whale calf floating in the clouds. Bring their faces close and catch the drops between them. No text.",
+      },
+      {
+        alt: "“THE RAIN SONG”. “THE CALL” marks the calf’s song. Two whales labelled “RAIN POD” shower the valley as Pip waves.",
+        story:
+          "The calf finds its voice. Two great whales answer, and Pip guides them home. A whole valley drinks what one flask could never carry.",
+        prompt:
+          "Show the fox waving from the basket as a little flying whale sings. Two great blue whales follow, trailing rain over the parched valley. Title the burst “THE RAIN SONG”. Label the sound ripples “THE CALL” and the two large whales “RAIN POD”.",
+      },
+      {
+        alt: "Pip and the blue whale calf touch noses on a giant sunflower high above a green valley. The empty balloon floats nearby.",
+        story:
+          "By summer the sunflower grows tall enough to reach the clouds. Now Pip can visit a friend without ever leaving the garden.",
+        prompt:
+          "Show the fox sitting on a giant sunflower above a green valley, touching noses with a smiling blue whale calf in the sky. Let the empty balloon drift nearby. Catch the sunlight in raindrops on the leaves. No text.",
+      },
+    ],
+  },
   "macro.md": {
     prompt:
       "Grow a hot-air balloon from translucent marine tissue. Fan blue fibres through the ruffled teal envelope and suspend a glowing coral-orange basket of pearls from fine tendrils. Let smaller forms fade into the midnight-blue water. No text.",

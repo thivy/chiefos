@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
-import type { Guide } from "../guide-content";
+import { useStore } from "zustand";
+import type { Guide, StoryScene } from "../guide-content";
 import { CopyBlock } from "./components/copy-block";
 import { ImageCarousel, type CarouselImage } from "./components/image-carousel";
+import { useScopedStore } from "./use-scoped-store";
 import type { SkillId } from "./features/landing/skills-flow/reducer";
 import { SKILLS, skillTitle } from "./features/landing/skills-flow/skills";
 
@@ -14,7 +16,12 @@ interface SkillDocument {
   title: string;
   source?: string;
   html: string;
-  styleExample?: { prompt: string; note?: string; images: CarouselImage[] };
+  styleExample?: {
+    prompt: string;
+    omitRatio?: boolean;
+    note?: string;
+    images: (CarouselImage | (CarouselImage & StoryScene))[];
+  };
 }
 
 function styleShortcut(name: string, files: GuideIndex["files"]) {
@@ -100,7 +107,7 @@ function SkillFiles({
       <h2 id="instructions">Skill files</h2>
       {thumbnails && (
         <p>
-          Choose a style to compare images and copy its hot-air balloon prompt, or explore{" "}
+          Choose a style to copy its hot-air balloon prompt, or explore{" "}
           <a href="?topic=chief-os-illustrated-page#illustrated-pages">Illustrated Page</a> for a
           sequence of scenes.
         </p>
@@ -130,6 +137,55 @@ function SkillFiles({
         </ul>
       </nav>
     </section>
+  );
+}
+
+function StyleExample({
+  title,
+  command,
+  example,
+}: {
+  title: string;
+  command: string;
+  example: NonNullable<SkillDocument["styleExample"]>;
+}) {
+  const selection = useScopedStore(() => 0);
+  const index = useStore(selection);
+  const image = example.images[index];
+  const scene = image && "story" in image ? image : undefined;
+  const ratio = example.images.length && !example.omitRatio ? "16:9 " : "";
+  const prompt = `${command} ${ratio}${example.prompt}`;
+
+  return (
+    <div className="mt-6">
+      {scene ? (
+        <h3 id="style-example">{title}</h3>
+      ) : (
+        <CopyBlock heading={{ id: "style-example", title }} text={prompt} />
+      )}
+      {example.note && <p className="mt-3 text-sm">{example.note}</p>}
+      <a href="#skill-content" className="mt-3 inline-block text-sm underline underline-offset-4">
+        Read the style instructions
+      </a>
+      {image && (
+        <ImageCarousel
+          label={`${title} examples`}
+          images={example.images}
+          index={index}
+          onSelect={selection.setState}
+        />
+      )}
+      {scene && (
+        <div className="mt-4 space-y-5">
+          <p aria-live="polite">{scene.story}</p>
+          <CopyBlock
+            key={scene.src}
+            heading={{ id: "scene-prompt", title: "Scene prompt" }}
+            text={`${prompt} ${scene.prompt}`}
+          />
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -225,20 +281,12 @@ function SkillGuide({
       )}
       <SkillFiles topic={topic} files={files} selected={file.name} thumbnails={thumbnails} />
       {file.styleExample && (
-        <div key={file.name} className="mt-6">
-          <CopyBlock
-            heading={{ id: "style-example", title: file.title }}
-            text={`${command} ${styleShortcut(file.name, files)} 16:9 ${file.styleExample.prompt}`}
-          />
-          {file.styleExample.note && <p className="mt-3 text-sm">{file.styleExample.note}</p>}
-          <a
-            href="#skill-content"
-            className="mt-3 inline-block text-sm underline underline-offset-4"
-          >
-            Read the style instructions
-          </a>
-          <ImageCarousel label={`${file.title} examples`} images={file.styleExample.images} />
-        </div>
+        <StyleExample
+          key={file.name}
+          title={file.title}
+          command={`${command} ${styleShortcut(file.name, files)}`}
+          example={file.styleExample}
+        />
       )}
       {children}
       <section>
