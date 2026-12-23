@@ -5,7 +5,7 @@ description: "Turn one meeting transcript, recap or chat into an illustrated tim
 
 # ChiefOS Visual Minutes
 
-Use `chief-os-design`: Voice, local dates and source timing. Proceed without confirmation unless instructed to ask.
+Use `chief-os-voice` for wording and local dates. Preserve source timing. Proceed without confirmation unless instructed to ask.
 
 1. **Resolve one meeting** per [Meeting Capture](references/meeting-capture.md). Stop and explain if no recap, transcript or chat exists. Never infer facts from invitations, agendas, tone or attendance. Attribute only to named speakers.
 2. **Build two collections** from evidence only: chronological moments, then actions in agreement order. Never move or reorder items for layout. If both are empty, report and stop.

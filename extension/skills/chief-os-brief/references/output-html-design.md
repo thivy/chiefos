@@ -7,7 +7,7 @@ Use `/app` for structure, implementation and publishing. Find `chiefos` and upda
 
 ## Tokens and type
 
-- `chief-os-design` Palette: named custom properties on `:root` (hex only there). Alpha: `color-mix(in oklch, var(--foreground) <alpha>, transparent)`.
+- [Palette](palette.md): named custom properties on `:root` (hex only there). Alpha: `color-mix(in oklch, var(--foreground) <alpha>, transparent)`.
 - `--radius: 0.625rem`; cards and links use `0.375rem`; only avatars and corner dots are round.
 - Font: `"Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif`; base `line-height: 1.5rem`.
 - Scale: `display-lg` `clamp(1.875rem,5vw,3rem)`/1.08/600/-0.05em; `display-md` `clamp(1.25rem,4vw,1.875rem)`/1.1/600/-0.025em; `display-sm` `clamp(1.125rem,3vw,1.25rem)`/1.15/550; `display-xs` 0.875rem/1.2/550; `content` 1rem; `caption` 0.8125rem/1.3/500 Muted; `card-title` 1rem/1.35/600; `card-body` 0.875rem/1.5 Body text. `text-wrap: balance` on display and card titles, `pretty` on card body and summary. One real `h1`.
@@ -21,7 +21,7 @@ Use `/app` for structure, implementation and publishing. Find `chiefos` and upda
 
 ## Card anatomy
 
-Follow `chief-os-design`: Card. `position: relative`, flex column, border, radius, soft shadow; task pastel, otherwise White. In order:
+Follow the [card rules](card.md). Use `position: relative`, flex column, border, radius and a soft shadow for item cards. In order:
 
 1. **Corner marks:** non-interactive overlay at 0.4 opacity, dot grids 0.5rem from corners.
 2. **Header:** `caption` timestamp (never wraps), then source icon (0.6 opacity) and label (ellipsis if long).

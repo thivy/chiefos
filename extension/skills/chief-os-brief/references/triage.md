@@ -1,6 +1,6 @@
 # Triage
 
-Use `chief-os-design`: Voice and `memory.md` relationships/domains. Score current threads, not individual messages.
+Use `chief-os-voice` for wording and `memory.md` for relationships and domains. Score current threads, not individual messages.
 
 ## Approach
 

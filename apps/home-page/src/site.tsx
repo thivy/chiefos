@@ -6,10 +6,21 @@ const Landing = lazy(() => import("./landing-page"));
 const Docs = lazy(() => import("./docs-page"));
 const base = import.meta.env.BASE_URL;
 const pages = new Set([base, `${base}index.html`, `${base}docs.html`]);
-const useNavigation = create(() => ({ url: new URL(location.href) }));
+const useNavigation = create(() => ({ url: currentUrl() }));
+
+function currentUrl() {
+  const url = new URL(location.href);
+  if (url.pathname === `${base}docs.html` && url.searchParams.get("topic") === "chief-os-design") {
+    const reference = url.searchParams.get("reference");
+    const visual = reference === "palette.md" || reference === "card.md";
+    url.searchParams.set("topic", visual ? "chief-os-brief" : "chief-os-voice");
+    if (url.hash === "#chiefos-design") url.hash = "#chiefos-voice";
+  }
+  return url;
+}
 
 function syncLocation() {
-  useNavigation.setState({ url: new URL(location.href) });
+  useNavigation.setState({ url: currentUrl() });
 }
 
 export function Site() {

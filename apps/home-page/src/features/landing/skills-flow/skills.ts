@@ -54,9 +54,9 @@ const SKILLS: Record<SkillId, SkillMeta> = {
     Icon: NewspaperIcon,
   },
   motion: { name: "Motion", command: "/chief-os-motion", tone: "bg-card", Icon: GaugeIcon },
-  design: {
-    name: "Look and wording",
-    command: "/chief-os-design",
+  voice: {
+    name: "Voice",
+    command: "/chief-os-voice",
     tone: "bg-card",
     Icon: PenCilSparklesIcon,
   },

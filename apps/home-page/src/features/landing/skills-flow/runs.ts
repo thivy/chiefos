@@ -34,6 +34,18 @@ const BRIEF_PERMISSIONS: FlowStep[] = [
 const BRIEF_BODY: FlowStep[] = [
   {
     event: {
+      type: "helper_called",
+      caller: "brief",
+      helper: "voice",
+      use: "Wording",
+      calls: 1,
+    },
+    title: "Brief asks Voice for the writing rules",
+    why: "You need to see the most important decision or deadline first.",
+    how: "Brief applies the same rules to summaries, tasks and draft replies.",
+  },
+  {
+    event: {
       type: "inputs_read",
       skill: "brief",
       inputs: ["email", "calendar", "Teams chat", "meeting recaps"],
@@ -91,18 +103,6 @@ const BRIEF_BODY: FlowStep[] = [
     how: "Motion supplies the timing and the effects for the web. The brief never picks them itself.",
   },
   {
-    event: {
-      type: "helper_called",
-      caller: "brief",
-      helper: "design",
-      use: "Colours, cards",
-      calls: 1,
-    },
-    title: "Brief asks design for the look",
-    why: "The app, the cards, and the email must look the same.",
-    how: "Design supplies the colours and the card style. The email uses the same colours.",
-  },
-  {
     event: { type: "artifact_saved", skill: "brief", artifact: "ChiefOS app" },
     title: "Brief publishes your ChiefOS app",
     why: "You read the briefing in the app and tick off tasks there.",
@@ -138,13 +138,13 @@ const RUNS: Record<EntryId, FlowRun> = {
         event: {
           type: "helper_called",
           caller: "schedule",
-          helper: "design",
+          helper: "voice",
           use: "Wording",
           calls: 1,
         },
-        title: "Schedule asks design for the voice",
+        title: "Schedule asks Voice for the writing rules",
         why: "Every question and report to you uses the same plain words.",
-        how: "Design only gives wording rules. It never does the work itself.",
+        how: "Voice guides the wording. Schedule asks for your times and sets up the runs.",
       },
       {
         event: { type: "user_asked", skill: "schedule" },
@@ -231,11 +231,11 @@ const RUNS: Record<EntryId, FlowRun> = {
         event: {
           type: "helper_called",
           caller: "visual-minutes",
-          helper: "design",
+          helper: "voice",
           use: "Wording",
           calls: 1,
         },
-        title: "It asks design for the voice",
+        title: "It asks Voice for the writing rules",
         why: "Every line in the chat summary and in the image uses the same plain words.",
         how: "It then picks out seven key moments in order, and three follow-up actions with owners and due dates. It tells you both in chat before it makes the image.",
       },
@@ -298,13 +298,13 @@ const RUNS: Record<EntryId, FlowRun> = {
         event: {
           type: "helper_called",
           caller: "powerpoint",
-          helper: "design",
-          use: "Colours, cards",
+          helper: "voice",
+          use: "Wording",
           calls: 1,
         },
-        title: "It asks design for colours and cards",
-        why: "Every deck uses the ChiefOS colours and card style. The layout stays free.",
-        how: "Design supplies the colours and the card style, with a small set of card layouts to choose from.",
+        title: "It asks Voice for the writing rules",
+        why: "Each slide should lead with its main point.",
+        how: "Deck builder applies the Voice rules to slides, speaker notes and alt text. It keeps quotes and fixed labels unchanged and uses its own visual design system.",
       },
       {
         event: {

@@ -50,7 +50,7 @@ interface DailyBriefing {
 ### Rules
 
 - Exact properties and nullability. Require non-empty absolute deep links (`url`); omit rather than invent.
-- Full local `date`, e.g. `Wednesday, 23 September 2026`. `timestamp` and `deadline`: `chief-os-design` Voice.
+- Full local `date`, e.g. `Wednesday, 23 September 2026`. `timestamp` and `deadline`: `chief-os-voice`.
 - After finalising `todo.items`, set each message's `taskTitle` to the exact `title` of the task it created or supports (exactly one match), otherwise `null`.
 - Before rendering, verify consistent names, dates, times and status; check `summary` and `recommendedAction` lengths.
 

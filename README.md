@@ -45,7 +45,7 @@ what changed, so it does not repeat the morning back at you.
 
 ## The eight skills
 
-You can ask for seven skills directly. The eighth, `chief-os-design`, supplies the shared look and voice.
+You can ask for any skill directly. Brief, Schedule, Visual Minutes and PowerPoint also use `chief-os-voice` for writing.
 
 | Skill                         | You would say                                    | What it does                                                                                                                                                                                     |
 | ----------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -56,7 +56,7 @@ You can ask for seven skills directly. The eighth, `chief-os-design`, supplies t
 | **chief-os-illustrated-page** | "Show a balloon ride in four scenes on one page" | Combines illustrations, headings and captions into [one page prompt](extension/skills/chief-os-illustrated-page/SKILL.md). It never generates images                                             |
 | **chief-os-powerpoint**       | "Build a deck from these notes"                  | Plans the story, picks a layout for each slide, adds consistent motion and illustrations, checks every slide by eye, and delivers an editable PowerPoint file                                    |
 | **chief-os-motion**           | "Add consistent animation to this page"          | Uses short web transitions and [automatic PowerPoint builds](extension/skills/chief-os-motion/references/powerpoint.md) with Ascend and Fade. Both remain readable without motion                  |
-| **chief-os-design**           | You never call it yourself                       | The shared look and voice that the others name: the house wording, the colour palette, and the card style                                                                                        |
+| **chief-os-voice**            | "Rewrite this update with the decision first"    | Applies the [writing conventions](extension/skills/chief-os-voice/references/conventions.md) to messages, summaries and presentations                                                             |
 
 For one illustration, use `chief-os-image-prompt`. For a sequence, task list or recap,
 use `chief-os-illustrated-page`. Give each item a title and a caption of at least
@@ -234,7 +234,7 @@ Worth understanding if you plan to change how the assistant behaves, because it 
 reason changes are cheap and safe to make.
 
 The daily routine is written once, as a nine-step procedure in a single file. Each step
-names the one document it consults. Those documents, called references, hold the detail:
+names the documents it consults. Those documents, called references, hold the detail:
 how to score an email, how to extract verified meeting outcomes, how to word a draft, and
 what the summary email should look like. They are read only at the step that needs them.
 
@@ -244,7 +244,7 @@ The routine itself does not change, and no other step is affected.
 ```
 chief-os-brief/
   SKILL.md      the nine-step routine, and the safety rules that hold on every run
-  references/   8 documents, grouped by what they govern
+  references/   10 documents, grouped by what they govern
 ```
 
 The safety rules live in `SKILL.md` rather than a reference, because references are only
@@ -255,26 +255,26 @@ read at the step that needs them and these have to hold whether or not one was o
 | `triage`  | `triage`                                                                                | How all four sources are read, scored, ranked, and categorised |
 | `output-` | `output-briefing`, `output-html-design`, `output-image`, `output-todo`, `output-memory` | The briefing app and output files, and how they look           |
 | `email-`  | `email-draft`, `email-html-design`                                                      | Preparing drafts, and the look of the one email that gets sent |
+| Visuals   | `palette`, `card`                                                                       | Colours and card rules for the app and summary email          |
 
 The order they are consulted during a run:
 
 | Step | Reference consulted                                                                     | What it decides                                           |
 | ---- | --------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| 0    | `chief-os-design`, `output-memory`, `output-todo`                                       | Loads the house rules, your context, and unfinished tasks |
-| 1    | `triage`                                                                                | What matters today, and in what order                     |
+| 0    | `output-memory`, `output-todo`                                                          | Checks permissions and prepares the working files         |
+| 1    | `chief-os-voice`, `triage`                                                              | What matters today, in what order, and how to word it     |
 | 2    | none                                                                                    | Writes the executive summary                              |
 | 3    | `output-todo`                                                                           | Updates your task list                                    |
 | 4    | `email-draft`                                                                           | Prepares Outlook drafts                                   |
 | 5    | `output-briefing`, `output-image`, `chief-os-image-prompt`, `chief-os-illustrated-page` | Builds the briefing data and the image                    |
-| 6    | `output-html-design`, `chief-os-motion`                                                 | Builds the `chiefos` app with `/app`, image included      |
+| 6    | `output-html-design`, `palette`, `card`, `chief-os-motion`                              | Builds the `chiefos` app with `/app`, image included      |
 | 7    | `output-memory`                                                                         | Verifies everything, and saves anything worth remembering |
-| 8    | `email-html-design`                                                                     | Sends the summary to you                                  |
+| 8    | `email-html-design`, `palette`, `card`                                                  | Sends the summary to you                                  |
 
-`chief-os-design` is the single home for house style, which is why the tone stays consistent
-whether you are reading the briefing, a draft reply, or the summary email, and why no
-other file restates it. `output-html-design` and `email-html-design` are deliberately
-separate: the `chiefos` app is read in a browser and uses the full design system, while
-the summary email is built from a stricter, email-safe subset that survives Outlook.
+Daily Brief owns the [palette](extension/skills/chief-os-brief/references/palette.md)
+and [card rules](extension/skills/chief-os-brief/references/card.md) shared by its app
+and summary email. The app uses browser styles and the email uses Outlook-safe markup.
+PowerPoint follows its own [design system](extension/skills/chief-os-powerpoint/references/design-system.md).
 
 ---
 
@@ -319,17 +319,17 @@ Skills are registered in the `agentSkills` array of
   manifest. A skill only earns its own folder if a user would ask for it directly, or if
   several skills share it.
 - **Adding a rule that applies everywhere:** a safety rule goes in the Invariants list in
-  `SKILL.md`; a wording or formatting rule goes in the `chief-os-design` skill. Either way it is
+  `SKILL.md`; a shared writing rule goes in `chief-os-voice`. Either way it is
   written once, so a rule stated twice is a bug.
 
 The `chiefos` app is built with `/app` from
 [output-html-design.md](extension/skills/chief-os-brief/references/output-html-design.md)
 and the summary email from
 [email-html-design.md](extension/skills/chief-os-brief/references/email-html-design.md).
-Each output has exactly one design source, and the two must never be swapped. The shape of
+Keep the browser and email layout rules separate. The shape of
 the data they render is defined as TypeScript interfaces in
 [output-briefing.md](extension/skills/chief-os-brief/references/output-briefing.md).
 
-House style for everything the user sees is set in the `chief-os-design` skill, in
-[conventions.md](extension/skills/chief-os-design/references/conventions.md): ASD-STE100
+The shared writing rules live in `chief-os-voice`, in
+[conventions.md](extension/skills/chief-os-voice/references/conventions.md): ASD-STE100
 Simplified Technical English (Issue 9), no em dashes, concise and action-oriented.

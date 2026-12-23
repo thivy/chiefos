@@ -9,7 +9,7 @@ const jobs: Record<SkillId, string> = {
   powerpoint: "Turn notes or a document into editable slides.",
   "image-prompt": "Compare illustration styles and copy instructions for an image generator.",
   "illustrated-page": "Arrange related illustrations and captions in one page prompt.",
-  design: "Keep the language, colours and cards consistent.",
+  voice: "Write clear messages that put the main point first.",
   motion: "Make slide transitions and app effects easy to follow.",
 };
 

@@ -1,10 +1,10 @@
 # Palette
 
-Use only these colours. Prefer `oklch`; hex is the fallback.
+Use only these colours for the briefing app and summary email. Prefer `oklch` in the app, with hex fallbacks. Use inline hex in email.
 
 | Token | Web property | Source | Hex | Use |
 |---|---|---|---|---|
-| Warm Paper | `--background` | `oklch(0.978 0.013 56.256)` | `#fff6f0` | Page or slide |
+| Warm Paper | `--background` | `oklch(0.978 0.013 56.256)` | `#fff6f0` | Page background |
 | Ink | `--foreground` | `oklch(0.258 0.038 59.8)` | `#311f10` | Text, icons, corner dots |
 | White | `--card` | `oklch(1 0 0)` | `#ffffff` | Summary and non-item cards |
 | Sage | `--card-sage` | `oklch(0.857 0.05 122.449)` | `#cad6b2` | Card |
@@ -29,4 +29,4 @@ Use Ink alpha, never separate greys. Use solid fallbacks only without alpha supp
 
 ## Rules
 
-Pastels are surfaces only. Use Ink for text and icons on pastels. Restrict Muted text to White and Warm Paper. Exclude Sky and Blush from rotations and decks.
+Pastels are surfaces only. Use Ink for text and icons on pastels. Restrict Muted text to White and Warm Paper. Exclude Sky and Blush from rotations.

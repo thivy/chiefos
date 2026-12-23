@@ -4,7 +4,7 @@ Outlook summary from current JSON ([rendering rules](output-briefing.md#2-render
 
 ## Look
 
-`chief-os-design` Palette inline hex (no `oklch` or alpha): Warm Paper page, Ink text/links, solid Hairline and Muted text. White Overview, Tasks and taskless cards. For task-bearing cards rotate pastels per Card in item order across email, calendar, chat and recaps. `border-radius:6px`; no nested card surfaces.
+Use [Palette](palette.md) inline hex (no `oklch` or alpha): Warm Paper page, Ink text/links, solid Hairline and Muted text. White Overview, Tasks and taskless cards. Follow the [card colour rotation](card.md#surface) across email, calendar, chat and recaps. `border-radius:6px`; no corner marks or nested card surfaces.
 
 ## Markup
 

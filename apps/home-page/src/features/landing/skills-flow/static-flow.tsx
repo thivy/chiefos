@@ -106,10 +106,10 @@ function StaticFlow() {
             usedBy={["Daily brief app", "Deck builder"]}
           />
           <Helper
-            name="Look and wording"
-            command="/chief-os-design"
-            description="Sets the colours, the cards, and how everything is worded."
-            usedBy={["Everything above"]}
+            name="Voice"
+            command="/chief-os-voice"
+            description="Keeps the wording clear and puts the main point first."
+            usedBy={["Schedule", "Daily brief", "Meeting minutes", "Deck builder"]}
           />
         </ul>
       </div>

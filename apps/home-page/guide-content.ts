@@ -14,7 +14,7 @@ const guides: Record<SkillId, Guide> = {
       "Choose when ChiefOS prepares your morning brief and afternoon recap. Change the times in the example before you paste it. Stay in Cowork to review the permission requests.",
     dependencies: [
       { skill: "brief", purpose: "Runs at the times you choose." },
-      { skill: "design", purpose: "Guides the wording of setup questions and reports." },
+      { skill: "voice", purpose: "Guides the wording of setup questions and reports." },
     ],
     example: "Schedule my daily briefings for 8 am and 4 pm in my local time zone.",
   },
@@ -26,7 +26,7 @@ const guides: Record<SkillId, Guide> = {
       { skill: "image-prompt", purpose: "Writes an illustration prompt for each task." },
       { skill: "illustrated-page", purpose: "Arranges the tasks on one illustrated page." },
       { skill: "motion", purpose: "Sets the animations in the briefing app." },
-      { skill: "design", purpose: "Guides the wording, colours and task cards." },
+      { skill: "voice", purpose: "Guides the wording of summaries, tasks and drafts." },
     ],
     example:
       "Give me my morning brief. Highlight decisions due today and draft replies to urgent requests for my review.",
@@ -38,7 +38,7 @@ const guides: Record<SkillId, Guide> = {
     dependencies: [
       { skill: "image-prompt", purpose: "Writes a prompt for each key moment and action." },
       { skill: "illustrated-page", purpose: "Combines the timeline and actions on one page." },
-      { skill: "design", purpose: "Guides the wording of the summary and captions." },
+      { skill: "voice", purpose: "Guides the wording of the summary and captions." },
     ],
     example:
       "Turn my most recent meeting into one illustrated page. Show what we agreed, who owns each action and when it is due.",
@@ -50,7 +50,7 @@ const guides: Record<SkillId, Guide> = {
     dependencies: [
       { skill: "image-prompt", purpose: "Writes prompts when slides need illustrations." },
       { skill: "motion", purpose: "Sets slide transitions and animations." },
-      { skill: "design", purpose: "Guides the colours and card styles." },
+      { skill: "voice", purpose: "Guides the wording of slides, speaker notes and alt text." },
     ],
     example:
       "Turn the attached notes into a short team update. Start with progress, then cover open questions and finish with next steps. On the cover, place the illustration below the editable title on a solid background.",
@@ -59,9 +59,7 @@ const guides: Record<SkillId, Guide> = {
     title: "Describe an illustration",
     description:
       "Describe your subject in plain language or start with a style shortcut. ChiefOS uses Doodle if you don’t choose a style. It returns a prompt and settings for an image generator, not the image itself.",
-    dependencies: [
-      { skill: "design", purpose: "Guides how ChiefOS explains the prompt and settings." },
-    ],
+    dependencies: [],
     example: "--bl --r 9:6 A vintage camera with a cutaway lens",
   },
   "illustrated-page": {
@@ -80,13 +78,13 @@ const guides: Record<SkillId, Guide> = {
     example:
       "Plan the automatic animations for a PowerPoint slide with a title, subtitle, three cards and a final summary. Show the start time of each card and its rows.",
   },
-  design: {
-    title: "Keep the wording and look consistent",
+  voice: {
+    title: "Make your message clear",
     description:
-      "This skill guides the language, colours and cards in ChiefOS. It usually works in the background. You can also ask for its writing rules when preparing a message.",
+      "Voice puts the decision, request or risk first. It guides the writing in briefings, schedule setup, meeting minutes and presentations. You can also ask it to revise a message.",
     dependencies: [],
     example:
-      "Use the ChiefOS Voice rules to suggest how to make the attached update clearer. Put the decision first.",
+      "Rewrite the attached update. Put the decision first, then list who needs to do what and by when. Keep names and quotes unchanged.",
   },
 };
 

@@ -1,5 +1,5 @@
 type EntryId = "schedule" | "brief" | "visual-minutes" | "powerpoint";
-const HELPER_IDS = ["image-prompt", "illustrated-page", "motion", "design"] as const;
+const HELPER_IDS = ["image-prompt", "illustrated-page", "motion", "voice"] as const;
 type HelperId = (typeof HELPER_IDS)[number];
 type SkillId = EntryId | HelperId;
 type SkillStatus = "idle" | "running" | "waiting" | "done";
@@ -52,9 +52,9 @@ const initialState: FlowState = {
     "image-prompt": "idle",
     "illustrated-page": "idle",
     motion: "idle",
-    design: "idle",
+    voice: "idle",
   },
-  calls: { "image-prompt": 0, "illustrated-page": 0, motion: 0, design: 0 },
+  calls: { "image-prompt": 0, "illustrated-page": 0, motion: 0, voice: 0 },
   edges: [],
   inputs: [],
   artifacts: [],

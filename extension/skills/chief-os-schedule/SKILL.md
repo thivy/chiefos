@@ -5,7 +5,7 @@ description: "Create or update ChiefOS morning and afternoon runs, or request pe
 
 # ChiefOS Schedule
 
-Use `chief-os-design`: Voice for questions and reports. For permissions alone, go directly to step 4.
+Use `chief-os-voice` for questions and reports. For permissions alone, go directly to step 4.
 
 ## 1. Choose the Run Times
 
