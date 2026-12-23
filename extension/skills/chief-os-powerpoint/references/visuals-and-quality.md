@@ -1,6 +1,6 @@
 # Visuals, Accessibility, and Quality
 
-Follow the [design system](design-system.md) and [image rules](images.md).
+Follow the [design system](design-system.md).
 
 ## Icons
 

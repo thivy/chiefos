@@ -4,7 +4,7 @@ Outlook summary from current JSON ([rendering rules](output-briefing.md#2-render
 
 ## Look
 
-Use [Palette](palette.md) inline hex (no `oklch` or alpha): Warm Paper page, Ink text/links, solid Hairline and Muted text. White Overview, Tasks and taskless cards. Follow the [card colour rotation](card.md#surface) across email, calendar, chat and recaps. `border-radius:6px`; no corner marks or nested card surfaces.
+Use [Palette](palette.md) inline hex (no `oklch` or alpha): Warm Paper page, Ink text/links, solid Hairline and Muted text. Apply [card surfaces](card.md#surface) across email, calendar, chat and recaps. `border-radius:6px`; no corner marks or toggles.
 
 ## Markup
 
@@ -18,6 +18,6 @@ Use [Palette](palette.md) inline hex (no `oklch` or alpha): Warm Paper page, Ink
 1. Quiet `Daily Assistant` label, greeting and local date.
 2. Overview (White, 1px hairline border, no shadow).
 3. Tasks (White, compact rows split by hairlines; `[ ]` active, `[x]` completed in the plain-text alternative).
-4. Email, Calendar, Teams Chat, Meeting Recaps: heading then content-height cards (metadata, subject, summary, author, hairline, `Next step` label and recommended action). Use muted empty states.
+4. Email, Calendar, Teams Chat, Meeting Recaps: heading then content-height cards (metadata, subject, summary, author name above role). For actions add a full-width hairline, `Next step` and recommended action. Strike through completed actions. Use muted empty states.
 
 Verified absolute `https://` only: link subject (Ink, 600, underlined, accessible label e.g. `Open email: <subject>`); otherwise plain text. Never convey status by colour alone. Image attachment only, never inline.

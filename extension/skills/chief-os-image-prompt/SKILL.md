@@ -9,13 +9,13 @@ One item or Dictionary pattern counts as one illustration. For multiple illustra
 
 ## Shorthand
 
-Accept natural language or leading flags followed by the subject. `--help`: list styles, shortest shortcuts, options and examples; stop.
+Natural language or leading flags then subject. `--help`: list styles, shortest flags, options and examples; stop.
 
-- Style: `--` plus a unique prefix (2+ letters) or full name. On ambiguity, list matches and stop: `--co` → `--cob`, `--cod`, `--col`; `--in` → `--ink`, `--inv`.
-- `--r W:H`, `--ratio W:H` or bare `W:H` immediately after the style flag. Simplify positive integer width:height in settings only (`--bl 9:6` = Blueprint, 3:2).
-- `--space left:55%`: keep the left 55% blank, subject opposite. Accept left/right/top/bottom, 1–99%.
+- Style: `--` + full name or unique prefix (2+ letters). Ambiguous: list matches and stop.
+- `--r W:H`, `--ratio W:H` or bare `W:H` directly after style. Reduce positive integer ratios in settings only.
+- `--space left:55%`: leave left 55% blank, subject opposite. Left/right/top/bottom, 1–99%.
 - `--no-text`: empty whitelist.
-- `--slide`: 16:9, `--no-text`, opaque sage `#F5F7EF`, minimum 5% margins.
+- `--slide`: 16:9, `--no-text`, opaque sage `#F5F7EF`, margins ≥5%.
 
 Explain unknown flags, invalid values, multiple styles or conflicting ratios (including `--slide`) and stop. Ask for a missing subject.
 

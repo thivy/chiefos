@@ -10,7 +10,7 @@ Apply `chief-os-voice` to all text you write, including slide titles, labels, sp
 ## Workflow
 
 1. **Brief.** Read all sources. Establish audience, purpose, decision and length. Ask one question only for story-changing gaps; otherwise choose defaults. Use the user's regional English and supplied brands only. Request evidence or omit unsupported claims.
-2. **Plan.** Read all four references. Map each slide's evidence, [layout](references/layouts.md), visual and motion. Title each slide with one conclusion; titles alone must tell the story. Reserve editable content space before [illustrations](references/images.md).
+2. **Plan.** Map each slide's evidence, [layout](references/layouts.md), visual and motion. Title each slide with one conclusion; titles alone must tell the story. Only for decks with images, read [image rules](references/images.md) before placement or generation. Reserve editable content space first.
 3. **Build.** Apply the [design system](references/design-system.md) and [visual rules](references/visuals-and-quality.md). Only an approved user-supplied brand system may remap colours; preserve roles and contrast. Keep text, shapes, tables, charts and diagrams editable. Simplify, split or move detail to notes; never shrink.
 4. **Animate.** Follow `chief-os-motion` for PowerPoint: Fade transitions, automatic Ascend and Fade entrances only. Use its absolute With Previous timings.
 5. **Verify** wording against Voice and every slide against [delivery checks](references/visuals-and-quality.md#delivery-checks).

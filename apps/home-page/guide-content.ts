@@ -21,7 +21,7 @@ const guides: Record<SkillId, Guide> = {
   brief: {
     title: "Find out what needs you today",
     description:
-      "Bring email, meetings and Teams messages together in one list. If you ask for replies, check Outlook Drafts. You decide what to send.",
+      "Bring email, meetings and Teams messages together. The app and summary email use the same task colours. Mark tasks as done in the app, not in the email. If you ask for replies, review them in Outlook Drafts. You decide what to send.",
     dependencies: [
       { skill: "image-prompt", purpose: "Writes an illustration prompt for each task." },
       { skill: "illustrated-page", purpose: "Arranges the tasks on one illustrated page." },
@@ -46,10 +46,13 @@ const guides: Record<SkillId, Guide> = {
   powerpoint: {
     title: "Turn notes into slides",
     description:
-      "Attach your notes or a document and tell Cowork who will see the presentation. On illustrated slides, ChiefOS keeps the whole subject in view and leaves clear space for editable text and other slide elements.",
+      "Attach your notes or a document and tell Cowork who will see the presentation. Decks without images skip the image rules. For slides with images, ChiefOS reserves space for editable content first and keeps the whole subject in view.",
     dependencies: [
       { skill: "image-prompt", purpose: "Writes prompts when slides need illustrations." },
-      { skill: "motion", purpose: "Sets slide transitions and animations." },
+      {
+        skill: "motion",
+        purpose: "Uses the PowerPoint timings for slide transitions and animations.",
+      },
       { skill: "voice", purpose: "Guides the wording of slides, speaker notes and alt text." },
     ],
     example:
@@ -58,7 +61,7 @@ const guides: Record<SkillId, Guide> = {
   "image-prompt": {
     title: "Describe an illustration",
     description:
-      "Describe your subject in plain language or start with a style shortcut. ChiefOS uses Doodle if you don’t choose a style. It returns a prompt and settings for an image generator, not the image itself.",
+      "Describe your subject or start with a style shortcut. ChiefOS uses one style per prompt. The default, Doodle, pairs a realistic everyday object with a hand-drawn character. You get a prompt and settings for an image generator, not the image itself.",
     dependencies: [],
     example: "--bl --r 9:6 A vintage camera with a cutaway lens",
   },
@@ -73,7 +76,7 @@ const guides: Record<SkillId, Guide> = {
   motion: {
     title: "Choose how things move",
     description:
-      "PowerPoint slides fade in, then the title and cards rise into place automatically. Each card reveals its contents one row at a time. The sequence takes about 2.5 seconds without clicks. Web pages use separate, shorter timings.",
+      "Ask for PowerPoint or web motion. ChiefOS reads only the matching rules. In PowerPoint, slides fade in, then the title and cards rise automatically. Rows appear one at a time. The sequence takes about 2.5 seconds without clicks. Web pages use shorter timings and respect reduced motion.",
     dependencies: [],
     example:
       "Plan the automatic animations for a PowerPoint slide with a title, subtitle, three cards and a final summary. Show the start time of each card and its rows.",

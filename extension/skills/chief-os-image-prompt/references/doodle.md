@@ -1,16 +1,13 @@
 # Doodle
 
-A witty mixed-media image: a photorealistic everyday object combined with a hand-drawn cartoon scene.
+A witty mix of one photorealistic object and a hand-drawn cartoon.
 
-- **[EVERYDAY_OBJECT]:** a recognisable object whose shape, opening, handle or function supports reinterpretation. Describe material, colour, orientation and placement, and show all of it, photorealistically.
-- **[CLEVER_PART_OF_THE_SCENE]:** one feature reinterpreted as a role that supports the character's pose and interaction with the object.
-
-- **[CARTOON_CHARACTER]:** A quirky [female or male] stick figure drawn in a minimalist, playful ink-sketch style. Give the figure a round head, dot eyes, and slender, slightly uneven limbs resembling quick pen strokes. Convey personality and humour through an expressive pose and small details such as glasses or a distinctive hairstyle. Use warm-black ink with visible pen texture and sparse hatch marks for shading. Add bright, distinctive colour only to the character’s clothing, preserving its hand-drawn appearance. Leave the face, hair, limbs, and accessories uncoloured.
+- **[OBJECT]:** whole, recognisable everyday object. Specify material, colour, orientation and placement.
+- **[ROLE]:** reinterpret a feature (shape, opening, handle or function) to support the pose.
+- **[CHARACTER]:** quirky male or female stick figure, round head, dot eyes, slender uneven limbs. Use quick warm-black pen strokes, visible ink texture and sparse hatching. Express humour through pose, glasses or distinctive hair. Bright hand-drawn colour on clothing only. Leave face, hair, limbs and accessories uncoloured.
 
 ## Scene
 
-Place one photorealistic [EVERYDAY_OBJECT] against a warm studio background, with accurate texture, scale, lighting and surface detail. Use the object as [CLEVER_PART_OF_THE_SCENE] in a hand-drawn cartoon scene, keeping its original shape and photorealistic appearance.
+Photograph [OBJECT] against a warm studio background with accurate shape, texture, scale, light and detail. Draw [CHARACTER] using it as [ROLE]. Show visible, physically plausible contact: holding, climbing, pulling, balancing or riding. Choose object, role and pose together for a funny or meaningful interaction clear without text.
 
-A [CARTOON_CHARACTER] interacts with the object through visible contact: holding, climbing, pulling, balancing or riding etc. Choose object, transformation and pose together so the interaction is physically coherent, humorous or meaningful, and understandable without text.
-
-For an illustrated page, use warm paper and keep the hand-drawn treatment in the artwork.
+For illustrated pages use warm paper and retain the hand-drawn treatment.

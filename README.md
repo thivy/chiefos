@@ -78,8 +78,13 @@ These two requests select Blueprint and return the same 3:2 landscape setting:
 /chief-os-image-prompt --bl --r 9:6 A vintage camera
 ```
 
+Choose one style by its full name or a unique prefix of at least two letters.
+For example, `--co` lists Cobalt (`--cob`), Codex (`--cod`) and Collage (`--col`)
+instead of guessing. Without a style, [Doodle](extension/skills/chief-os-image-prompt/references/doodle.md)
+pairs a photorealistic everyday object with a hand-drawn character.
+
 Use `--ratio` or `--r` for width:height, or put the ratio directly after the
-style flag. Leave out the style for Doodle. Use `--no-text` to omit lettering.
+style flag. Use `--no-text` to omit lettering.
 For a 16:9 slide with an opaque sage background and no text, reserve space for
 editable content on the left:
 
@@ -87,9 +92,20 @@ editable content on the left:
 /chief-os-image-prompt --bl --slide --space left:55% A vintage camera
 ```
 
-`--space` accepts left, right, top or bottom and 1–99%. Dictionary requires
+`--space` accepts left, right, top or bottom and 1–99%. A conflicting ratio
+such as `--slide --r 9:16` stops the request. Dictionary requires
 captions, so it conflicts with `--no-text` and `--slide`. Use
 `/chief-os-image-prompt --help` for all [style shortcuts and options](extension/skills/chief-os-image-prompt/SKILL.md#shorthand).
+
+### PowerPoint and motion
+
+Decks without images skip the [image rules](extension/skills/chief-os-powerpoint/references/images.md).
+For supplied or generated images, ChiefOS reserves room for editable content before
+placing the artwork. Only generated illustrations need Image Prompt.
+
+Motion reads the rules for the requested output only. [PowerPoint](extension/skills/chief-os-motion/references/powerpoint.md)
+uses a Fade transition and automatic entrances. The [web reference](extension/skills/chief-os-motion/references/web.md#web-tokens)
+holds the app timings, CSS and reduced-motion settings.
 
 ---
 
@@ -271,8 +287,10 @@ The order they are consulted during a run:
 | 8    | `email-html-design`, `palette`, `card`                                                  | Sends the summary to you                                  |
 
 Daily Brief owns the [palette](extension/skills/chief-os-brief/references/palette.md)
-and [card rules](extension/skills/chief-os-brief/references/card.md) shared by its app
-and summary email. The app uses browser styles and the email uses Outlook-safe markup.
+and [card surfaces](extension/skills/chief-os-brief/references/card.md#surface) shared by its app
+and summary email. The [app layout](extension/skills/chief-os-brief/references/output-html-design.md#card-anatomy)
+includes corner marks and task toggles. The [Outlook layout](extension/skills/chief-os-brief/references/email-html-design.md#content)
+uses static tables without those controls or marks.
 PowerPoint follows its own [design system](extension/skills/chief-os-powerpoint/references/design-system.md).
 
 ---

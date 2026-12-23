@@ -186,13 +186,16 @@ function SkillGuide({
             <li>
               <strong>Style.</strong> Use one shortcut from the list below or the full name, like{" "}
               <code>--blueprint</code>. Start with at least two letters. If you enter{" "}
-              <code>--co</code> or <code>--in</code>, ChiefOS lists the matches instead of guessing.
+              <code>--co</code>, ChiefOS lists Cobalt (<code>--cob</code>), Codex (
+              <code>--cod</code>) and Collage (<code>--col</code>). Use <code>--ink</code> or{" "}
+              <code>--inv</code> instead of <code>--in</code>.
             </li>
             <li>
               <strong>Ratio.</strong> Use positive whole numbers for width and height. Put{" "}
               <code>9:16</code> directly after the style for a portrait, or use{" "}
               <code>--r 9:16</code> or <code>--ratio 9:16</code>. The ratio goes in the settings,
-              not the prompt.
+              not the prompt. If two ratios conflict, ChiefOS stops. For example,{" "}
+              <code>--slide</code> can’t be combined with <code>--r 9:16</code>.
             </li>
             <li>
               <strong>Clear space.</strong> <code>--space left:55%</code> keeps the left 55% blank

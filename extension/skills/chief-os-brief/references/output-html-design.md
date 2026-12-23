@@ -21,14 +21,14 @@ Use `/app` for structure, implementation and publishing. Find `chiefos` and upda
 
 ## Card anatomy
 
-Follow the [card rules](card.md). Use `position: relative`, flex column, border, radius and a soft shadow for item cards. In order:
+Follow [card surfaces](card.md#surface). Item cards: `position: relative`, flex column, soft shadow. Include available parts in order:
 
-1. **Corner marks:** non-interactive overlay at 0.4 opacity, dot grids 0.5rem from corners.
-2. **Header:** `caption` timestamp (never wraps), then source icon (0.6 opacity) and label (ellipsis if long).
-3. **Content:** `card-title` subject (linked per below), `card-body` summary clamped at six lines.
-4. **Footer:** 2.25rem round avatar, name in `display-xs`, role in `caption`; omit if neither is known.
-5. **Next step:** lightbulb and label, then the action at 0.875rem/500.
-6. **Toggle:** the first of Next step/Toggle gets `margin-top: auto`.
+1. Non-interactive 2 × 2 round Ink dots behind text at each corner, inset 0.5rem, opacity 0.4. Hide inward dots (row-major indices 3, 2, 1, 0 in reading order).
+2. Unwrapped `caption` timestamp, then source icon (0.6 opacity) and label (ellipsis).
+3. `card-title` subject linked per below, `card-body` summary clamped at six lines.
+4. Round 2.25rem avatar, `display-xs` name above `caption` role. Omit if both unknown.
+5. Actions only: full-width Hairline, lightbulb and `Next step`, then action at 0.875rem/500. Strike through completed actions.
+6. Toggle last. First of Next step/Toggle gets `margin-top: auto`.
 
 Overview: no shadow; only corner marks, pencil-sparkles header and `summary`.
 
