@@ -48,6 +48,8 @@ Text-free illustrations:
 - [Storybook](references/storybook.md): playful gouache
 - [Anime](references/anime.md): dappled scenery
 - [Ink](references/ink.md): one bright detail
+- [Deadpan](references/deadpan.md): scratchboard ink on yellow
+- [Flora](references/flora.md): photoreal flower sculptures
 
 Annotated design studies:
 

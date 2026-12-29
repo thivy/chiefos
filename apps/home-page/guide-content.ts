@@ -300,6 +300,28 @@ export const styleExamples: Record<string, StyleExample> = {
       "A mouse waves beneath a large netted balloon as its pink scarf billows.",
     ],
   },
+  "deadpan.md": {
+    prompt:
+      "Draw a deadpan owl peering over the rim of a hot-air balloon basket rising from the bottom edge. Scratch fine white lines into the solid black envelope and give the owl round white eyes with pinprick pupils on flat yellow. No text.",
+    images: [
+      "A deadpan owl peers over a basket rim beneath a black balloon.",
+      "A tiny owl stares from the basket of a large black balloon.",
+      "Close-up of a bristly owl staring over a basket rim between two ropes.",
+      "A white burner flame glows above an owl in a floating balloon basket.",
+      "An owl peers from a landed basket beside its slumped black envelope.",
+    ],
+  },
+  "flora.md": {
+    prompt:
+      "Grow a hot-air balloon and basket from dried flowers, moss and lichen, entering from the right towards empty pale grey. Shape the gores as seams of tiny buds and the envelope mouth as a plum-shadowed hollow, with a few petals drifting left.",
+    images: [
+      "A balloon of dried flowers enters from the right, shedding petals to the left.",
+      "A flower balloon rises from a mound of blossoms.",
+      "Close-up of a burner bouquet between a flowered envelope and basket.",
+      "A small cream balloon floats beside a larger violet one.",
+      "A tilted flower balloon trails dried stems and seed-pod sandbags in the wind.",
+    ],
+  },
   "collage.md": {
     prompt:
       "Float a monochrome striped hot-air balloon above cutouts of snowy peaks and a cloud. Set a grainy violet disc and a smaller orange sun behind the balloon. Add one thin black orbit and a few lime pixels on cream paper. No text.",
