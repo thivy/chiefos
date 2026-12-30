@@ -102,6 +102,40 @@ function SkillFiles({
     );
   }
 
+  function styleCard({ name, title, hasExample }: GuideIndex["files"][number]) {
+    const thumbnail = thumbnails?.[name];
+    return (
+      <li key={name}>
+        <a
+          className="flex h-full flex-col gap-2 rounded-lg p-1.5 text-foreground hover:bg-background aria-[current]:bg-card-sage"
+          href={`?topic=${topic}&reference=${name}#${hasExample ? "style-example" : "skill-content"}`}
+          aria-current={selected === name ? "page" : undefined}
+        >
+          {thumbnail ? (
+            <img
+              className="aspect-[4/5] h-auto w-full rounded-md border border-foreground/10 object-cover"
+              src={thumbnail}
+              alt=""
+              width={416}
+              height={520}
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <FileIcon />
+          )}
+          <span className="flex items-baseline justify-between gap-2 px-0.5">
+            <span className="truncate font-[550]">{title}</span>
+            {hasExample && <code className="text-xs">{styleShortcut(name, files)}</code>}
+          </span>
+          <span className="-mt-1.5 truncate px-0.5 font-mono text-xs text-foreground/70">
+            {name}
+          </span>
+        </a>
+      </li>
+    );
+  }
+
   return (
     <section>
       <h2 id="instructions">Skill files</h2>
@@ -131,10 +165,13 @@ function SkillFiles({
                 <FileIcon folder />
                 references
               </div>
-              <ul>{references.map(fileLink)}</ul>
+              {!thumbnails && <ul>{references.map(fileLink)}</ul>}
             </li>
           )}
         </ul>
+        {thumbnails && references.length > 0 && (
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">{references.map(styleCard)}</ul>
+        )}
       </nav>
     </section>
   );
